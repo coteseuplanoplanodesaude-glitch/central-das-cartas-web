@@ -1,0 +1,83 @@
+// Schema inicial — Fase 1 (MVP Marketplace). Modela só o que a Fase 1
+// precisa: cadastro de carta, captura de lead/interesse e funil básico.
+// Campos de documento/assinatura eletrônica ficam para a Fase 3, sujeitos
+// à avaliação jurídica registrada no roadmap (Modelo A vs B).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoConsorcio {
+  IMOVEL
+  VEICULO
+  MOTO
+  SERVICOS
+}
+
+enum StatusCarta {
+  NAO_CONTEMPLADA
+  CONTEMPLADA
+}
+
+enum StatusPublicacao {
+  RASCUNHO
+  PUBLICADA
+  EM_NEGOCIACAO
+  VENDIDA
+  REMOVIDA
+}
+
+enum StatusLead {
+  NOVO
+  CONTATADO
+  EM_NEGOCIACAO
+  FECHADO
+  PERDIDO
+}
+
+model Carta {
+  id               String            @id @default(cuid())
+  tipo             TipoConsorcio
+  administradora   String
+  valorCredito     Decimal           @db.Decimal(12, 2)
+  valorCarta       Decimal           @db.Decimal(12, 2)
+  parcelasRestantes Int?
+  status           StatusCarta
+  cidade           String
+  estado           String
+  descricao        String?
+  statusPublicacao StatusPublicacao  @default(RASCUNHO)
+  vendedorNome     String
+  vendedorEmail    String
+  vendedorTelefone String
+  criadoEm         DateTime          @default(now())
+  atualizadoEm     DateTime          @updatedAt
+  leads            Lead[]
+
+  @@index([tipo, status, statusPublicacao])
+  @@index([cidade, estado])
+}
+
+model Lead {
+  id            String     @id @default(cuid())
+  cartaId       String?
+  carta         Carta?     @relation(fields: [cartaId], references: [id])
+  tipoInteresse String     // "COMPRAR" | "VENDER" — string simples na Fase 1
+  nome          String
+  email         String
+  telefone      String
+  mensagem      String?
+  origem        String?    // utm_source ou canal de entrada
+  status        StatusLead @default(NOVO)
+  website       String?    // honeypot anti-bot (mesmo padrão do Cote Seu Plano)
+  criadoEm      DateTime   @default(now())
+  atualizadoEm  DateTime   @updatedAt
+
+  @@index([status])
+  @@index([tipoInteresse])
+}

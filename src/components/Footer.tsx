@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { EMAIL_CONTATO, temWhatsApp, WHATSAPP_NUMERO } from "@/lib/config";
+
+export default function Footer() {
+  const ano = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-slate-200 bg-primary text-white">
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <div className="grid gap-8 sm:grid-cols-3">
+          <div>
+            <span className="text-lg font-bold">Central das Cartas</span>
+            <p className="mt-2 max-w-xs text-sm text-white/70">
+              Marketplace de compra e venda de cartas de consórcio.
+            </p>
+          </div>
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-wide text-white/60">
+              Navegação
+            </span>
+            <ul className="mt-3 space-y-2 text-sm text-white/80">
+              <li><Link href="/como-funciona">Como funciona</Link></li>
+              <li><Link href="/comprar">Comprar carta</Link></li>
+              <li><Link href="/vender">Vender carta</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
+            </ul>
+          </div>
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-wide text-white/60">
+              Contato
+            </span>
+            <ul className="mt-3 space-y-2 text-sm text-white/80">
+              {temWhatsApp() && <li>WhatsApp: {WHATSAPP_NUMERO}</li>}
+              {EMAIL_CONTATO && <li>{EMAIL_CONTATO}</li>}
+              {!temWhatsApp() && !EMAIL_CONTATO && (
+                <li className="text-white/50">Dados de contato pendentes de cadastro</li>
+              )}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 border-t border-white/10 pt-6 text-xs text-white/50">
+          © {ano} Central das Cartas. A Central das Cartas atua na intermediação de
+          cartas de consórcio; a formalização da cessão de cota segue as regras da
+          administradora responsável por cada consórcio.
+        </div>
+      </div>
+    </footer>
+  );
+}
