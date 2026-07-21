@@ -1,86 +1,164 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
+import IconeBadge from "@/components/IconeBadge";
 import { temWhatsApp, WHATSAPP_NUMERO } from "@/lib/config";
+import { IMAGEM_HERO_FAMILIA, IMAGENS_TIPO_CONSORCIO } from "@/lib/images";
+import {
+  COMO_FUNCIONA,
+  COMPROMISSOS,
+  DIFERENCIAIS,
+  FAQ,
+  PRODUTOS_SERVICOS,
+  buildFaqJsonLd,
+} from "@/lib/marketplaceInfo";
+import { getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 
-const COMO_FUNCIONA = [
-  { titulo: "Busque ou cadastre", desc: "Compradores buscam por tipo, valor e administradora. Vendedores cadastram a carta em poucos passos." },
-  { titulo: "Compare oportunidades", desc: "Veja detalhes de cada carta e compare condições antes de avançar." },
-  { titulo: "Fale com um consultor", desc: "Um especialista tira dúvidas e conduz a negociação com segurança." },
-  { titulo: "Formalize com a administradora", desc: "A cessão de cota é formalizada junto à administradora responsável pelo consórcio." },
-];
-
-const TIPOS_CONSORCIO = [
-  { nome: "Imóvel", desc: "Cartas para aquisição de imóvel residencial ou comercial." },
-  { nome: "Veículo", desc: "Cartas de consórcio de carro." },
-  { nome: "Moto", desc: "Cartas de consórcio de motocicleta." },
-  { nome: "Serviços", desc: "Cartas de consórcio de serviços." },
-];
-
-const DIFERENCIAIS = [
-  { titulo: "Curadoria", texto: "Cartas verificadas antes de entrarem no marketplace." },
-  { titulo: "Segurança documental", texto: "Fluxo pensado para proteger seus dados e documentos." },
-  { titulo: "Atendimento especializado", texto: "Consultores acompanham a negociação do início ao fim." },
-  { titulo: "Transparência", texto: "Condições da carta visíveis antes de qualquer contato." },
-];
-
-const FAQ = [
-  {
-    pergunta: "O que é uma carta de consórcio contemplada?",
-    resposta:
-      "É a cota de um consórcio que já foi sorteada ou teve lance vencedor, dando ao contemplado o direito ao crédito — antes de usar esse crédito, a cota pode ser negociada com outra pessoa, respeitando as regras da administradora.",
-  },
-  {
-    pergunta: "A Central das Cartas é a administradora do consórcio?",
-    resposta:
-      "Não. A Central das Cartas conecta quem quer comprar e quem quer vender uma carta. A formalização da transferência é feita junto à administradora responsável por aquele consórcio, seguindo as regras dela.",
-  },
-  {
-    pergunta: "É seguro comprar uma carta contemplada de terceiros?",
-    resposta:
-      "A transferência de cota é um processo formal e previsto nas regras dos consórcios, mas exige atenção a documentação e taxas. Por isso a Central das Cartas oferece curadoria e acompanhamento de um consultor durante a negociação.",
-  },
-];
+const TIPOS_CONSORCIO = getAllTiposConsorcio();
+const faqJsonLd = buildFaqJsonLd(FAQ);
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Hero */}
       <div className="relative overflow-hidden bg-brand-gradient">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+
         <Container className="relative py-20 sm:py-28">
           <Reveal>
-            <section className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent-light">
-                centraldascartas.com
-              </p>
-              <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">
-                Compre e venda cartas de consórcio com segurança
-              </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
-                Marketplace de cartas contempladas e não contempladas, com curadoria e
-                acompanhamento especializado do início ao fim da negociação.
-              </p>
-              <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-                <Link
-                  href="/comprar"
-                  className="rounded-md bg-white px-8 py-3 text-lg font-semibold text-primary shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  Comprar carta
-                </Link>
-                <Link
-                  href="/vender"
-                  className="rounded-md border border-white/40 px-8 py-3 text-lg font-semibold text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-white/10"
-                >
-                  Anunciar minha carta
-                </Link>
+            <section className="grid items-center gap-12 lg:grid-cols-2">
+              <div className="text-center lg:text-left">
+                <p className="text-sm font-semibold uppercase tracking-wide text-accent-light">
+                  centraldascartas.com
+                </p>
+                <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">
+                  Consultoria completa em consórcios, do planejamento à contemplação
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80 lg:mx-0">
+                  Em um só lugar: compra e venda de cartas contempladas, cartas em
+                  andamento, formação de consórcio novo e entrada em grupos já
+                  existentes — com consultoria especializada e acompanhamento do
+                  início à formalização.
+                </p>
+                <p className="mx-auto mt-3 max-w-2xl text-lg text-white/80 lg:mx-0">
+                  Antes de qualquer decisão, fazemos uma análise completa para quem
+                  quer adquirir uma carta nova ou uma carta em andamento — sempre
+                  considerando administradora, grupo, prazo e condições.
+                </p>
+                <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+                  <Link
+                    href="/comprar"
+                    className="rounded-md bg-white px-8 py-3 text-lg font-semibold text-primary shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg"
+                  >
+                    Comprar carta
+                  </Link>
+                  <Link
+                    href="/vender"
+                    className="rounded-md border border-white/40 px-8 py-3 text-lg font-semibold text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-white/10"
+                  >
+                    Anunciar minha carta
+                  </Link>
+                </div>
+                <p className="mt-6 text-sm text-white/70">
+                  Quer formar um consórcio novo, entrar em um grupo em andamento ou não
+                  sabe por onde começar?{" "}
+                  <Link href="/servicos" className="font-semibold text-white underline underline-offset-2">
+                    Veja todos os nossos serviços
+                  </Link>
+                  .
+                </p>
+
+                {/* Barra de confiança — só dado real/verificável */}
+                <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/70 lg:mx-0 lg:justify-start">
+                  <span>🔒 Site seguro (SSL)</span>
+                  <span>🛡️ Conforme a LGPD</span>
+                  <span>🤝 Atendimento especializado</span>
+                  {temWhatsApp() && <span>💬 WhatsApp {WHATSAPP_NUMERO}</span>}
+                </div>
               </div>
 
-              {/* Barra de confiança — só dado real/verificável */}
-              <div className="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/70">
-                <span>🔒 Site seguro (SSL)</span>
-                <span>🛡️ Conforme a LGPD</span>
-                <span>🤝 Atendimento especializado</span>
-                {temWhatsApp() && <span>💬 WhatsApp {WHATSAPP_NUMERO}</span>}
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20 lg:max-w-none">
+                <Image
+                  src={IMAGEM_HERO_FAMILIA.url}
+                  alt={IMAGEM_HERO_FAMILIA.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="object-cover"
+                />
+              </div>
+            </section>
+          </Reveal>
+        </Container>
+      </div>
+
+      {/* Sobre */}
+      <div className="bg-slate-50 py-20">
+        <Container>
+          <Reveal>
+            <section>
+              <h2 className="text-2xl font-bold text-primary md:text-3xl">
+                Sobre a Central das Cartas
+              </h2>
+              <p className="mt-4 max-w-3xl text-slate-600">
+                A Central das Cartas é uma consultoria especializada em soluções
+                de consórcio. Em vez de oferecer uma solução padronizada,
+                analisamos o objetivo, o perfil financeiro e o prazo de cada
+                cliente para indicar o caminho mais adequado — comprar uma carta
+                contemplada, vender uma cota, entrar em um grupo já em andamento
+                ou planejar a formação de um consórcio novo.
+              </p>
+              <p className="mt-3 max-w-3xl text-slate-600">
+                Atendemos pessoas físicas e jurídicas, com curadoria da oferta,
+                segurança documental e acompanhamento consultivo do primeiro
+                contato até a formalização junto à administradora responsável.
+              </p>
+              <p className="mt-3 max-w-3xl text-slate-600">
+                A Central das Cartas faz parte do grupo Melhor Seguros.
+              </p>
+            </section>
+          </Reveal>
+        </Container>
+      </div>
+
+      {/* Nossos produtos e serviços */}
+      <div className="py-20">
+        <Container>
+          <Reveal>
+            <section>
+              <h2 className="text-2xl font-bold text-primary md:text-3xl">
+                Nossos produtos e serviços
+              </h2>
+              <p className="mt-2 max-w-2xl text-slate-600">
+                Não trabalhamos com solução padronizada. Cada cliente recebe uma
+                consultoria para identificar a alternativa mais adequada às suas
+                necessidades.
+              </p>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {PRODUTOS_SERVICOS.map((produto) => (
+                  <Link
+                    key={produto.slug}
+                    href={`/servicos#${produto.slug}`}
+                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-md"
+                  >
+                    <h3 className="font-semibold text-primary">{produto.titulo}</h3>
+                    <p className="mt-2 text-sm text-slate-600">{produto.resumo}</p>
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-8 text-center">
+                <Link
+                  href="/servicos"
+                  className="inline-block rounded-md border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  Ver todos os serviços em detalhe
+                </Link>
               </div>
             </section>
           </Reveal>
@@ -88,11 +166,13 @@ export default function HomePage() {
       </div>
 
       {/* Como funciona */}
-      <div className="py-20">
+      <div className="bg-slate-50 py-20">
         <Container>
           <Reveal>
             <section>
-              <h2 className="text-2xl font-bold text-primary md:text-3xl">Como funciona</h2>
+              <h2 className="text-2xl font-bold text-primary md:text-3xl">
+                Como funciona a compra e venda de cartas
+              </h2>
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {COMO_FUNCIONA.map((etapa, i) => (
                   <div
@@ -113,7 +193,7 @@ export default function HomePage() {
       </div>
 
       {/* Tipos de consórcio */}
-      <div className="bg-slate-50 py-20">
+      <div className="py-20">
         <Container>
           <Reveal>
             <section>
@@ -122,13 +202,55 @@ export default function HomePage() {
                 Encontre cartas de acordo com o que você procura.
               </p>
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {TIPOS_CONSORCIO.map((tipo) => (
+                {TIPOS_CONSORCIO.map((tipo) => {
+                  const imagem = IMAGENS_TIPO_CONSORCIO[tipo.slug];
+                  return (
+                    <Link
+                      key={tipo.slug}
+                      href={`/tipos/${tipo.slug}`}
+                      className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-md"
+                    >
+                      {imagem && (
+                        <div className="relative h-36 w-full overflow-hidden">
+                          <Image
+                            src={imagem.url}
+                            alt={imagem.alt}
+                            fill
+                            sizes="(min-width: 1024px) 25vw, 50vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <h3 className="text-lg font-semibold text-primary">{tipo.nome}</h3>
+                        <p className="mt-2 text-sm text-slate-600">{tipo.resumo}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          </Reveal>
+        </Container>
+      </div>
+
+      {/* Nossos compromissos */}
+      <div className="bg-slate-50 py-20">
+        <Container>
+          <Reveal>
+            <section>
+              <h2 className="text-2xl font-bold text-primary md:text-3xl">
+                Nossos compromissos
+              </h2>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                {COMPROMISSOS.map((item) => (
                   <div
-                    key={tipo.nome}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary hover:shadow-md"
+                    key={item.titulo}
+                    className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <h3 className="text-lg font-semibold text-primary">{tipo.nome}</h3>
-                    <p className="mt-2 text-sm text-slate-600">{tipo.desc}</p>
+                    <IconeBadge icone={item.icone} tamanho="h-11 w-11" textoTamanho="text-xl" />
+                    <h3 className="mt-3 font-semibold text-primary">{item.titulo}</h3>
+                    <p className="mt-2 text-slate-600">{item.texto}</p>
                   </div>
                 ))}
               </div>
@@ -151,7 +273,8 @@ export default function HomePage() {
                     key={item.titulo}
                     className="rounded-2xl border border-slate-200 p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <h3 className="font-semibold text-primary">{item.titulo}</h3>
+                    <IconeBadge icone={item.icone} />
+                    <h3 className="mt-3 font-semibold text-primary">{item.titulo}</h3>
                     <p className="mt-2 text-slate-600">{item.texto}</p>
                   </div>
                 ))}
@@ -191,17 +314,18 @@ export default function HomePage() {
           <Reveal>
             <section className="text-center">
               <h2 className="text-2xl font-bold text-white md:text-3xl">
-                Pronto para negociar sua carta?
+                Pronto para encontrar a melhor estratégia para você?
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-white/80">
-                Compre ou anuncie uma carta de consórcio com curadoria e acompanhamento
-                especializado.
+                Comprar, vender, entrar em um grupo em andamento ou formar um
+                consórcio novo — fale com um consultor e receba uma análise
+                personalizada.
               </p>
               <Link
-                href="/comprar"
+                href="/servicos"
                 className="mt-8 inline-block rounded-md bg-white px-8 py-3 text-lg font-semibold text-primary shadow-lg transition-transform duration-150 hover:-translate-y-0.5 hover:bg-slate-100"
               >
-                Começar agora
+                Ver todos os serviços
               </Link>
             </section>
           </Reveal>

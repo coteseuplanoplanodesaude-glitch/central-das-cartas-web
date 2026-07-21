@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
+import ChatWidget from "@/components/ChatWidget";
+import WhatsAppFlutuante from "@/components/WhatsAppFlutuante";
 import { SITE_URL } from "@/lib/config";
 import "./globals.css";
 
@@ -10,21 +13,69 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Central das Cartas — Compra e venda de cartas de consórcio",
+    default: "Central das Cartas — Consultoria especializada em consórcios",
     template: "%s | Central das Cartas",
   },
   description:
-    "Marketplace para comprar e vender cartas de consórcio contempladas e não contempladas, com curadoria e segurança documental.",
+    "Consultoria especializada em consórcios: compra e venda de cartas contempladas e em andamento, formação de novos consórcios, entrada em grupos em andamento e consultoria personalizada.",
   alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Central das Cartas",
+  },
+  twitter: {
+    card: "summary",
+    title: "Central das Cartas — Consultoria especializada em consórcios",
+    description:
+      "Consultoria especializada em consórcios: compra e venda de cartas contempladas e em andamento, formação de novos consórcios, entrada em grupos em andamento e consultoria personalizada.",
+  },
+};
+
+// Schema.org Organization — mesmo padrão do Cote Seu Plano (InsuranceAgency
+// lá; aqui "Organization" genérico, porque a Central das Cartas não é uma
+// instituição financeira regulada, é consultoria/intermediária de negociação).
+// Reposicionamento (21/07/2026): descrição ampliada para refletir o
+// portfólio completo (não só compra/venda de carta contemplada) — ver
+// lib/marketplaceInfo.ts > PRODUTOS_SERVICOS.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Central das Cartas",
+  description:
+    "Consultoria especializada em consórcios: aquisição e venda de cartas contempladas e em andamento, formação de novos consórcios, entrada em grupos em andamento e consultoria personalizada para pessoas físicas e jurídicas.",
+  url: SITE_URL,
+  // Confirmado pelo cliente (21/07/2026): a Central das Cartas faz parte do
+  // grupo Melhor Seguros.
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Grupo Melhor Seguros",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
+      <head>
+        {/* Preconnect/dns-prefetch para o GA4 (único domínio externo
+            carregado no cliente hoje) — mesmo ganho de performance já
+            aplicado no Cote Seu Plano. */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+      </head>
       <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900">
+        <GoogleAnalytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ChatWidget />
+        <WhatsAppFlutuante />
       </body>
     </html>
   );

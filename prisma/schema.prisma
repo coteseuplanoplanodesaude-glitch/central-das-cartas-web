@@ -40,6 +40,19 @@ enum StatusLead {
   PERDIDO
 }
 
+// Equivalente ao model Corretor do Cote Seu Plano — consultor humano
+// responsável por conduzir a negociação (Modelo A: plataforma não formaliza
+// cessão de cota, só vitrine + geração de lead + acompanhamento consultivo).
+model Consultor {
+  id        String   @id @default(cuid())
+  nome      String
+  email     String   @unique
+  telefone  String?
+  ativo     Boolean  @default(true)
+  leads     Lead[]
+  createdAt DateTime @default(now())
+}
+
 model Carta {
   id               String            @id @default(cuid())
   tipo             TipoConsorcio
@@ -68,16 +81,26 @@ model Lead {
   cartaId       String?
   carta         Carta?     @relation(fields: [cartaId], references: [id])
   tipoInteresse String     // "COMPRAR" | "VENDER" — string simples na Fase 1
+  tipoConsorcio TipoConsorcio?
   nome          String
   email         String
   telefone      String
   mensagem      String?
   origem        String?    // utm_source ou canal de entrada
   status        StatusLead @default(NOVO)
+  // Lead scoring simples (mesmo padrão do Cote Seu Plano, src/lib/leadScoring.ts)
+  // — prioriza a fila de atendimento do consultor, não é machine learning.
+  score              Int        @default(0)
+  // Follow-up automático: quando o lembrete de "lead sem resposta" foi
+  // enviado. Null = ainda não enviado. Dispara só uma vez por lead.
+  followUpEnviadoEm  DateTime?
+  consultorId        String?
+  consultor          Consultor? @relation(fields: [consultorId], references: [id])
   website       String?    // honeypot anti-bot (mesmo padrão do Cote Seu Plano)
   criadoEm      DateTime   @default(now())
   atualizadoEm  DateTime   @updatedAt
 
   @@index([status])
   @@index([tipoInteresse])
+  @@index([score])
 }

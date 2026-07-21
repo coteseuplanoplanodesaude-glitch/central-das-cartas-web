@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { EMAIL_CONTATO, temWhatsApp, WHATSAPP_NUMERO } from "@/lib/config";
+import {
+  EMAIL_CONTATO,
+  temWhatsApp,
+  WHATSAPP_NUMERO,
+  temInstagramMelhorseguros,
+  INSTAGRAM_MELHORSEGUROS,
+  CNPJ,
+} from "@/lib/config";
 
 export default function Footer() {
   const ano = new Date().getFullYear();
@@ -11,15 +18,32 @@ export default function Footer() {
           <div>
             <span className="text-lg font-bold">Central das Cartas</span>
             <p className="mt-2 max-w-xs text-sm text-white/70">
-              Marketplace de compra e venda de cartas de consórcio.
+              Consultoria especializada em soluções de consórcio: compra, venda,
+              formação de grupo novo e entrada em grupo em andamento.
             </p>
+            <p className="mt-2 max-w-xs text-sm text-white/70">
+              Central das Cartas faz parte do grupo Melhor Seguros.
+            </p>
+            {temInstagramMelhorseguros() && (
+              <a
+                href={INSTAGRAM_MELHORSEGUROS}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm font-medium text-white/80 hover:text-white hover:underline"
+              >
+                Siga a Melhor Seguros no Instagram
+              </a>
+            )}
           </div>
           <div>
             <span className="text-sm font-semibold uppercase tracking-wide text-white/60">
               Navegação
             </span>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
+              <li><Link href="/servicos">Serviços</Link></li>
               <li><Link href="/como-funciona">Como funciona</Link></li>
+              <li><Link href="/tipos">Tipos de consórcio</Link></li>
+              <li><Link href="/vitrine">Vitrine de cartas</Link></li>
               <li><Link href="/comprar">Comprar carta</Link></li>
               <li><Link href="/vender">Vender carta</Link></li>
               <li><Link href="/blog">Blog</Link></li>
@@ -39,9 +63,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-white/10 pt-6 text-xs text-white/50">
-          © {ano} Central das Cartas. A Central das Cartas atua na intermediação de
-          cartas de consórcio; a formalização da cessão de cota segue as regras da
-          administradora responsável por cada consórcio.
+          © {ano} Central das Cartas — CNPJ {CNPJ}. A Central das Cartas atua na
+          intermediação de cartas de consórcio; a formalização da cessão de cota
+          segue as regras da administradora responsável por cada consórcio.
         </div>
       </div>
     </footer>

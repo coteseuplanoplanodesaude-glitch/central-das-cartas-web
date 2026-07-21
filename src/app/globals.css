@@ -9,3 +9,16 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Legibilidade (mesmo ajuste já aplicado no Cote Seu Plano, pedido real de
+   cliente: dificuldade de enxergar o texto no celular). 600 (semibold) é o
+   primeiro degrau que toda fonte do sistema tem de verdade — 450 cai de
+   volta em 400 nas fontes não variáveis (Segoe UI, Arial etc). Títulos
+   (font-bold/font-semibold nos componentes) continuam como estavam. */
+body {
+  font-weight: 600;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+}

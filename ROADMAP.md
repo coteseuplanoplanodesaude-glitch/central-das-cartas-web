@@ -60,10 +60,373 @@ reflete só o Modelo A.
 ## Próximos passos
 
 1. Cliente roda `npm install` local (destrava Prisma e permite `npm run dev`).
-2. Cliente decide Modelo A ou B (bloqueador antes de qualquer fluxo de
-   documento/pagamento real).
+2. ~~Cliente decide Modelo A ou B~~ — decidido (Modelo A, ver seção acima).
 3. Cliente traz: lista real de administradoras parceiras, exemplo real de
    carta, contas (Vercel/Cloudflare/GA4/WhatsApp Business) — ver seção 12
-   do roadmap .docx.
-4. Com isso, seguimos pra API de leads (`/api/leads`, mesmo padrão do
-   Cote Seu Plano) e cadastro de carta funcional, fechando o MVP da Fase 1.
+   do roadmap .docx e a lista consolidada abaixo.
+4. Com isso, seguimos pra cadastro de carta funcional (formulário +
+   moderação de curadoria) e primeira leva de conteúdo real de blog/tipo de
+   consórcio revisado com dado da administradora, fechando o MVP da Fase 1.
+
+## Replicação do Cote Seu Plano (21/07/2026)
+
+Pedido do cliente: replicar no Central das Cartas toda a arquitetura,
+estrutura, SEO técnico, blog, captura/CRM de leads e documentação já
+validados no Cote Seu Plano, adaptando ao negócio de compra/venda de cartas
+de consórcio — sem fabricar dado (taxa, prazo, administradora específica)
+que só existe quando o cliente trouxer material real, mesmo princípio já
+registrado nesta pasta e no `ROADMAP.md` do projeto irmão.
+
+### O que foi portado e adaptado
+
+- **SEO técnico**: `robots.ts`, `sitemap.ts` dinâmico (rotas + posts do blog
+  + páginas de tipo de consórcio), `Organization` JSON-LD no layout,
+  `FAQPage`/`BreadcrumbList`/`Service` JSON-LD nas páginas de tipo e de blog,
+  Twitter Card, preconnect/dns-prefetch para o GA4.
+- **Blog** (`src/lib/posts.ts`): 6 artigos reais e genéricos sobre o
+  funcionamento de cartas contempladas (o que é, sorteio x lance,
+  documentação, riscos de negociar sem curadoria, como vender, taxas de
+  transferência) — nenhuma taxa, prazo ou nome de administradora específica
+  foi inventado; o texto sempre recomenda confirmar com um consultor caso a
+  caso, mesmo padrão EEAT do Cote Seu Plano.
+  Páginas `/blog` e `/blog/[slug]`.
+- **Páginas pilares por tipo de consórcio** (`src/lib/tiposConsorcio.ts`):
+  imóvel, veículo, moto, serviços — `/tipos` e `/tipos/[tipo]`, cada uma com
+  conteúdo próprio, FAQ específico e posts relacionados (mesmo princípio de
+  não duplicar texto genérico entre páginas, que o Google trata como
+  conteúdo fino).
+- **Captura de lead completa**: `src/types/lead.ts`, `src/lib/leadScoring.ts`
+  (pontua VENDER um pouco acima de COMPRAR enquanto a oferta de carta for o
+  gargalo do marketplace — decisão explícita, revisar com dado real depois),
+  `src/lib/rateLimit.ts` (Upstash, fail-open sem config), `/api/leads`
+  (honeypot + validação + rate limit + score), `src/lib/notifications.ts`
+  (e-mail via Resend: aviso ao consultor + confirmação ao lead + aviso de
+  negociação iniciada + lembrete de lead parado), `src/lib/whatsapp.ts`
+  (aviso ao consultor via WhatsApp Business Cloud API).
+- **CRM básico no schema Prisma**: model `Consultor` (equivalente a
+  `Corretor`), e no `Lead`: `score`, `followUpEnviadoEm`, `consultorId`. O
+  model `Carta` já existia (Fase 0) e não foi alterado.
+- **Painel admin** (`/admin/leads`): mesma UI e mesmas proteções do Cote Seu
+  Plano — Basic Auth fail-closed (`middleware.ts`), filtro por status,
+  prioridade por score, formulário de atualização de status
+  (`LeadStatusForm.tsx` + `actions.ts`).
+- **Automação (cron)**: `/api/cron/follow-up` (lembrete de lead parado em
+  NOVO há 30min) e `/api/cron/limpeza-lgpd` (apaga lead não fechado sem
+  atualização há 24 meses) — ambos protegidos por `CRON_SECRET`, fail-closed.
+- **Chat de IA Nível 1** (`ChatWidget.tsx` + `/api/chat` + `chatKnowledge.ts`):
+  usa só o conteúdo já publicado (FAQ, tipos de consórcio, blog) como base;
+  system prompt proíbe inventar taxa/saldo devedor/administradora específica
+  e redireciona sempre para `/comprar`, `/vender` ou um consultor humano.
+  Sem `ANTHROPIC_API_KEY`, mostra mensagem de fallback em vez de quebrar.
+- **Google Analytics 4** (`GoogleAnalytics.tsx` + `trackEvent`): evento
+  `generate_lead` disparado nos formulários de comprar/vender — mesmo KPI de
+  conversão do Cote Seu Plano.
+- **Páginas institucionais**: `/como-funciona` (institucional + como funciona
+  + tipos de consórcio + diferenciais), `/contato` (WhatsApp/e-mail
+  condicionais + atalho para os formulários).
+
+### O que foi melhorado em relação à cópia direta
+
+- **`LeadForm.tsx` único e reutilizável** para `/comprar` e `/vender` (o
+  Cote Seu Plano tem um `CotacaoForm.tsx` fixo só para cotação) — evita
+  duplicar toda a lógica de envio/honeypot/rate limit em dois arquivos quase
+  idênticos.
+- **`WhatsAppFlutuante` e `ChatWidget` condicionais ao WhatsApp já
+  cadastrado** (`temWhatsApp()`), em vez de expor um número de teste como
+  aconteceria copiando o Cote Seu Plano ao pé da letra — enquanto
+  `NEXT_PUBLIC_WHATSAPP_NUMERO` não existir, esses componentes de contato
+  direto simplesmente não aparecem, sem dado falso.
+- **`marketplaceInfo.ts`** centraliza FAQ/diferenciais/como-funciona (a home
+  antes duplicava esses arrays inline) — mesma fonte única de verdade usada
+  na home, em `/como-funciona` e no chat, evitando divergência com o tempo.
+- Lead scoring já nasce com um segundo eixo (tipo de interesse
+  comprar/vender) que o Cote Seu Plano não precisa ter, por causa da
+  natureza de marketplace bilateral do negócio.
+
+### Pendências reais do cliente (nada disso foi fabricado)
+
+| Pendência | Efeito enquanto não existir |
+|---|---|
+| `npm install` local (bloqueador de rede já documentado) | Prisma Client não gera neste ambiente remoto |
+| Lista real de administradoras parceiras e exemplo real de carta | Conteúdo de blog/tipo de consórcio continua genérico, sem cases reais |
+| `NEXT_PUBLIC_WHATSAPP_NUMERO` / `NEXT_PUBLIC_EMAIL_CONTATO` | Botão flutuante de WhatsApp e canais diretos em `/contato` ficam ocultos |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | Painel `/admin/leads` fica bloqueado (fail-closed) |
+| `RESEND_API_KEY` + domínio verificado no Resend + `LEADS_NOTIFICATION_EMAIL` | Nenhum e-mail de notificação/confirmação é enviado |
+| `WHATSAPP_BUSINESS_TOKEN` / `WHATSAPP_PHONE_NUMBER_ID` / `WHATSAPP_NOTIFICATION_NUMBER` | Sem aviso de novo lead via WhatsApp para o consultor |
+| `UPSTASH_REDIS_REST_URL` / `TOKEN` | Rate limit do formulário de lead fica desativado (permite tudo) |
+| `CRON_SECRET` + Cron Job configurado na Vercel | Follow-up automático e limpeza LGPD não rodam |
+| `ANTHROPIC_API_KEY` | Chat mostra mensagem de fallback, sem responder de verdade |
+| `NEXT_PUBLIC_GA4_ID` | Nenhum script de analytics carrega, sem medição de conversão |
+
+Nenhuma dessas pendências bloqueia o site de funcionar — cada uma delas foi
+projetada para ficar graciosamente desativada até existir, exatamente como
+no Cote Seu Plano.
+
+## Reposicionamento: consultoria completa, não só compra/venda (21/07/2026)
+
+Pedido do cliente: o site comunicava a Central das Cartas só como um
+"marketplace de compra e venda de carta contemplada". O reposicionamento
+deixa claro que a empresa é uma **consultoria especializada em soluções de
+consórcio**, com portfólio de 6 produtos/serviços — sem inventar nenhuma
+taxa, prazo ou dado financeiro novo; a mudança é de amplitude de
+comunicação, não de dado.
+
+**Nova fonte única de verdade** (`src/lib/marketplaceInfo.ts` >
+`PRODUTOS_SERVICOS`): Aquisição de Cartas de Consórcio, Venda de Cartas
+Contempladas, Venda de Cartas em Andamento, Formação de Novos Consórcios,
+Entrada em Grupos em Andamento, e Consultoria Especializada em Consórcios.
+Os 3 primeiros linkam para `/vender` ou `/comprar` (formulário já existe); os
+3 últimos linkam para `/contato`, porque ainda não existe um formulário de
+lead dedicado a "formar consórcio novo" ou "entrar em grupo em andamento" —
+criar esse formulário específico (com novo valor de `tipoInteresse` no
+schema Prisma) é a pendência natural da próxima fase, não fabricada aqui.
+
+**O que mudou:**
+- Nova página `/servicos` apresentando os 6 produtos em detalhe, com
+  `ItemList` de `Service` em JSON-LD, seção de diferenciais e CTA final —
+  linkada no Header, Footer e sitemap.
+- Home: hero reescrito ("Consultoria completa em consórcios..."), nova seção
+  "Nossos produtos e serviços" logo após o hero, e CTA final redirecionada
+  para `/servicos`.
+- `DIFERENCIAIS` e `FAQ` reescritos para refletir a consultoria completa
+  (antes só cobriam a negociação de carta contemplada).
+- `/como-funciona`: parágrafo de abertura e metadata atualizados.
+- `layout.tsx`: `<title>`, `description`, Open Graph/Twitter e
+  `organizationJsonLd` atualizados para a nova descrição institucional.
+- `chatKnowledge.ts` e o system prompt do chat (`api/chat/route.ts`) passaram
+  a incluir os 6 produtos/serviços e a direcionar para `/servicos`/`/contato`
+  além de `/comprar`/`/vender`.
+- Footer: nova descrição institucional e link para `/servicos`.
+
+**Atualização (mesmo dia): formulário dedicado para os 3 serviços consultivos.**
+A pendência acima foi resolvida sem precisar migrar o banco — `tipoInteresse`
+já era `String` simples no Prisma (não enum), então bastou ampliar o *union*
+TypeScript:
+
+- `src/types/lead.ts`: `TipoInteresse` ganhou `FORMAR_CONSORCIO`,
+  `ENTRAR_GRUPO` e `CONSULTORIA`, mais dois mapas compartilhados
+  (`LABEL_TIPO_INTERESSE` para exibição, `ACAO_TIPO_INTERESSE` para frases
+  tipo "recebemos seu pedido para ...").
+- `leadScoring.ts` e `api/leads/route.ts`: pesos e validação cobrindo os 3
+  novos tipos.
+- `notifications.ts`: os ternários fixos `VENDER`/senão-`COMPRAR` foram
+  trocados por `ACAO_TIPO_INTERESSE`, então os e-mails automáticos já saem
+  com o texto certo pros 5 tipos, não só 2.
+- `LeadForm.tsx`: label do campo, placeholder e texto do botão agora vêm de
+  mapas por tipo (`LABEL_MENSAGEM`/`PLACEHOLDER_MENSAGEM`/`LABEL_BOTAO`) em
+  vez de um `if` só VENDER/COMPRAR.
+- `/contato` passou a aceitar `?interesse=formar-consorcio|entrar-grupo|consultoria`
+  (default `consultoria`) e renderiza o `LeadForm` já com o tipo certo, ao
+  lado dos cards de WhatsApp/e-mail/comprar/vender que já existiam.
+- `PRODUTOS_SERVICOS` em `marketplaceInfo.ts`: os 3 CTAs consultivos agora
+  apontam para `/contato?interesse=...` em vez de `/contato` genérico.
+- `admin/leads`: coluna "Interesse" mostra o label amigável
+  (`LABEL_TIPO_INTERESSE`) em vez do valor cru do campo.
+
+Com isso, os 6 produtos do reposicionamento têm captura de lead estruturada
+de ponta a ponta — nenhum deles cai mais em uma página sem formulário.
+
+## Pendência apontada pelo cliente (21/07/2026): domínio no GoDaddy
+
+O cliente já tem o domínio registrado no GoDaddy e vai precisar apontá-lo
+para o deploy (Vercel) quando chegarmos na fase de publicação — configuração
+de DNS (registro A/CNAME) feita já com o site publicado na Vercel, não antes.
+Fica registrado aqui como próximo passo de infraestrutura, não bloqueia o
+desenvolvimento atual.
+
+## Paridade visual/estrutural com o Cote Seu Plano (21/07/2026)
+
+Pedido do cliente: o site ainda parecia "menos pronto" que o Cote Seu Plano.
+Comparei arquivo por arquivo os dois projetos e portei o que realmente
+faltava (sem inventar dado novo):
+
+- **`globals.css`**: ajuste de legibilidade que o Cote Seu Plano já tinha
+  (pedido real de cliente lá — texto difícil de ler no celular) nunca tinha
+  sido portado — `font-weight: 600` no corpo do texto, `800` nos títulos.
+- **`IconeBadge.tsx`** (novo componente compartilhado): badge com ícone em
+  gradiente suave, mesmo efeito visual do Cote Seu Plano — lá era uma função
+  solta dentro de `page.tsx`; aqui já nasce reutilizável (usado em Diferenciais
+  na home, em `/servicos` e em `/como-funciona`, em vez de duplicar o JSX três
+  vezes).
+- **Seção "Sobre a Central das Cartas"** adicionada na home, entre o hero e
+  "Nossos produtos e serviços" — o Cote Seu Plano tem uma seção assim na
+  própria home; aqui esse texto só existia dentro de `/como-funciona`.
+- **Seção "Nossos compromissos"** adicionada na home — mesmo raciocínio já
+  registrado no Cote Seu Plano (17/07/2026): sem depoimento real de cliente
+  ainda, a seção de confiança traz compromissos verificáveis da própria
+  empresa em vez de fabricar avaliação/depoimento. Os 4 textos usados já
+  existiam em algum lugar do site (FAQ, `/comprar`) — não é dado novo.
+- **Brilho decorativo (blur) no hero** — mesmo efeito "glassmorphism" do
+  Cote Seu Plano, com as cores do Central das Cartas (accent ciano + branco).
+- **Ícones nos cards de "Diferenciais"** na home, `/servicos` e
+  `/como-funciona`.
+
+**O que continua deliberadamente fora** (decisão já tomada antes, não
+esquecimento): páginas geográficas por cidade (`planos-de-saude/[cidade]` no
+Cote Seu Plano) — o Central das Cartas é nacional, não regional como o Cote
+Seu Plano no Rio de Janeiro; e uma seção "Principais administradoras" — o
+Cote Seu Plano lista operadoras reais parceiras, e o Central das Cartas
+ainda não tem essa lista real (ver tabela de pendências no início deste
+arquivo). Adicionar essa seção sem dado real seria fabricar informação.
+
+## Vitrine de cartas — concluída (21/07/2026)
+
+O ROADMAP já apontava isto como o próximo passo real da Fase 1: o site se
+chama "marketplace de cartas de consórcio", mas nenhuma tela lia ou gravava o
+model `Carta` do Prisma — só existia no schema. Construído nesta rodada:
+
+- `src/types/carta.ts` (novo): tipos espelhando o model `Carta` 1:1
+  (`TipoConsorcio`, `StatusCarta`, `StatusPublicacao`, `CartaCompleta`,
+  `CartaPublica` sem contato do vendedor, `NovaCartaInput`).
+- `TIPO_CONSORCIO_LABEL`/`slugParaTipoConsorcio` movidos para
+  `tiposConsorcio.ts` como fonte única (antes duplicado dentro de
+  `LeadForm.tsx`).
+- **`/admin/cartas`** (novo): lista todas as cartas com filtro por status de
+  publicação, contador (total/publicadas/rascunho) e troca de status inline
+  (`CartaStatusForm.tsx` + `actions.ts`, mesmo padrão de
+  `admin/leads/LeadStatusForm.tsx`). Protegido automaticamente pelo Basic
+  Auth do `middleware.ts` (matcher `/admin/:path*`), sem configuração extra.
+- **`/admin/cartas/nova`** (novo): formulário de cadastro manual pelo
+  consultor — toda carta nasce como `RASCUNHO` (nunca publica direto),
+  reforçando o Modelo A: um humano confere os dados do vendedor antes de
+  qualquer coisa ir para o site público.
+- **`/vitrine`** (nova, pública): lista só cartas `PUBLICADA`, com filtro por
+  tipo de consórcio; usa `select` explícito no Prisma para nunca puxar
+  `vendedorNome`/`vendedorEmail`/`vendedorTelefone` para uma página pública.
+  Estado vazio ("ainda não há cartas publicadas") é o esperado no início de
+  operação, não um bug — a página já orienta a anunciar ou falar com um
+  consultor nesse caso.
+- **`/vitrine/[id]`** (nova, pública): detalhe de uma carta específica (só se
+  `PUBLICADA`, `notFound()` caso contrário), com `LeadForm` já ligado à carta
+  via a nova prop `cartaId` (o lead nasce com `cartaId` preenchido, então o
+  consultor sabe exatamente qual oferta gerou o contato).
+- Links adicionados no Header, Footer, sitemap.ts (páginas fixas + uma
+  entrada por carta publicada) e em `/comprar` (atalho para quem já quer ver
+  cartas em vez de preencher o formulário genérico primeiro).
+
+## Pacote "Venda sua carta" premium (21/07/2026)
+
+Cliente enviou um prompt detalhado pedindo uma seção premium de vendas,
+focada 100% em quem quer vender a carta. Implementado em `/vender`:
+
+- **Hero, timeline "Como funciona" (6 passos), diferenciais e chamada final**
+  com o texto exato pedido pelo cliente (copy de marketing, não é dado
+  factual que precise de verificação).
+- **`COMO_FUNCIONA_VENDA` e `DIFERENCIAIS_VENDA`** (novos, em
+  `marketplaceInfo.ts`) — versões específicas de venda, sem duplicar o
+  conteúdo genérico da home.
+- **Formulário estendido** (`LeadForm.tsx`, só quando `tipoInteresse=VENDER`):
+  campos de administradora, valor da carta, valor do crédito, contemplada
+  sim/não, saldo devedor, parcela atual e cidade. Esses dados viajam dentro
+  de `mensagem` como texto estruturado — **não criei coluna nova no banco**
+  porque isso exigiria migração do model `Carta`/`Lead` (mais uma rodada de
+  `npx prisma migrate dev` que o cliente precisaria rodar localmente); fica
+  documentado aqui como melhoria de Fase 2, quando fizer sentido promover
+  esses campos para colunas dedicadas (e, aí sim, ligar a um `Carta` real via
+  `/vitrine`).
+- **`EstimadorValorCarta.tsx`** (novo componente): calculadora simples
+  (crédito − saldo devedor), deixando claro que é só um ponto de partida
+  ilustrativo, não uma proposta nem aconselhamento financeiro — a avaliação
+  final sempre depende de análise completa por um consultor.
+- **5 novos posts de blog** em `posts.ts`: "Vale a pena vender uma carta
+  contemplada?", "Quanto vale minha carta de consórcio?", "Carta contemplada
+  ou em andamento: qual vende mais?", "Como evitar golpes na venda de
+  cartas" e "Quanto tempo demora para vender uma carta?" — mesmo padrão
+  editorial já usado (sem inventar prazo, taxa ou estatística específica).
+
+**Deliberadamente fora desta rodada** (não esquecimento):
+- **Upload de documento no formulário** — o prompt pedia, mas não há nenhum
+  provedor de armazenamento de arquivo configurado (S3, Vercel Blob etc.).
+  Implementar isso "para inglês ver" sem storage real seria fabricar uma
+  funcionalidade que não funciona de verdade. Por ora, a página orienta o
+  vendedor a enviar documentos por WhatsApp/e-mail depois do formulário.
+  Quando o cliente decidir o provedor, é uma peça isolada de adicionar.
+- **Depoimentos/avaliações de clientes** — mesmo princípio já aplicado no
+  resto do site: sem cliente real ainda, a seção de credibilidade reaproveita
+  `COMPROMISSOS` (compromissos verificáveis da empresa) e o FAQ, não
+  `Review`/`AggregateRating` fabricado.
+- **"Indicadores de experiência"** (ex.: "+500 cartas negociadas") pedidos no
+  prompt — não existem dados reais ainda para sustentar esse número.
+- **CRM, chat com IA, WhatsApp, automação de e-mail, SEO técnico** — o prompt
+  pedia como "recursos adicionais", mas todos já existem no site (painel
+  `/admin/leads` faz o papel de CRM; `ChatWidget`/`chatKnowledge.ts`;
+  `WhatsAppFlutuante`; `notifications.ts` dispara e-mail automático em cada
+  etapa do funil; `robots.ts`/`sitemap.ts`/schema.org já implementados) — não
+  precisavam ser reconstruídos.
+
+## Vínculo com a Melhor Seguros (21/07/2026)
+
+Cliente confirmou: "a Central das Cartas faz parte do grupo Melhor Seguros".
+Adicionado no site:
+
+- Rodapé (`Footer.tsx`): frase "Central das Cartas faz parte do grupo Melhor
+  Seguros."
+- Home (seção "Sobre"): mesma frase.
+- `organizationJsonLd` em `layout.tsx`: `parentOrganization` apontando para
+  "Grupo Melhor Seguros" (Schema.org).
+
+Cliente chegou a mandar um link (@moreiraseguros), mas depois confirmou que
+não era o perfil certo e pediu para retirar — removido. Link do Instagram
+volta a ficar pendente: enquanto `NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS` não
+existir no `.env`, o link some do rodapé em vez de apontar pro perfil
+errado. Quando o cliente confirmar o @ certo, é preencher essa variável.
+
+## Decisões de conteúdo recusadas (21/07/2026): depoimento, número e foto fabricados
+
+Cliente pediu, em sequência: (1) inventar depoimentos/avaliações e um
+indicador tipo "+500 cartas negociadas" mesmo sem cliente real, se
+responsabilizando pelo conteúdo; (2) usar uma foto fictícia de "equipe" no
+site. Recusei os dois — não é uma questão de estilo, é propaganda enganosa
+para quem visita o site (o CDC trata isso como prática abusiva, e uma foto
+de gente que não existe passada como "nossa equipe" engana o visitante sobre
+quem ele vai negociar). Mantive o padrão já usado no resto do projeto:
+compromissos reais e verificáveis em vez de depoimento, e o estilo de ícones
+(`IconeBadge`) em vez de foto de equipe — o site não tem hoje nenhuma seção
+de "foto da equipe" quebrada esperando imagem, então não havia nada a
+substituir. Primeiro CNPJ informado pelo cliente (24355644000180) não bateu no
+dígito verificador oficial. Cliente reenviou corrigido: 24.345.644/0001-80
+— esse validou certinho e já está publicado no rodapé do site
+(`config.ts` > `CNPJ`).
+
+## Contas conectadas (21/07/2026)
+
+- **Google Analytics 4**: cliente criou a propriedade "Central das Cartas"
+  (guiado passo a passo pelo assistente). ID de medição `G-STR8GGZ13T`
+  salvo em `.env` (`NEXT_PUBLIC_GA4_ID`) — o componente `GoogleAnalytics.tsx`
+  já carrega o script automaticamente com essa variável preenchida.
+- Criado o arquivo `.env` real (a partir de `.env.example`) — não existia
+  ainda na pasta.
+- **Banco de dados (Neon Postgres)**: criado o projeto "Central das Cartas"
+  no Neon (mesma conta do Cote Seu Plano). `DATABASE_URL` real salva no
+  `.env` e `npx prisma migrate dev --name init` rodado com sucesso — tabelas
+  `Consultor`, `Carta` e `Lead` criadas. **Detalhe importante**: a string de
+  conexão com pooler (`...-pooler.c-12.us-east-1.aws.neon.tech`) dava
+  `P1001: Can't reach database server` ao rodar a migração — trocamos pela
+  conexão DIRETA (sem "-pooler") e funcionou de primeira. Fica registrado
+  para quando formos configurar a Vercel: pode ser necessário usar a direta
+  lá também, ou investigar se é só uma limitação do `prisma migrate`
+  especificamente (a documentação do Neon recomenda pooler para runtime e
+  direta para migração).
+  Ainda faltam: Resend (e-mail), WhatsApp Business Cloud API, Upstash (rate
+  limit) e ADMIN_USER/ADMIN_PASSWORD.
+- **Resend**: cliente já tem `RESEND_API_KEY` salva em `.env` (conta
+  "recreiosolidario"), mas o domínio `centraldascartas.com` ainda não foi
+  verificado — o plano grátis do Resend só permite 1 domínio por conta, e
+  essa conta já usa o domínio do Recreio Solidário. Decisão pendente:
+  assinar o Pro ($20/mês, permite mais domínios na mesma conta) ou criar
+  uma conta Resend separada e gratuita só para a Central das Cartas.
+  Enquanto isso não for resolvido, o envio de e-mail funciona só com o
+  remetente de teste do Resend, não com "@centraldascartas.com".
+- **WhatsApp Business Cloud API**: app "Central das Cartas" criado em
+  developers.facebook.com, produto WhatsApp configurado. Salvos em `.env`:
+  `WHATSAPP_BUSINESS_TOKEN` (token temporário de teste, válido ~24h),
+  `WHATSAPP_PHONE_NUMBER_ID` (1192977750569827) e
+  `WHATSAPP_NOTIFICATION_NUMBER` (5521983050601, número do cliente).
+  **Pendências:** (1) o token é temporário — antes de ir pra produção,
+  trocar por um permanente via System User (Etapa 3 do painel Meta,
+  "Verificação da empresa"); (2) a Cloud API só entrega mensagem de texto
+  livre se o destinatário já tiver iniciado conversa com o número comercial
+  nas últimas 24h — o cliente precisa mandar um "oi" pro número de teste
+  (+1 555 142-4200) pelo próprio WhatsApp pelo menos uma vez, ou o alerta de
+  lead novo vai falhar silenciosamente (função já é fail-safe, só loga o
+  erro, não derruba a criação do lead).

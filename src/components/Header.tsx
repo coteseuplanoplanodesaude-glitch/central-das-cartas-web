@@ -5,7 +5,10 @@ import { useState } from "react";
 import LogoMark from "./LogoMark";
 
 const LINKS = [
+  { href: "/servicos", label: "Serviços" },
   { href: "/como-funciona", label: "Como funciona" },
+  { href: "/tipos", label: "Tipos de consórcio" },
+  { href: "/vitrine", label: "Vitrine de cartas" },
   { href: "/comprar", label: "Comprar carta" },
   { href: "/vender", label: "Vender carta" },
   { href: "/blog", label: "Blog" },
