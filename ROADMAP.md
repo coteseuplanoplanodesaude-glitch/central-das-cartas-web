@@ -471,3 +471,25 @@ dígito verificador oficial. Cliente reenviou corrigido: 24.345.644/0001-80
 Seguros (`NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS`), decisão do Resend (Pro vs.
 conta separada), Upstash (rate limiting) e `ANTHROPIC_API_KEY` (chat de IA)
 — todos exigem decisão ou conta do cliente.
+
+## Upstash e chat de IA ativados (22/07/2026)
+
+- **Upstash (rate limiting)**: decisão do cliente foi reaproveitar o mesmo
+  banco Redis gratuito já usado no Cote Seu Plano (mesma conta Upstash),
+  em vez de criar um banco separado. `UPSTASH_REDIS_REST_URL` e
+  `UPSTASH_REDIS_REST_TOKEN` preenchidos no `.env` e na Vercel. O prefixo
+  `ratelimit:leads` já isola as chaves por tipo de ação; o único risco aceito
+  é uma pequena sobreposição de limite entre os dois sites para a mesma
+  faixa de IP em poucos minutos — irrelevante na prática.
+- **ANTHROPIC_API_KEY (chat de IA)**: reaproveitada a mesma chave da conta
+  Anthropic já usada no Cote Seu Plano — uma API key não é presa a
+  domínio/site, só a uso e faturamento da conta. Preenchida no `.env` e na
+  Vercel.
+- Redeploy de Produção disparado manualmente (commit `9d318a8`) para essas 2
+  variáveis novas entrarem em vigor — concluído em 57s, servindo em
+  `www.centraldascartas.com`.
+
+**Ainda pendente**: Instagram do grupo Melhor Seguros
+(`NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS`), decisão do Resend (Pro vs. conta
+separada), e — assim que a verificação de empresa da Meta for aprovada —
+trocar o token temporário do WhatsApp por um permanente.
