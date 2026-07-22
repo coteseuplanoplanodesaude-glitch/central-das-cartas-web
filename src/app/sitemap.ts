@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/vender",
     "/como-funciona",
     "/tipos",
+    "/rio-de-janeiro",
     "/contato",
     "/blog",
   ];

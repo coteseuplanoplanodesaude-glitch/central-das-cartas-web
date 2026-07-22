@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Central das Cartas",
   },
   description:
-    "Consultoria especializada em consórcios: compra e venda de cartas contempladas e em andamento, formação de novos consórcios, entrada em grupos em andamento e consultoria personalizada.",
+    "Consultoria em consórcios no Rio de Janeiro: compre ou venda cartas contempladas, forme um consórcio novo ou entre em um grupo em andamento.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Central das Cartas — Consultoria especializada em consórcios",
     description:
-      "Consultoria especializada em consórcios: compra e venda de cartas contempladas e em andamento, formação de novos consórcios, entrada em grupos em andamento e consultoria personalizada.",
+      "Consultoria em consórcios no Rio de Janeiro: compre ou venda cartas contempladas, forme um consórcio novo ou entre em um grupo em andamento.",
   },
 };
 
@@ -50,6 +50,14 @@ const organizationJsonLd = {
   parentOrganization: {
     "@type": "Organization",
     name: "Grupo Melhor Seguros",
+  },
+  // Reforço de SEO local (22/07/2026, auditoria de SEO): área de atuação
+  // real e já declarada em todo o site (RJ e região) — não é endereço
+  // fabricado, é o mercado-alvo já documentado em ROADMAP.md e nos textos
+  // do próprio site.
+  areaServed: {
+    "@type": "State",
+    name: "Rio de Janeiro",
   },
 };
 

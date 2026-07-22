@@ -46,6 +46,7 @@ export default function Footer() {
               <li><Link href="/vitrine">Vitrine de cartas</Link></li>
               <li><Link href="/comprar">Comprar carta</Link></li>
               <li><Link href="/vender">Vender carta</Link></li>
+              <li><Link href="/rio-de-janeiro">Consórcio no Rio de Janeiro</Link></li>
               <li><Link href="/blog">Blog</Link></li>
             </ul>
           </div>

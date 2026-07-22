@@ -65,9 +65,37 @@ export default function HomePage() {
                     Anunciar minha carta
                   </Link>
                 </div>
+
+                {/* CTA de consórcio novo — pedido do cliente (22/07/2026):
+                    destaque tipo Bradesco Consórcios, com "simular" (baixo
+                    compromisso) e "contratar" (alto compromisso) lado a lado.
+                    Como não temos tabela real de simulação da administradora,
+                    os dois levam ao formulário de consultoria (FORMAR_CONSORCIO)
+                    — é um consultor real quem faz a simulação, nunca um número
+                    calculado sem dado real por trás. */}
+                <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur-sm lg:mx-0 lg:text-left">
+                  <p className="text-sm font-semibold text-white">
+                    Quer um consórcio novo, direto com a administradora?
+                  </p>
+                  <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+                    <Link
+                      href="/contato?interesse=formar-consorcio"
+                      className="rounded-md border-2 border-white px-6 py-2.5 text-base font-semibold text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-white/10"
+                    >
+                      Simular consórcio novo
+                    </Link>
+                    <Link
+                      href="/contato?interesse=formar-consorcio"
+                      className="rounded-md bg-accent px-6 py-2.5 text-base font-semibold text-white shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-lg"
+                    >
+                      Contratar consórcio novo
+                    </Link>
+                  </div>
+                </div>
+
                 <p className="mt-6 text-sm text-white/70">
-                  Quer formar um consórcio novo, entrar em um grupo em andamento ou não
-                  sabe por onde começar?{" "}
+                  Quer entrar em um grupo em andamento ou não sabe por onde
+                  começar?{" "}
                   <Link href="/servicos" className="font-semibold text-white underline underline-offset-2">
                     Veja todos os nossos serviços
                   </Link>

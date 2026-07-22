@@ -13,9 +13,13 @@
  * URLs apontam direto para o CDN da Unsplash (images.unsplash.com) — sem
  * necessidade de baixar/hospedar o arquivo.
  */
+// Trocada em 22/07/2026 (pedido do cliente: "a primeira imagem da família no
+// site não está legal, precisamos de uma melhor") — mesma fonte (Unsplash,
+// licença livre para uso comercial), foto verificada como gratuita antes de
+// usar (botão "Baixar gratuitamente", não é imagem Unsplash+/Getty paga).
 export const IMAGEM_HERO_FAMILIA = {
-  url: "https://images.unsplash.com/photo-1758687125973-ec9932a4245b",
-  alt: "Família feliz sorrindo junta",
+  url: "https://images.unsplash.com/photo-1657912230234-87f45165424d",
+  alt: "Pai e mãe sorrindo com o filho pequeno no colo, em um parque",
 };
 
 export const IMAGENS_TIPO_CONSORCIO: Record<string, { url: string; alt: string }> = {

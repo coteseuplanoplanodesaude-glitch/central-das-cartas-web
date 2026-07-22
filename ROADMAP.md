@@ -430,3 +430,44 @@ dígito verificador oficial. Cliente reenviou corrigido: 24.345.644/0001-80
   (+1 555 142-4200) pelo próprio WhatsApp pelo menos uma vez, ou o alerta de
   lead novo vai falhar silenciosamente (função já é fail-safe, só loga o
   erro, não derruba a criação do lead).
+
+## Domínio, verificação de empresa e envs finais (22/07/2026)
+
+- **Domínio apontado**: o site já estava publicado na Vercel desde a Fase 1
+  (projeto `central-das-cartas-web-17nb`), mas o domínio próprio ainda não
+  resolvia — o registro A do `@` no GoDaddy apontava para o "WebsiteBuilder"
+  da própria GoDaddy (não para a Vercel), e o CNAME do `www` apontava de
+  volta para `centraldascartas.com` (loop). Corrigido no GoDaddy: A `@` →
+  `216.198.79.1`, CNAME `www` → `e5ca114d6869ab53.vercel-dns-017.com.`.
+  Propagou em minutos — `centraldascartas.com` e `www.centraldascartas.com`
+  resolvendo com "Valid Configuration" na Vercel e certificado HTTPS ativo.
+  Atenção para o futuro: existe também um projeto Vercel antigo chamado
+  `central-das-cartas-web` (sem sufixo) que **não** tem o domínio e não deve
+  recebê-lo por engano — o domínio pertence a `central-das-cartas-web-17nb`.
+- **Token do WhatsApp expirado**: confirmado via chamada à Graph API que o
+  token temporário gerado em 21/07 expirou às 15h (PDT) do mesmo dia, como
+  esperado (~24h de validade). O botão "Gerar token" no painel da Meta não
+  responde a clique automatizado (proteção deles contra scripts) — precisa
+  ser clicado manualmente pelo cliente sempre que expirar, enquanto não
+  existir token permanente.
+- **Verificação da empresa iniciada**: cliente enviou o formulário de
+  verificação de empresa na Meta (Etapa 3) com o nome legal "Melhor
+  Corretora de Seguros LTDA". O domínio pré-preenchido pela Meta
+  (`melhorcorretoradeseguros.com`) não existe mais como site — trocado para
+  `coteseuplano.com.br` antes de enviar. Status atual: "Em processamento"
+  (2 a 10 dias úteis). Quando aprovada, permite trocar o token temporário
+  por um permanente sem depender de clique manual repetido.
+- **CRON_SECRET gerado**: valor aleatório gerado localmente (openssl rand
+  hex 32) e salvo no `.env` e na Vercel — não dependia de conta externa.
+- **Contato público preenchido**: `NEXT_PUBLIC_WHATSAPP_NUMERO` (mesmo
+  número que já recebia notificação de lead, +55 21 98305-0601) e
+  `NEXT_PUBLIC_EMAIL_CONTATO` (claudiomelhorseguros@gmail.com) confirmados
+  pelo cliente e adicionados ao `.env` e à Vercel. Botão de WhatsApp, chat e
+  seção de contato do site deixam de ficar ocultos.
+- Redeploy disparado na Vercel para essas 3 variáveis novas entrarem em
+  vigor em produção.
+
+**Ainda pendente** (não resolvido nesta rodada): Instagram do grupo Melhor
+Seguros (`NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS`), decisão do Resend (Pro vs.
+conta separada), Upstash (rate limiting) e `ANTHROPIC_API_KEY` (chat de IA)
+— todos exigem decisão ou conta do cliente.
