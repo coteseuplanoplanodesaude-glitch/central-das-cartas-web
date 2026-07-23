@@ -9,6 +9,27 @@ import type { Post } from "@/types/post";
  */
 const POSTS: Post[] = [
   {
+    // Rascunho gerado em 23/07/2026 — poster diário do blog. Aguardando
+    // revisão humana (publicado: false). Tema escolhido por preencher uma
+    // lacuna real: quase todos os posts existentes falam do lado de quem
+    // vende a carta; este é o primeiro sob a ótica de quem quer comprar.
+    slug: "como-comprar-uma-carta-de-consorcio-contemplada",
+    titulo: "Como comprar uma carta de consórcio contemplada: passo a passo para quem quer comprar",
+    descricao:
+      "Veja o passo a passo geral de como funciona a compra de uma carta de consórcio contemplada, da escolha da cota até a formalização com a administradora.",
+    categoria: "Compra de carta",
+    publicadoEm: "2026-07-23",
+    paragrafos: [
+      "Comprar uma carta de consórcio já contemplada é uma forma de acessar o crédito para um bem — imóvel, veículo ou outra modalidade — sem esperar o prazo normal de sorteio ou sem precisar dar lance dentro de um grupo novo. Mas, assim como na venda, o processo tem etapas específicas que vale entender antes de procurar uma cota disponível.",
+      "O primeiro passo é definir claramente o que você procura: valor de crédito necessário, tipo de bem, e prazo restante que faz sentido para o seu planejamento. Ter esses critérios claros facilita filtrar as opções disponíveis em uma plataforma com curadoria, em vez de avaliar anúncios genéricos sem verificação prévia — um cuidado importante, já detalhado em outro artigo deste blog sobre os riscos de negociar sem curadoria.",
+      "Com uma cota de interesse identificada, o passo seguinte é pedir a documentação detalhada: saldo devedor atual, número de parcelas restantes, taxas envolvidas na transferência e situação cadastral do grupo. Esses números variam de carta para carta e de administradora para administradora, e são eles — não o valor de crédito anunciado — que determinam se a negociação faz sentido financeiramente.",
+      "Depois de alinhado o valor da cessão entre comprador e vendedor, o comprador passa por uma análise de cadastro feita pela própria administradora, já que estará assumindo as obrigações restantes do contrato original. Esse é um processo formal, com prazo próprio, que não depende só do acordo entre as partes.",
+      "A etapa final é a assinatura do termo de cessão de cota, que substitui formalmente o participante original pelo novo. Só depois dessa formalização — nunca antes, por meio de acordos informais ou pagamentos antecipados fora do processo oficial — a transferência deve ser considerada concluída.",
+      "Um consultor da Central das Cartas pode acompanhar todo esse processo do lado de quem compra: ajudando a levantar a documentação da cota, confirmar os números reais junto à administradora e conduzir a negociação até a formalização, reduzindo o risco de surpresas no meio do caminho.",
+    ],
+    publicado: false,
+  },
+  {
     slug: "o-que-e-carta-de-consorcio-contemplada",
     titulo: "O que é uma carta de consórcio contemplada",
     descricao:
@@ -22,6 +43,7 @@ const POSTS: Post[] = [
       "Como cada consórcio tem regras próprias — sobre prazo, taxa de administração, saldo devedor e condições de transferência —, não existe um valor ou uma condição padrão de mercado para todas as cartas. Cada negociação depende dos detalhes específicos daquela cota, e é isso que a curadoria da Central das Cartas busca deixar claro antes de qualquer contato entre comprador e vendedor.",
       "Antes de comprar ou vender uma carta contemplada, o mais seguro é confirmar com um consultor os detalhes daquela cota específica — saldo devedor, parcelas restantes, taxas e documentação exigida —, em vez de se basear apenas no valor de crédito anunciado.",
     ],
+    publicado: true,
   },
   {
     slug: "como-funciona-lance-e-sorteio-no-consorcio",
@@ -37,6 +59,7 @@ const POSTS: Post[] = [
       "Para quem está avaliando comprar uma carta, entender se a contemplação foi por sorteio ou por lance ajuda a interpretar melhor o saldo devedor e o prazo restante — mas o único jeito de confirmar os números exatos daquela cota específica é consultando a documentação fornecida pela administradora, nunca por estimativa genérica.",
       "Por isso, antes de fechar qualquer negociação, o recomendado é que um consultor confirme junto à documentação da carta como se deu a contemplação e quais são as condições reais de saldo e prazo — informação que não deve ser assumida com base só no tipo de contemplação.",
     ],
+    publicado: true,
   },
   {
     slug: "documentacao-necessaria-para-transferir-cota",
@@ -52,6 +75,7 @@ const POSTS: Post[] = [
       "Como os documentos exigidos e o tempo de aprovação variam por administradora, o caminho mais seguro é levantar essa lista específica assim que uma negociação avança, em vez de presumir que o processo será igual ao de outra carta ou outra administradora já negociada antes.",
       "Um consultor da Central das Cartas acompanha esse levantamento junto à administradora responsável pela carta, para que tanto comprador quanto vendedor saibam exatamente o que precisa ser reunido antes de avançar com a negociação.",
     ],
+    publicado: true,
   },
   {
     slug: "riscos-de-comprar-carta-contemplada-sem-curadoria",
@@ -67,6 +91,7 @@ const POSTS: Post[] = [
       "Há também o risco mais básico de fraude: anúncios de cartas que não existem, ou que já foram vendidas para outra pessoa, aproveitando a pressa de quem quer fechar negócio rápido. Verificar a existência e a situação real da carta antes de qualquer pagamento é o cuidado mais importante nesse tipo de negociação.",
       "A curadoria da Central das Cartas busca reduzir esses riscos verificando informações da carta antes de ela entrar no marketplace, e um consultor acompanha a negociação do primeiro contato até a formalização junto à administradora — mas cabe sempre ao comprador e ao vendedor confirmar, na documentação oficial, os detalhes finais antes de fechar negócio.",
     ],
+    publicado: true,
   },
   {
     slug: "como-vender-sua-carta-contemplada",
@@ -82,6 +107,7 @@ const POSTS: Post[] = [
       "A etapa final é a formalização: o comprador passa por análise de cadastro da administradora, a documentação de ambas as partes é apresentada, e a cessão de cota é assinada, substituindo formalmente o participante original pelo novo.",
       "Um consultor da Central das Cartas pode acompanhar todo esse processo, ajudando a organizar a documentação, divulgar a carta para o público certo e conduzir a negociação até a formalização junto à administradora.",
     ],
+    publicado: true,
   },
   {
     slug: "taxas-e-custos-na-transferencia-de-cota",
@@ -97,6 +123,7 @@ const POSTS: Post[] = [
       "Como os valores exatos dependem da administradora, do grupo e das condições específicas daquela carta, o caminho mais seguro é pedir, antes de fechar negócio, um detalhamento por escrito de todas as taxas envolvidas na transferência — nunca presumir que serão iguais às de outra negociação já feita antes.",
       "Um consultor da Central das Cartas ajuda a levantar esse detalhamento junto à administradora responsável, para que tanto comprador quanto vendedor tenham clareza do custo total antes de avançar com a negociação.",
     ],
+    publicado: true,
   },
   {
     slug: "vale-a-pena-vender-carta-contemplada",
@@ -111,6 +138,7 @@ const POSTS: Post[] = [
       "Também vale considerar o tempo que faltaria para a contemplação, caso a pessoa optasse por não vender e seguir pagando até usar o crédito diretamente — em alguns casos esse prazo pode ser longo, dependendo do grupo e da forma de contemplação.",
       "Antes de decidir, o mais seguro é conversar com um consultor sobre o cenário específico daquela carta: saldo devedor, prazo restante, condições da administradora e o que o titular pretende fazer com o valor da negociação. Não existe fórmula genérica que sirva para todas as cartas.",
     ],
+    publicado: true,
   },
   {
     slug: "quanto-vale-minha-carta-de-consorcio",
@@ -125,6 +153,7 @@ const POSTS: Post[] = [
       "Para ter uma primeira ideia, um cálculo simples é considerar o valor do crédito menos o saldo devedor — esse número dá um ponto de partida, mas não é o valor final de negociação, que também depende de condições específicas da administradora e do interesse de quem está comprando naquele momento.",
       "Na Central das Cartas, a calculadora na página de venda usa exatamente essa conta (crédito menos saldo devedor) para dar uma estimativa inicial. A proposta final, no entanto, sempre vem de uma análise completa feita por um consultor, considerando também administradora, grupo, prazo e liquidez de mercado.",
     ],
+    publicado: true,
   },
   {
     slug: "carta-contemplada-ou-em-andamento-qual-vende-mais",
@@ -139,6 +168,7 @@ const POSTS: Post[] = [
       "Isso não significa que uma cota em andamento não tenha valor: dependendo de quanto já foi pago e das condições do grupo, ela pode ser uma opção interessante para quem quer entrar em um consórcio com parte do caminho já percorrido, geralmente com um investimento menor do que começar um grupo do zero.",
       "O tipo de comprador interessado tende a variar entre os dois casos — por isso, ter curadoria e divulgação para o público certo faz diferença tanto para quem vende uma carta contemplada quanto para quem vende uma cota em andamento.",
     ],
+    publicado: true,
   },
   {
     slug: "como-evitar-golpes-na-venda-de-cartas",
@@ -153,6 +183,7 @@ const POSTS: Post[] = [
       "Vale também desconfiar de propostas com pressa excessiva (“só pode fechar hoje”) ou de compradores que evitam confirmar a própria identidade e dados de contato — negociações sérias suportam bem verificação e um tempo razoável de análise.",
       "Ter curadoria e um consultor acompanhando a negociação — como no processo da Central das Cartas — ajuda a reduzir esse tipo de risco, já que a formalização segue sempre o caminho oficial junto à administradora responsável, e o pagamento ao vendedor acontece depois da conclusão desse processo, não antes.",
     ],
+    publicado: true,
   },
   {
     slug: "quanto-tempo-demora-para-vender-uma-carta",
@@ -167,11 +198,20 @@ const POSTS: Post[] = [
       "Outro fator é o tempo de análise de cadastro e aprovação da transferência pela própria administradora, que é uma etapa formal e não depende só do vendedor ou do comprador — esse prazo varia de administradora para administradora.",
       "Ter a documentação da carta organizada desde o início — situação do saldo devedor, parcelas restantes, dados cadastrais — ajuda a não perder tempo depois que um comprador interessado aparece. É por isso que a análise inicial da Central das Cartas já levanta esses pontos assim que a carta é cadastrada.",
     ],
+    publicado: true,
   },
 ];
 
 export function getAllPosts(): Post[] {
   return [...POSTS].sort((a, b) => (a.publicadoEm < b.publicadoEm ? 1 : -1));
+}
+
+// Adicionado em 23/07/2026 — só os posts com publicado=true entram na
+// listagem pública /blog e no sitemap. getAllPosts() continua retornando
+// tudo (usado em generateStaticParams, pra rascunho ficar acessível por
+// URL direta durante a revisão).
+export function getPostsPublicados(): Post[] {
+  return getAllPosts().filter((post) => post.publicado);
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

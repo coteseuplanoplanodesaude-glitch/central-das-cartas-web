@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsPublicados } from "@/lib/posts";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  const posts = getPostsPublicados();
 
   return (
     <Container className="py-16 sm:py-20">

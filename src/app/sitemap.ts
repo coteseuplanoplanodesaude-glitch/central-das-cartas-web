@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsPublicados } from "@/lib/posts";
 import { getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 import { SITE_URL } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.7,
   }));
 
-  const posts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const posts: MetadataRoute.Sitemap = getPostsPublicados().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.publicadoEm),
     changeFrequency: "monthly",
