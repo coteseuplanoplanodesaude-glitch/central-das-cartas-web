@@ -172,7 +172,7 @@ const POSTS: Post[] = [
   },
   {
     slug: "como-evitar-golpes-na-venda-de-cartas",
-    titulo: "Como evitar golpes na venda de cartas de consórcio",
+    titulo: "Como evitar golpes na venda de cartas",
     descricao:
       "Cuidados que quem está vendendo uma carta de consórcio deve ter para evitar golpes durante a negociação.",
     categoria: "Segurança",

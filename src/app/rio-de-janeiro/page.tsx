@@ -8,7 +8,7 @@ import { getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 import { buildFaqJsonLd } from "@/lib/marketplaceInfo";
 
 export const metadata: Metadata = {
-  title: "Consórcio no Rio de Janeiro: comprar e vender carta contemplada",
+  title: "Consórcio no Rio de Janeiro",
   description:
     "Compre ou venda carta de consórcio contemplada no Rio de Janeiro com a Central das Cartas: imóvel, veículo, moto ou serviços, com consultoria especializada.",
   alternates: {
