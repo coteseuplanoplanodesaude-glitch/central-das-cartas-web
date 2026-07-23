@@ -57,8 +57,44 @@ export default async function CartaDetalhePage({ params }: Props) {
 
   const tipoLabel = TIPO_CONSORCIO_LABEL[carta.tipo] ?? carta.tipo;
 
+  // Schema.org Product/Offer (auditoria SEO de 23/07/2026, item pendente).
+  // Preço = valorCarta, o valor real que o comprador paga pela cota (não o
+  // valorCredito, que é o crédito contratado). Availability sempre InStock
+  // porque a query acima já filtra statusPublicacao: "PUBLICADA" - uma carta
+  // vendida/removida da vitrine deixa de estar nesse status e a página
+  // retorna 404 (notFound), então nenhuma carta "esgotada" chega a renderizar
+  // este schema.
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `Carta de consórcio de ${tipoLabel} — ${carta.administradora}`,
+    description:
+      carta.descricao ??
+      `Carta de consórcio de ${tipoLabel.toLowerCase()} da ${carta.administradora}, em ${carta.cidade}/${carta.estado}.`,
+    brand: {
+      "@type": "Organization",
+      name: carta.administradora,
+    },
+    category: tipoLabel,
+    offers: {
+      "@type": "Offer",
+      price: Number(carta.valorCarta),
+      priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/vitrine/${carta.id}`,
+      seller: {
+        "@type": "Organization",
+        name: "Central das Cartas",
+      },
+    },
+  };
+
   return (
     <Container className="py-16 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <Reveal>
         <Link href="/vitrine" className="text-sm text-primary hover:underline">
           ← Voltar para a vitrine
