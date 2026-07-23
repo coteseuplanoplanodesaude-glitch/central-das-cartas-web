@@ -9,10 +9,10 @@ import type { Post } from "@/types/post";
  */
 const POSTS: Post[] = [
   {
-    // Rascunho gerado em 23/07/2026 — poster diário do blog. Aguardando
-    // revisão humana (publicado: false). Tema escolhido por preencher uma
-    // lacuna real: quase todos os posts existentes falam do lado de quem
-    // vende a carta; este é o primeiro sob a ótica de quem quer comprar.
+    // Tema escolhido por preencher uma lacuna real: quase todos os posts
+    // existentes falam do lado de quem vende a carta; este é o primeiro
+    // sob a ótica de quem quer comprar. Revisado e aprovado pelo cliente
+    // em 23/07/2026.
     slug: "como-comprar-uma-carta-de-consorcio-contemplada",
     titulo: "Como comprar uma carta de consórcio contemplada: passo a passo para quem quer comprar",
     descricao:
@@ -27,7 +27,7 @@ const POSTS: Post[] = [
       "A etapa final é a assinatura do termo de cessão de cota, que substitui formalmente o participante original pelo novo. Só depois dessa formalização — nunca antes, por meio de acordos informais ou pagamentos antecipados fora do processo oficial — a transferência deve ser considerada concluída.",
       "Um consultor da Central das Cartas pode acompanhar todo esse processo do lado de quem compra: ajudando a levantar a documentação da cota, confirmar os números reais junto à administradora e conduzir a negociação até a formalização, reduzindo o risco de surpresas no meio do caminho.",
     ],
-    publicado: false,
+    publicado: true,
   },
   {
     slug: "o-que-e-carta-de-consorcio-contemplada",
