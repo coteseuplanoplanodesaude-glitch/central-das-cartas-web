@@ -150,6 +150,17 @@ export default function TipoConsorcioPage({ params }: { params: { tipo: string }
         </Container>
       </div>
 
+      {tipo.secaoReforco && (
+        <Container>
+          <h2 className="text-2xl font-bold text-primary">{tipo.secaoReforco.titulo}</h2>
+          <div className="mt-4 max-w-2xl space-y-4">
+            {tipo.secaoReforco.paragrafos.map((paragrafo, i) => (
+              <p key={i} className="text-slate-600">{paragrafo}</p>
+            ))}
+          </div>
+        </Container>
+      )}
+
       <Container>
         <h2 className="text-2xl font-bold text-primary">Perguntas frequentes</h2>
         <div className="mt-6 space-y-4">

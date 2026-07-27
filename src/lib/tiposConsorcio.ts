@@ -6,6 +6,13 @@ export interface TipoConsorcioInfo {
   paragrafos: string[];
   faqEspecifico: { pergunta: string; resposta: string }[];
   postsRelacionados: string[]; // slugs de src/lib/posts.ts
+  /**
+   * Seção de reforço de SEO opcional: H2 + parágrafo(s) próprios, usados
+   * para cobrir um termo de busca específico sem duplicar o conteúdo já
+   * existente em `paragrafos`. Ver fila priorizada do relatório
+   * "Estrategia-SEO-3-sites-23-07-2026.docx", seção 2.5.
+   */
+  secaoReforco?: { titulo: string; paragrafos: string[] };
 }
 
 /**
@@ -61,6 +68,19 @@ export const TIPOS_CONSORCIO: TipoConsorcioInfo[] = [
       },
     ],
     postsRelacionados: ["o-que-e-carta-de-consorcio-contemplada", "taxas-e-custos-na-transferencia-de-cota"],
+    // Reforço de SEO (fila do relatório 23/07/2026): termo "carros no
+    // consórcio", 40.500 buscas/mês. Conteúdo novo (comparação contemplada
+    // x consórcio novo), reaproveitando apenas fatos já publicados em
+    // src/lib/posts.ts (sem juros, taxa de administração, sorteio/lance) —
+    // não duplica os parágrafos acima, que falam de venda/negociação da
+    // carta já contemplada.
+    secaoReforco: {
+      titulo: "Carros no consórcio: carta contemplada ou consórcio novo?",
+      paragrafos: [
+        "Quem pesquisa carros no consórcio geralmente encontra dois caminhos possíveis: comprar uma carta já contemplada, com o crédito disponível logo após a transferência de cota, ou entrar em um grupo novo, participando dos sorteios e lances até ser contemplado. A escolha entre os dois depende principalmente do quanto se pode esperar e do valor disponível para negociar a cota agora.",
+        "Nos dois casos, carros no consórcio seguem a mesma lógica: não há cobrança de juros, e o principal custo é a taxa de administração cobrada pela administradora do grupo, além de eventual seguro — o percentual varia de administradora para administradora. Um consultor da Central das Cartas ajuda a comparar as duas alternativas considerando prazo e objetivo antes de qualquer decisão.",
+      ],
+    },
   },
   {
     slug: "moto",
