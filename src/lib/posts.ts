@@ -200,6 +200,55 @@ const POSTS: Post[] = [
     ],
     publicado: true,
   },
+  {
+    // Rascunho gerado automaticamente em 24/07/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente cobre a decisão de entrar
+    // em um consórcio novo (formação de grupo), só compra/venda de carta
+    // já contemplada e cota em andamento. Sem números específicos —
+    // conteúdo educativo sobre o que checar antes de assinar. Revisado e
+    // aprovado pelo cliente em 27/07/2026.
+    slug: "o-que-avaliar-antes-de-entrar-em-um-consorcio-novo",
+    titulo: "Consórcio novo: o que avaliar",
+    descricao:
+      "Pontos que costumam pesar na decisão de entrar em um consórcio novo, antes de assinar contrato com qualquer administradora.",
+    categoria: "Consórcio",
+    publicadoEm: "2026-07-24",
+    paragrafos: [
+      "Entrar em um consórcio novo é uma decisão diferente de comprar uma carta já contemplada. Na carta contemplada, o crédito já está garantido e o comprador só espera a aprovação da transferência pela administradora. Em um grupo novo, o participante entra desde o início e depende de sorteio ou lance para ser contemplado — o que pode levar mais tempo, mas em geral custa menos para entrar. Entender essa diferença é o primeiro passo antes de decidir qual caminho faz mais sentido.",
+      "Um ponto central é a taxa de administração: o percentual cobrado e a forma como ele é diluído ao longo do prazo variam de administradora para administradora, e não existe um padrão único de mercado. Antes de assinar, vale pedir uma simulação detalhada mostrando o valor da parcela mês a mês, não apenas o percentual anunciado isoladamente.",
+      "O prazo do grupo também merece atenção: consórcio é um compromisso de médio ou longo prazo, e faz sentido avaliar se o valor da parcela é sustentável durante todo esse período — não só nos primeiros meses. Atrasos ou desistência ao longo do caminho costumam ter condições específicas, detalhadas no contrato.",
+      "Vale entender também a política de lance daquele grupo — se existe lance livre, lance embutido ou lance fixo, e como funciona o fundo de reserva usado para cobrir eventuais inadimplências do grupo. Essas regras variam de administradora para administradora e de grupo para grupo, e influenciam diretamente a chance e o momento de contemplação.",
+      "Por fim, é importante ler com atenção as regras de desistência: o que acontece se o participante quiser sair do grupo antes de ser contemplado, e em que condições os valores pagos são devolvidos. Essa informação deve constar formalmente no contrato — não deve ser assumida com base em conversa informal com o vendedor da cota.",
+      "Um consultor da Central das Cartas pode ajudar a comparar as opções — consórcio novo, cota em andamento ou carta já contemplada — considerando o prazo e o objetivo de quem está decidindo, antes de qualquer contrato ser assinado.",
+    ],
+    publicado: true,
+  },
+  {
+    // Rascunho gerado automaticamente em 25/07/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente compara consórcio com
+    // financiamento — todos os posts atuais falam de compra/venda de
+    // carta contemplada ou funcionamento interno do consórcio, mas não
+    // dessa dúvida comum de quem ainda está decidindo qual caminho seguir
+    // pra adquirir um bem. Conteúdo educativo, sem citar juros, taxas ou
+    // prazos específicos de nenhuma instituição — só o mecanismo geral
+    // (conhecido e regulado) de cada modalidade. Revisado e aprovado pelo
+    // cliente em 27/07/2026.
+    slug: "consorcio-ou-financiamento-qual-escolher",
+    titulo: "Consórcio ou financiamento",
+    descricao:
+      "Entenda as diferenças entre entrar em um consórcio e fazer um financiamento, e o que costuma pesar na hora de escolher entre os dois.",
+    categoria: "Consórcio",
+    publicadoEm: "2026-07-25",
+    paragrafos: [
+      "Quem está planejando adquirir um imóvel, veículo ou outro bem de maior valor costuma esbarrar na mesma dúvida: entrar em um consórcio ou fazer um financiamento? São duas formas de crédito com lógicas bem diferentes, e entender essa diferença ajuda mais do que comparar só o valor da parcela anunciada.",
+      "No consórcio, não há cobrança de juros — o custo principal é a taxa de administração, cobrada pela administradora do grupo, além de eventual seguro. Em contrapartida, o acesso ao crédito não é imediato: só acontece quando o participante é contemplado, por sorteio ou por lance, o que pode levar tempo variável dependendo do grupo.",
+      "No financiamento, o crédito costuma ser liberado logo após a aprovação e o pagamento da entrada, o que resolve a questão do tempo. Em troca, o financiamento embute juros e outros encargos definidos pela instituição financeira, que tendem a tornar o custo total mais alto ao longo do prazo — variando conforme a taxa contratada e as condições de cada instituição.",
+      "Existe ainda um caminho intermediário: comprar uma carta de consórcio já contemplada de outra pessoa. Isso dá acesso ao crédito sem esperar pelo sorteio ou lance — de forma parecida com o financiamento nesse ponto —, mas o custo segue a lógica do consórcio (saldo devedor da cota e taxa de administração), e não a de juros bancários. Por isso vale considerar essa opção antes de descartar o consórcio só pela questão do tempo de espera.",
+      "Não existe uma resposta certa para todo mundo: a escolha depende do prazo disponível, da urgência em usar o bem e de quanto pesa o custo total esperado em cada alternativa. O caminho mais seguro é comparar simulações reais de consórcio e financiamento para o mesmo valor de crédito, e não decidir só com base em uma parcela isolada.",
+      "Um consultor da Central das Cartas pode ajudar a comparar essas alternativas — consórcio novo, financiamento tradicional ou compra de carta já contemplada — considerando o prazo e o objetivo de quem está decidindo.",
+    ],
+    publicado: true,
+  },
 ];
 
 export function getAllPosts(): Post[] {
