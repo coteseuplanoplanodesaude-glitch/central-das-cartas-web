@@ -249,6 +249,31 @@ const POSTS: Post[] = [
     ],
     publicado: true,
   },
+  {
+    // Rascunho gerado automaticamente em 27/07/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente compara consórcio de
+    // imóvel com o de veículo — os posts atuais tratam de compra/venda de
+    // carta contemplada e do funcionamento geral do consórcio, mas não da
+    // diferença entre modalidades de bem. Conteúdo educativo e genérico
+    // (mecanismo de reajuste e prazo, sem citar índice, percentual ou
+    // prazo fixo de nenhuma administradora específica). publicado=false
+    // até revisão humana.
+    slug: "consorcio-de-imovel-ou-de-veiculo-diferencas",
+    titulo: "Consórcio de imóvel x veículo",
+    descricao:
+      "Entenda as principais diferenças entre consórcio de imóvel e de veículo, e como isso pode influenciar a avaliação de uma carta contemplada.",
+    categoria: "Consórcio",
+    publicadoEm: "2026-07-27",
+    paragrafos: [
+      "Consórcio não é uma modalidade única: existe consórcio de imóvel, de veículo, de moto e de outros bens ou serviços, cada um com regras próprias definidas pela administradora e pelo grupo. Antes de comparar duas cartas contempladas ou de decidir entrar em um grupo novo, vale entender que imóvel e veículo seguem lógicas bastante diferentes em pontos centrais, como reajuste e prazo.",
+      "Um dos pontos que mais diferencia as duas modalidades é a forma de reajuste do crédito e das parcelas ao longo do tempo. Consórcios de imóvel costumam ser corrigidos por um índice ligado ao setor da construção civil, enquanto consórcios de veículo costumam acompanhar o preço de mercado do bem (uma tabela de referência do próprio veículo). Isso significa que o valor de crédito de uma carta pode mudar de forma diferente conforme a modalidade — e o índice exato aplicado varia por administradora, por isso deve ser confirmado na documentação de cada grupo, não presumido.",
+      "O prazo também costuma ser bem diferente entre as duas modalidades: grupos de consórcio de imóvel tendem a ter prazos mais longos, já que o valor de crédito costuma ser maior; grupos de veículo tendem a ter prazos mais curtos. Isso influencia diretamente o tempo que um participante pode esperar até a contemplação por sorteio, e também o horizonte de quem está comprando uma cota em andamento (ainda não contemplada).",
+      "Para quem está avaliando uma carta já contemplada, essa diferença de modalidade também aparece na relação entre saldo devedor e parcelas restantes. Uma carta de imóvel contemplada há pouco tempo pode ter um número maior de parcelas pela frente simplesmente porque o grupo tem um prazo total mais longo — o que não é, por si só, bom nem ruim, mas precisa entrar na conta de quem está comparando duas cartas de modalidades diferentes.",
+      "Outro ponto prático é a documentação: tanto para comprar quanto para vender uma carta, o que muda entre imóvel e veículo costuma ser o tipo de bem final vinculado ao crédito e as condições específicas da administradora daquele grupo — mas o processo de cessão de cota (levantar documentação, aprovação de cadastro do novo participante, assinatura do termo de cessão) segue a mesma lógica geral nas duas modalidades.",
+      "Um consultor da Central das Cartas pode ajudar a comparar cartas contempladas de diferentes modalidades — considerando reajuste, prazo restante e saldo devedor de cada uma — para que a comparação não fique só no valor de crédito anunciado.",
+    ],
+    publicado: false,
+  },
 ];
 
 export function getAllPosts(): Post[] {
