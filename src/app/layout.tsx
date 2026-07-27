@@ -19,6 +19,16 @@ export const metadata: Metadata = {
   description:
     "Consultoria em consórcios no Rio de Janeiro: compre ou venda cartas contempladas, forme um consórcio novo ou entre em um grupo em andamento.",
   alternates: { canonical: SITE_URL },
+  // Verificação de propriedade no Google Search Console (27/07/2026). O
+  // código vem do .env (NEXT_PUBLIC_GSC_VERIFICATION) porque ainda não foi
+  // gerado — enquanto a variável não existir, nenhuma meta tag é emitida,
+  // em vez de emitir uma tag com código falso. Para ativar: Search Console
+  // > Adicionar propriedade > prefixo de URL (https://www.centraldascartas.com)
+  // > método "Tag HTML" > copiar só o valor do content= para o .env local e
+  // para o Vercel (Production) > redeploy > clicar em Verificar.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
   openGraph: {
     type: "website",
     locale: "pt_BR",

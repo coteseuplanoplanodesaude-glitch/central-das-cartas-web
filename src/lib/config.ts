@@ -5,7 +5,7 @@
 // Ver ROADMAP.md, seção "O que depende de você".
 export const WHATSAPP_NUMERO = process.env.NEXT_PUBLIC_WHATSAPP_NUMERO ?? "";
 export const EMAIL_CONTATO = process.env.NEXT_PUBLIC_EMAIL_CONTATO ?? "";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://centraldascartas.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.centraldascartas.com";
 
 // Confirmado pelo cliente (21/07/2026): a Central das Cartas faz parte do
 // grupo Melhor Seguros. O link @moreiraseguros enviado antes não era o
