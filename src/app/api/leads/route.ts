@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { notificarNovoLead, confirmarRecebimentoLead } from "@/lib/notifications";
 import { notificarNovoLeadWhatsapp } from "@/lib/whatsapp";
+import { sincronizarLeadHubSpot } from "@/lib/hubspot";
 import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
@@ -80,12 +81,21 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  // Não usamos await aqui de propósito: a resposta ao usuário não deve
-  // esperar o envio das notificações. Falhas são só logadas, nunca derrubam
-  // a criação do lead (ver notifications.ts e whatsapp.ts).
-  notificarNovoLead(lead);
-  notificarNovoLeadWhatsapp(lead);
-  confirmarRecebimentoLead(lead);
+  // CORREÇÃO (28/07/2026): este bloco era fire-and-forget (sem await) até
+  // aqui — exatamente o bug já diagnosticado e corrigido no projeto irmão
+  // Cote Seu Plano (ver api/leads/route.ts de lá): em ambiente serverless
+  // (Vercel), a função é congelada logo depois da resposta ser enviada, e
+  // chamadas de rede sem await ficam sujeitas a serem cortadas antes de
+  // terminar — o que fazia o e-mail de "Novo lead" quase nunca chegar,
+  // mesmo com RESEND_API_KEY configurada. Falhas continuam só logadas,
+  // nunca derrubam a criação do lead (ver notifications.ts e whatsapp.ts);
+  // Promise.all é só para rodar as 4 em paralelo, não para propagar erro.
+  await Promise.all([
+    notificarNovoLead(lead),
+    notificarNovoLeadWhatsapp(lead),
+    confirmarRecebimentoLead(lead),
+    sincronizarLeadHubSpot(lead),
+  ]);
 
   return NextResponse.json({ id: lead.id }, { status: 201 });
 }
