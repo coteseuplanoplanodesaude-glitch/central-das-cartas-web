@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/como-funciona",
     "/tipos",
     "/rio-de-janeiro",
+    "/o-que-e-carta-de-credito-contemplada",
     "/contato",
     "/blog",
   ];
