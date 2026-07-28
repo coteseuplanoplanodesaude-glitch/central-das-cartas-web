@@ -47,6 +47,20 @@ export const TIPOS_CONSORCIO: TipoConsorcioInfo[] = [
       "o-que-e-carta-de-consorcio-contemplada",
       "documentacao-necessaria-para-transferir-cota",
     ],
+    // Reforço de SEO (fila do relatório 23/07/2026, item 2): termo
+    // "consórcio para casas", 8.100 buscas/mês, CPC alto (US$3,85). Conteúdo
+    // novo (comparação contemplada x consórcio novo para quem quer comprar
+    // casa), reaproveitando apenas fatos já publicados em src/lib/posts.ts
+    // (sem juros, taxa de administração, prazo mais longo em imóvel) — não
+    // duplica os parágrafos acima, que falam de venda/negociação da carta
+    // já contemplada.
+    secaoReforco: {
+      titulo: "Consórcio para casas: carta contemplada ou consórcio novo?",
+      paragrafos: [
+        "Quem pesquisa consórcio para casas costuma encontrar dois caminhos: comprar uma carta de imóvel já contemplada, com o crédito disponível logo após a transferência de cota, ou entrar em um grupo novo e aguardar a contemplação por sorteio ou lance. A escolha entre os dois depende principalmente do prazo que se pode esperar e do valor disponível para negociar a cota agora.",
+        "Nos dois casos, consórcio para casas segue a mesma lógica dos demais bens: não há cobrança de juros, e o principal custo é a taxa de administração cobrada pela administradora do grupo, além de eventual seguro. Como o valor de crédito de imóvel costuma ser mais alto, os grupos tendem a ter prazos mais longos que os de veículo — o que também influencia o saldo devedor e as parcelas restantes de uma carta já contemplada. Um consultor da Central das Cartas ajuda a comparar as duas alternativas antes de qualquer decisão.",
+      ],
+    },
   },
   {
     slug: "veiculo",
