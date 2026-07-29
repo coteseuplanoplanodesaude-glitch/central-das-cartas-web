@@ -509,3 +509,40 @@ permanente.
 - Remetente `leads@centraldascartas.com` (já hardcoded em
   `src/lib/notifications.ts`) agora funciona de verdade — antes só o
   remetente de teste do Resend enviava e-mail.
+
+## SEO técnico: blog com H2/FAQ/conclusão, replicado do Cote Seu Plano (29/07/2026)
+
+Mesmo gap identificado e corrigido no projeto irmão: as páginas de post do
+blog (`blog/[slug]/page.tsx`) tinham só H1 + parágrafos soltos, sem H2, sem
+FAQ, sem conclusão, sem link para posts relacionados.
+
+**Infra criada (replicada do Cote Seu Plano, adaptada às cores do projeto —
+`primary`/`accent` já existiam no `tailwind.config.ts`, então os componentes
+foram copiados sem alteração de classe):**
+- `types/post.ts`: `SecaoPost` + campos opcionais `secoes?`, `faq?`,
+  `conclusao?`, `postsRelacionados?` no `Post` — mesma migração incremental
+  não-destrutiva (nenhum post quebra por não ter os campos novos).
+- `src/components/FaqAccordion.tsx` e `src/components/TocSidebar.tsx` —
+  copiados do Cote Seu Plano.
+- `blog/[slug]/page.tsx` reescrito para renderizar `secoes` com H2 + índice
+  lateral, FAQ em `<details>` + `FAQPage` schema (usando o `buildFaqJsonLd`
+  que já existia em `lib/marketplaceInfo.ts`), seção "Conclusão" e "Leia
+  também" com posts relacionados reais.
+
+**Conteúdo**: os 14 posts com `publicado: true` foram reescritos com
+`secoes`/`faq`/`conclusao`/`postsRelacionados`. Os 3 rascunhos com
+`publicado: false` (`consorcio-de-imovel-ou-de-veiculo-diferencas`,
+`comprar-cota-em-andamento-o-que-avaliar`, `desistir-ou-vender-cota-de-
+consorcio`) ficaram de fora — vão receber o mesmo tratamento quando forem
+aprovados e publicados, para não gastar esforço em conteúdo que ainda pode
+mudar na revisão humana.
+
+`tsc --noEmit` limpo após cada lote. Commits: `eb3f37e` (infra + 4 posts),
+`ddc1c56` (+4), `eef01f5` (+4), `fda8f63` (últimos 2 — 14/14 concluído).
+Nenhum dado fabricado — taxa, prazo e percentual seguem como no original
+("varia por administradora, confirme com um consultor").
+
+**Pendente**: publicar (`publicar-site.bat`), e depois replicar o mesmo
+padrão para a Recreio Solidário — mas o código desse terceiro site não está
+acessível nesta pasta de trabalho (só arquivos de prospecção de leads em
+`apify-leads/`), então essa etapa depende de acesso ao repositório dele.
