@@ -843,6 +843,64 @@ const POSTS: Post[] = [
       "Por fim, é importante ler com atenção as regras de desistência: o que acontece se o participante quiser sair do grupo antes de ser contemplado, e em que condições os valores pagos são devolvidos. Essa informação deve constar formalmente no contrato — não deve ser assumida com base em conversa informal com o vendedor da cota.",
       "Um consultor da Central das Cartas pode ajudar a comparar as opções — consórcio novo, cota em andamento ou carta já contemplada — considerando o prazo e o objetivo de quem está decidindo, antes de qualquer contrato ser assinado.",
     ],
+    secoes: [
+      {
+        id: "consorcio-novo-x-carta-contemplada",
+        titulo: "Consórcio novo x carta já contemplada",
+        paragrafos: [
+          "Entrar em um consórcio novo é uma decisão diferente de comprar uma carta já contemplada. Na carta contemplada, o crédito já está garantido e o comprador só espera a aprovação da transferência pela administradora. Em um grupo novo, o participante entra desde o início e depende de sorteio ou lance para ser contemplado — o que pode levar mais tempo, mas em geral custa menos para entrar.",
+        ],
+      },
+      {
+        id: "taxa-de-administracao",
+        titulo: "A taxa de administração merece atenção",
+        paragrafos: [
+          "Um ponto central é a taxa de administração: o percentual cobrado e a forma como ele é diluído ao longo do prazo variam de administradora para administradora, e não existe um padrão único de mercado. Antes de assinar, vale pedir uma simulação detalhada mostrando o valor da parcela mês a mês, não apenas o percentual anunciado isoladamente.",
+        ],
+      },
+      {
+        id: "prazo-do-grupo",
+        titulo: "O prazo do grupo é um compromisso de longo prazo",
+        paragrafos: [
+          "O prazo do grupo também merece atenção: consórcio é um compromisso de médio ou longo prazo, e faz sentido avaliar se o valor da parcela é sustentável durante todo esse período — não só nos primeiros meses. Atrasos ou desistência ao longo do caminho costumam ter condições específicas, detalhadas no contrato.",
+        ],
+      },
+      {
+        id: "politica-de-lance-e-fundo-de-reserva",
+        titulo: "Política de lance e fundo de reserva",
+        paragrafos: [
+          "Vale entender também a política de lance daquele grupo — se existe lance livre, lance embutido ou lance fixo, e como funciona o fundo de reserva usado para cobrir eventuais inadimplências do grupo. Essas regras variam de administradora para administradora e de grupo para grupo, e influenciam diretamente a chance e o momento de contemplação.",
+        ],
+      },
+      {
+        id: "regras-de-desistencia",
+        titulo: "Leia com atenção as regras de desistência",
+        paragrafos: [
+          "Por fim, é importante ler com atenção as regras de desistência: o que acontece se o participante quiser sair do grupo antes de ser contemplado, e em que condições os valores pagos são devolvidos. Essa informação deve constar formalmente no contrato — não deve ser assumida com base em conversa informal com o vendedor da cota.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Entrar em um consórcio novo custa menos que comprar carta contemplada?",
+        resposta: "Em geral custa menos para entrar, mas depende de sorteio ou lance para ser contemplado, o que pode levar mais tempo — é uma troca entre custo de entrada e tempo de espera.",
+      },
+      {
+        pergunta: "O percentual da taxa de administração é padrão entre operadoras?",
+        resposta: "Não. Varia de administradora para administradora — vale pedir uma simulação detalhada mostrando o valor da parcela mês a mês antes de assinar.",
+      },
+      {
+        pergunta: "O que verificar sobre a política de lance do grupo?",
+        resposta: "Se existe lance livre, embutido ou fixo, e como funciona o fundo de reserva do grupo — essas regras influenciam diretamente a chance e o momento de contemplação.",
+      },
+      {
+        pergunta: "Recebo de volta o que já paguei se desistir do consórcio?",
+        resposta: "As regras de devolução em caso de desistência devem constar formalmente no contrato — não devem ser assumidas com base em conversa informal, e vale ler com atenção antes de assinar.",
+      },
+    ],
+    conclusao:
+      "Entrar em um consórcio novo exige avaliar taxa de administração, prazo do grupo, política de lance e regras de desistência — tudo isso deve estar formalizado no contrato, não assumido por conversa informal. Um consultor pode ajudar a comparar essa opção com carta contemplada ou cota em andamento antes de qualquer assinatura.",
+    postsRelacionados: ["consorcio-ou-financiamento-qual-escolher", "carta-contemplada-ou-em-andamento-qual-vende-mais"],
     publicado: true,
   },
   {
@@ -869,6 +927,64 @@ const POSTS: Post[] = [
       "Não existe uma resposta certa para todo mundo: a escolha depende do prazo disponível, da urgência em usar o bem e de quanto pesa o custo total esperado em cada alternativa. O caminho mais seguro é comparar simulações reais de consórcio e financiamento para o mesmo valor de crédito, e não decidir só com base em uma parcela isolada.",
       "Um consultor da Central das Cartas pode ajudar a comparar essas alternativas — consórcio novo, financiamento tradicional ou compra de carta já contemplada — considerando o prazo e o objetivo de quem está decidindo.",
     ],
+    secoes: [
+      {
+        id: "duas-logicas-de-credito-diferentes",
+        titulo: "Duas lógicas de crédito diferentes",
+        paragrafos: [
+          "Quem está planejando adquirir um imóvel, veículo ou outro bem de maior valor costuma esbarrar na mesma dúvida: entrar em um consórcio ou fazer um financiamento? São duas formas de crédito com lógicas bem diferentes, e entender essa diferença ajuda mais do que comparar só o valor da parcela anunciada.",
+        ],
+      },
+      {
+        id: "como-funciona-o-consorcio",
+        titulo: "Como funciona o consórcio",
+        paragrafos: [
+          "No consórcio, não há cobrança de juros — o custo principal é a taxa de administração, cobrada pela administradora do grupo, além de eventual seguro. Em contrapartida, o acesso ao crédito não é imediato: só acontece quando o participante é contemplado, por sorteio ou por lance, o que pode levar tempo variável dependendo do grupo.",
+        ],
+      },
+      {
+        id: "como-funciona-o-financiamento",
+        titulo: "Como funciona o financiamento",
+        paragrafos: [
+          "No financiamento, o crédito costuma ser liberado logo após a aprovação e o pagamento da entrada, o que resolve a questão do tempo. Em troca, o financiamento embute juros e outros encargos definidos pela instituição financeira, que tendem a tornar o custo total mais alto ao longo do prazo — variando conforme a taxa contratada e as condições de cada instituição.",
+        ],
+      },
+      {
+        id: "caminho-intermediario-carta-contemplada",
+        titulo: "O caminho intermediário: comprar uma carta já contemplada",
+        paragrafos: [
+          "Existe ainda um caminho intermediário: comprar uma carta de consórcio já contemplada de outra pessoa. Isso dá acesso ao crédito sem esperar pelo sorteio ou lance — de forma parecida com o financiamento nesse ponto —, mas o custo segue a lógica do consórcio (saldo devedor da cota e taxa de administração), e não a de juros bancários.",
+        ],
+      },
+      {
+        id: "como-decidir",
+        titulo: "Como decidir entre as três opções",
+        paragrafos: [
+          "Não existe uma resposta certa para todo mundo: a escolha depende do prazo disponível, da urgência em usar o bem e de quanto pesa o custo total esperado em cada alternativa. O caminho mais seguro é comparar simulações reais de consórcio e financiamento para o mesmo valor de crédito, e não decidir só com base em uma parcela isolada.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Consórcio tem juros como o financiamento?",
+        resposta: "Não. O custo principal do consórcio é a taxa de administração, cobrada pela administradora, além de eventual seguro — diferente do financiamento, que embute juros bancários.",
+      },
+      {
+        pergunta: "Qual opção dá acesso ao crédito mais rápido?",
+        resposta: "O financiamento costuma liberar o crédito logo após aprovação e entrada. No consórcio, o acesso depende de contemplação por sorteio ou lance. Comprar uma carta já contemplada também dá acesso imediato, sem esperar sorteio.",
+      },
+      {
+        pergunta: "Comprar carta contemplada é igual a fazer um financiamento?",
+        resposta: "Parecido no tempo de acesso ao crédito, mas o custo segue a lógica do consórcio (saldo devedor da cota e taxa de administração), não a de juros bancários do financiamento.",
+      },
+      {
+        pergunta: "Como comparar consórcio e financiamento de forma justa?",
+        resposta: "Comparando simulações reais para o mesmo valor de crédito, considerando prazo, urgência e custo total esperado — não decidindo só com base em uma parcela isolada.",
+      },
+    ],
+    conclusao:
+      "Consórcio, financiamento e compra de carta contemplada seguem lógicas de custo e tempo diferentes. A escolha certa depende do prazo disponível e da urgência em usar o bem — por isso vale comparar simulações reais antes de decidir, e não só a parcela anunciada.",
+    postsRelacionados: ["o-que-avaliar-antes-de-entrar-em-um-consorcio-novo", "como-comprar-uma-carta-de-consorcio-contemplada"],
     publicado: true,
   },
   {
