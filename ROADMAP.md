@@ -490,6 +490,22 @@ conta separada), Upstash (rate limiting) e `ANTHROPIC_API_KEY` (chat de IA)
   `www.centraldascartas.com`.
 
 **Ainda pendente**: Instagram do grupo Melhor Seguros
-(`NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS`), decisão do Resend (Pro vs. conta
-separada), e — assim que a verificação de empresa da Meta for aprovada —
-trocar o token temporário do WhatsApp por um permanente.
+(`NEXT_PUBLIC_INSTAGRAM_MELHORSEGUROS`), e — assim que a verificação de
+empresa da Meta for aprovada — trocar o token temporário do WhatsApp por um
+permanente.
+
+## Resend com domínio próprio, resolvido (22/07/2026)
+
+- **Decisão do Resend**: em vez de assinar o Pro ou continuar limitado ao
+  remetente de teste, criamos uma conta gratuita nova e dedicada
+  (`karenpatriciacostamesquita@gmail.com`), já que a conta compartilhada
+  "recreiosolidario" tinha atingido seu limite de 1 domínio grátis.
+- Domínio `centraldascartas.com` adicionado e verificado nessa conta nova —
+  DKIM, SPF e MX todos "Verified" (os registros já existiam no GoDaddy de
+  uma tentativa anterior, verificação foi praticamente instantânea).
+- Nova `RESEND_API_KEY` (sending access, restrita ao domínio) gerada,
+  atualizada no `.env` e no Vercel (Production), com redeploy confirmado
+  "Ready" em `www.centraldascartas.com`.
+- Remetente `leads@centraldascartas.com` (já hardcoded em
+  `src/lib/notifications.ts`) agora funciona de verdade — antes só o
+  remetente de teste do Resend enviava e-mail.

@@ -27,6 +27,69 @@ const POSTS: Post[] = [
       "A etapa final é a assinatura do termo de cessão de cota, que substitui formalmente o participante original pelo novo. Só depois dessa formalização — nunca antes, por meio de acordos informais ou pagamentos antecipados fora do processo oficial — a transferência deve ser considerada concluída.",
       "Um consultor da Central das Cartas pode acompanhar todo esse processo do lado de quem compra: ajudando a levantar a documentação da cota, confirmar os números reais junto à administradora e conduzir a negociação até a formalização, reduzindo o risco de surpresas no meio do caminho.",
     ],
+    secoes: [
+      {
+        id: "o-que-e-comprar-carta-contemplada",
+        titulo: "O que significa comprar uma carta contemplada",
+        paragrafos: [
+          "Comprar uma carta de consórcio já contemplada é uma forma de acessar o crédito para um bem — imóvel, veículo ou outra modalidade — sem esperar o prazo normal de sorteio ou sem precisar dar lance dentro de um grupo novo.",
+          "Mas, assim como na venda, o processo tem etapas específicas que vale entender antes de procurar uma cota disponível.",
+        ],
+      },
+      {
+        id: "defina-o-que-procura",
+        titulo: "Defina o que você procura antes de buscar",
+        paragrafos: [
+          "O primeiro passo é definir claramente o que você procura: valor de crédito necessário, tipo de bem, e prazo restante que faz sentido para o seu planejamento.",
+          "Ter esses critérios claros facilita filtrar as opções disponíveis em uma plataforma com curadoria, em vez de avaliar anúncios genéricos sem verificação prévia.",
+        ],
+      },
+      {
+        id: "peca-a-documentacao-detalhada",
+        titulo: "Peça a documentação detalhada da cota",
+        paragrafos: [
+          "Com uma cota de interesse identificada, o passo seguinte é pedir a documentação detalhada: saldo devedor atual, número de parcelas restantes, taxas envolvidas na transferência e situação cadastral do grupo.",
+          "Esses números variam de carta para carta e de administradora para administradora, e são eles — não o valor de crédito anunciado — que determinam se a negociação faz sentido financeiramente.",
+        ],
+      },
+      {
+        id: "analise-de-cadastro",
+        titulo: "Análise de cadastro pela administradora",
+        paragrafos: [
+          "Depois de alinhado o valor da cessão entre comprador e vendedor, o comprador passa por uma análise de cadastro feita pela própria administradora, já que estará assumindo as obrigações restantes do contrato original.",
+          "Esse é um processo formal, com prazo próprio, que não depende só do acordo entre as partes.",
+        ],
+      },
+      {
+        id: "assinatura-do-termo-de-cessao",
+        titulo: "Assinatura do termo de cessão",
+        paragrafos: [
+          "A etapa final é a assinatura do termo de cessão de cota, que substitui formalmente o participante original pelo novo.",
+          "Só depois dessa formalização — nunca antes, por meio de acordos informais ou pagamentos antecipados fora do processo oficial — a transferência deve ser considerada concluída.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "O que preciso definir antes de procurar uma carta para comprar?",
+        resposta: "Valor de crédito necessário, tipo de bem e prazo restante que faz sentido para o seu planejamento. Isso facilita filtrar as opções disponíveis em vez de avaliar anúncios genéricos.",
+      },
+      {
+        pergunta: "Por que pedir documentação detalhada antes de negociar?",
+        resposta: "Porque saldo devedor, parcelas restantes, taxas e situação cadastral do grupo variam de carta para carta — são esses números, não o valor de crédito anunciado, que determinam se a negociação compensa.",
+      },
+      {
+        pergunta: "Quem analisa o cadastro do comprador?",
+        resposta: "A própria administradora do consórcio, já que o comprador estará assumindo as obrigações restantes do contrato original. É um processo formal, com prazo próprio.",
+      },
+      {
+        pergunta: "Quando a transferência da carta é considerada concluída?",
+        resposta: "Somente depois da assinatura do termo de cessão de cota junto à administradora — nunca antes, por meio de acordos informais ou pagamentos antecipados fora do processo oficial.",
+      },
+    ],
+    conclusao:
+      "Comprar uma carta contemplada envolve definir critérios claros, confirmar a documentação real da cota, passar pela análise de cadastro e só então formalizar a cessão. Um consultor da Central das Cartas pode acompanhar todo esse processo, reduzindo o risco de surpresas no meio do caminho.",
+    postsRelacionados: ["o-que-e-carta-de-consorcio-contemplada", "documentacao-necessaria-para-transferir-cota"],
     publicado: true,
   },
   {
@@ -43,6 +106,53 @@ const POSTS: Post[] = [
       "Como cada consórcio tem regras próprias — sobre prazo, taxa de administração, saldo devedor e condições de transferência —, não existe um valor ou uma condição padrão de mercado para todas as cartas. Cada negociação depende dos detalhes específicos daquela cota, e é isso que a curadoria da Central das Cartas busca deixar claro antes de qualquer contato entre comprador e vendedor.",
       "Antes de comprar ou vender uma carta contemplada, o mais seguro é confirmar com um consultor os detalhes daquela cota específica — saldo devedor, parcelas restantes, taxas e documentação exigida —, em vez de se basear apenas no valor de crédito anunciado.",
     ],
+    secoes: [
+      {
+        id: "o-que-e-a-carta-contemplada",
+        titulo: "O que é uma carta contemplada",
+        paragrafos: [
+          "Uma carta de consórcio contemplada é a cota de um participante de consórcio que já foi sorteada ou teve lance vencedor, dando a esse participante o direito ao crédito previsto no grupo — para comprar um imóvel, veículo, moto ou contratar um serviço, dependendo da modalidade.",
+          "A contemplação acontece dentro do funcionamento normal do consórcio, sem depender de negociação com terceiros.",
+        ],
+      },
+      {
+        id: "por-que-a-cota-e-negociavel",
+        titulo: "Por que essa cota pode ser negociada",
+        paragrafos: [
+          "O que torna essa cota negociável é que, antes de usar o crédito, o contemplado pode optar por transferir a cota para outra pessoa interessada, em vez de utilizá-la ele mesmo. Essa transferência — chamada de cessão de cota — é formalizada junto à administradora responsável pelo consórcio.",
+          "Do lado de quem compra, a vantagem costuma ser evitar o período de espera até a própria contemplação. Do lado de quem vende, a vantagem é transformar em recurso imediato uma cota que, de outra forma, ficaria disponível só quando o crédito fosse efetivamente usado.",
+        ],
+      },
+      {
+        id: "cada-consorcio-tem-regras-proprias",
+        titulo: "Cada consórcio tem regras próprias",
+        paragrafos: [
+          "Como cada consórcio tem regras próprias — sobre prazo, taxa de administração, saldo devedor e condições de transferência —, não existe um valor ou uma condição padrão de mercado para todas as cartas.",
+          "Cada negociação depende dos detalhes específicos daquela cota, e é isso que a curadoria da Central das Cartas busca deixar claro antes de qualquer contato entre comprador e vendedor.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Uma carta contemplada garante o crédito imediatamente?",
+        resposta: "O direito ao crédito já existe assim que a cota é contemplada. Para o novo comprador, o crédito fica disponível depois da cessão ser aprovada e formalizada junto à administradora.",
+      },
+      {
+        pergunta: "O que é cessão de cota?",
+        resposta: "É a transferência formal do direito sobre a carta contemplada de um participante para outro, feita junto à administradora responsável, seguindo as regras específicas dela.",
+      },
+      {
+        pergunta: "Existe um valor padrão para negociar uma carta contemplada?",
+        resposta: "Não. Cada consórcio tem regras próprias sobre prazo, taxa de administração, saldo devedor e condições de transferência, então cada negociação depende dos detalhes específicos daquela cota.",
+      },
+      {
+        pergunta: "Como saber os detalhes reais de uma carta antes de negociar?",
+        resposta: "O mais seguro é confirmar com um consultor os detalhes daquela cota específica — saldo devedor, parcelas restantes, taxas e documentação exigida — em vez de se basear no valor de crédito anunciado.",
+      },
+    ],
+    conclusao:
+      "Carta contemplada é a cota de quem já foi sorteado ou venceu um lance no consórcio, e pode ser negociada com outra pessoa antes do uso do crédito. Como não existe padrão único de mercado, confirmar os detalhes reais de cada cota com um consultor é o que garante uma negociação segura.",
+    postsRelacionados: ["como-comprar-uma-carta-de-consorcio-contemplada", "como-vender-sua-carta-contemplada"],
     publicado: true,
   },
   {
@@ -59,6 +169,58 @@ const POSTS: Post[] = [
       "Para quem está avaliando comprar uma carta, entender se a contemplação foi por sorteio ou por lance ajuda a interpretar melhor o saldo devedor e o prazo restante — mas o único jeito de confirmar os números exatos daquela cota específica é consultando a documentação fornecida pela administradora, nunca por estimativa genérica.",
       "Por isso, antes de fechar qualquer negociação, o recomendado é que um consultor confirme junto à documentação da carta como se deu a contemplação e quais são as condições reais de saldo e prazo — informação que não deve ser assumida com base só no tipo de contemplação.",
     ],
+    secoes: [
+      {
+        id: "sorteio-x-lance",
+        titulo: "Contemplação por sorteio x por lance",
+        paragrafos: [
+          "Em um grupo de consórcio, a contemplação — o momento em que um participante passa a ter direito ao crédito — acontece de duas formas principais: por sorteio, que segue uma lógica de sorte entre os participantes ativos do grupo em cada assembleia, ou por lance, quando o participante oferece antecipar parte ou todo o valor das parcelas restantes para ser contemplado antes da sua vez no sorteio.",
+        ],
+      },
+      {
+        id: "carta-contemplada-por-lance",
+        titulo: "O que costuma diferenciar a carta contemplada por lance",
+        paragrafos: [
+          "Uma carta contemplada por lance, em geral, já teve uma parte maior do valor total quitada antecipadamente pelo participante original — o que pode significar um saldo devedor menor e parcelas restantes também menores, mas isso não é uma regra fixa e varia conforme o valor do lance ofertado e as regras do grupo.",
+        ],
+      },
+      {
+        id: "carta-contemplada-por-sorteio",
+        titulo: "O que costuma diferenciar a carta contemplada por sorteio",
+        paragrafos: [
+          "Já uma carta contemplada por sorteio pode ter sido contemplada bem cedo no consórcio, quando ainda restam a maior parte das parcelas, ou mais perto do fim, dependendo apenas do momento em que o sorteio favoreceu aquele participante.",
+        ],
+      },
+      {
+        id: "o-que-isso-muda-para-quem-compra",
+        titulo: "O que isso muda para quem está avaliando comprar",
+        paragrafos: [
+          "Para quem está avaliando comprar uma carta, entender se a contemplação foi por sorteio ou por lance ajuda a interpretar melhor o saldo devedor e o prazo restante — mas o único jeito de confirmar os números exatos daquela cota específica é consultando a documentação fornecida pela administradora, nunca por estimativa genérica.",
+          "Por isso, antes de fechar qualquer negociação, o recomendado é que um consultor confirme junto à documentação da carta como se deu a contemplação e quais são as condições reais de saldo e prazo.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Uma carta contemplada por lance tem saldo devedor menor?",
+        resposta: "Costuma ser comum, já que parte maior do valor total foi quitada antecipadamente, mas não é uma regra fixa — depende do valor do lance ofertado e das regras do grupo específico.",
+      },
+      {
+        pergunta: "Carta contemplada por sorteio é mais vantajosa que por lance?",
+        resposta: "Não necessariamente. O tipo de contemplação por si só não determina se a carta é mais ou menos vantajosa — o saldo devedor e o prazo restante dependem do momento específico em que a contemplação ocorreu.",
+      },
+      {
+        pergunta: "Como sei se uma carta foi contemplada por sorteio ou lance?",
+        resposta: "Essa informação consta na documentação fornecida pela administradora responsável pelo grupo — não deve ser assumida por estimativa.",
+      },
+      {
+        pergunta: "O tipo de contemplação muda o processo de transferência da cota?",
+        resposta: "Não, o processo de cessão de cota segue a mesma lógica geral independentemente de a carta ter sido contemplada por sorteio ou por lance.",
+      },
+    ],
+    conclusao:
+      "Sorteio e lance são as duas formas de contemplação em um consórcio, e cada uma pode influenciar o saldo devedor e o prazo restante da carta — mas sem substituir a confirmação dos números reais na documentação da administradora antes de qualquer negociação.",
+    postsRelacionados: ["o-que-e-carta-de-consorcio-contemplada", "quanto-vale-minha-carta-de-consorcio"],
     publicado: true,
   },
   {
@@ -75,6 +237,58 @@ const POSTS: Post[] = [
       "Como os documentos exigidos e o tempo de aprovação variam por administradora, o caminho mais seguro é levantar essa lista específica assim que uma negociação avança, em vez de presumir que o processo será igual ao de outra carta ou outra administradora já negociada antes.",
       "Um consultor da Central das Cartas acompanha esse levantamento junto à administradora responsável pela carta, para que tanto comprador quanto vendedor saibam exatamente o que precisa ser reunido antes de avançar com a negociação.",
     ],
+    secoes: [
+      {
+        id: "quem-define-a-documentacao",
+        titulo: "Quem define a documentação exigida",
+        paragrafos: [
+          "A transferência de uma carta de consórcio contemplada — tecnicamente chamada de cessão de cota — é formalizada junto à administradora responsável pelo grupo, e não apenas entre comprador e vendedor.",
+          "Isso significa que a documentação exigida é definida pela administradora, e pode variar de uma para outra.",
+        ],
+      },
+      {
+        id: "documentos-de-vendedor-e-comprador",
+        titulo: "Documentos do vendedor e do comprador",
+        paragrafos: [
+          "Em geral, o processo costuma envolver documentos de identificação e comprovação de dados tanto do vendedor (cedente) quanto do comprador (cessionário), além de uma análise de cadastro do novo participante pela administradora, já que ele estará assumindo as obrigações restantes do contrato.",
+        ],
+      },
+      {
+        id: "quitacao-de-pendencias-e-termo-de-cessao",
+        titulo: "Quitação de pendências e termo de cessão",
+        paragrafos: [
+          "Também é comum a administradora exigir a quitação de eventuais pendências do vendedor antes de autorizar a transferência, e a assinatura de um termo formal de cessão de cota, que substitui o participante original pelo novo, mantendo as condições do contrato original de consórcio.",
+        ],
+      },
+      {
+        id: "por-que-nao-presumir-a-mesma-lista",
+        titulo: "Por que não presumir a mesma lista de documentos",
+        paragrafos: [
+          "Como os documentos exigidos e o tempo de aprovação variam por administradora, o caminho mais seguro é levantar essa lista específica assim que uma negociação avança, em vez de presumir que o processo será igual ao de outra carta ou outra administradora já negociada antes.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "A documentação exigida é igual em todas as administradoras?",
+        resposta: "Não. A documentação é definida por cada administradora e pode variar de uma para outra — vale levantar a lista específica assim que a negociação avança.",
+      },
+      {
+        pergunta: "Quais documentos costumam ser pedidos na transferência?",
+        resposta: "Documentos de identificação e comprovação de dados do vendedor (cedente) e do comprador (cessionário), além da análise de cadastro do novo participante pela administradora.",
+      },
+      {
+        pergunta: "Pendências do vendedor podem impedir a transferência?",
+        resposta: "Sim, é comum a administradora exigir a quitação de eventuais pendências do vendedor antes de autorizar a cessão de cota.",
+      },
+      {
+        pergunta: "O que formaliza a troca do participante na cota?",
+        resposta: "A assinatura de um termo formal de cessão de cota junto à administradora, que substitui o participante original pelo novo, mantendo as condições do contrato original.",
+      },
+    ],
+    conclusao:
+      "A documentação para transferir uma cota é definida pela administradora responsável, não por comprador e vendedor, e varia entre elas. Levantar a lista específica no início da negociação — em vez de presumir — evita atraso na aprovação da cessão.",
+    postsRelacionados: ["como-comprar-uma-carta-de-consorcio-contemplada", "taxas-e-custos-na-transferencia-de-cota"],
     publicado: true,
   },
   {
