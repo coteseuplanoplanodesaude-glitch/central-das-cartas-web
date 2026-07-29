@@ -571,6 +571,57 @@ const POSTS: Post[] = [
       "Para ter uma primeira ideia, um cálculo simples é considerar o valor do crédito menos o saldo devedor — esse número dá um ponto de partida, mas não é o valor final de negociação, que também depende de condições específicas da administradora e do interesse de quem está comprando naquele momento.",
       "Na Central das Cartas, a calculadora na página de venda usa exatamente essa conta (crédito menos saldo devedor) para dar uma estimativa inicial. A proposta final, no entanto, sempre vem de uma análise completa feita por um consultor, considerando também administradora, grupo, prazo e liquidez de mercado.",
     ],
+    secoes: [
+      {
+        id: "valor-de-negociacao-x-valor-de-credito",
+        titulo: "Valor de negociação não é o mesmo que valor de crédito",
+        paragrafos: [
+          "O valor de negociação de uma carta de consórcio não é igual ao valor de crédito disponível — ele costuma refletir principalmente a diferença entre o crédito e o saldo devedor restante, mas também é influenciado por outros fatores, como o prazo que falta para o fim do grupo, a administradora responsável e a demanda por aquele tipo de bem no momento.",
+        ],
+      },
+      {
+        id: "saldo-devedor-baixo-x-alto",
+        titulo: "Saldo devedor baixo x cota recém-contemplada",
+        paragrafos: [
+          "Uma cota com saldo devedor baixo em relação ao crédito (ou seja, com a maior parte das parcelas já paga) tende a ter uma diferença maior a favor de quem vende. Já uma cota recém-contemplada, com a maior parte das parcelas ainda por pagar, costuma ter uma diferença menor.",
+        ],
+      },
+      {
+        id: "calculo-simples-para-comecar",
+        titulo: "Um cálculo simples para uma primeira ideia",
+        paragrafos: [
+          "Para ter uma primeira ideia, um cálculo simples é considerar o valor do crédito menos o saldo devedor — esse número dá um ponto de partida, mas não é o valor final de negociação, que também depende de condições específicas da administradora e do interesse de quem está comprando naquele momento.",
+        ],
+      },
+      {
+        id: "estimativa-x-proposta-final",
+        titulo: "Estimativa inicial x proposta final do consultor",
+        paragrafos: [
+          "Na Central das Cartas, a calculadora na página de venda usa exatamente essa conta (crédito menos saldo devedor) para dar uma estimativa inicial. A proposta final, no entanto, sempre vem de uma análise completa feita por um consultor, considerando também administradora, grupo, prazo e liquidez de mercado.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "O valor de crédito da carta é o valor que vou receber ao vender?",
+        resposta: "Não. O valor de negociação costuma refletir a diferença entre o crédito e o saldo devedor restante, além de outros fatores como prazo, administradora e demanda de mercado.",
+      },
+      {
+        pergunta: "Qual conta simples dá uma primeira estimativa?",
+        resposta: "Valor do crédito menos o saldo devedor. É um ponto de partida, mas não o valor final — que depende de condições específicas da administradora e do interesse do comprador naquele momento.",
+      },
+      {
+        pergunta: "Uma cota recém-contemplada vale menos na negociação?",
+        resposta: "Costuma ter uma diferença menor a favor de quem vende, já que a maior parte das parcelas ainda está por pagar, comparado a uma cota com saldo devedor baixo.",
+      },
+      {
+        pergunta: "A calculadora do site dá o valor final da minha carta?",
+        resposta: "Ela dá uma estimativa inicial (crédito menos saldo devedor). O valor final sempre vem de uma análise completa feita por um consultor, considerando administradora, grupo, prazo e liquidez de mercado.",
+      },
+    ],
+    conclusao:
+      "O valor de uma carta de consórcio é a diferença entre crédito e saldo devedor, ajustada por prazo, administradora e demanda de mercado. A conta simples (crédito menos saldo devedor) dá uma estimativa inicial; o valor real de negociação exige uma análise completa de um consultor.",
+    postsRelacionados: ["vale-a-pena-vender-carta-contemplada", "taxas-e-custos-na-transferencia-de-cota"],
     publicado: true,
   },
   {
@@ -586,6 +637,57 @@ const POSTS: Post[] = [
       "Isso não significa que uma cota em andamento não tenha valor: dependendo de quanto já foi pago e das condições do grupo, ela pode ser uma opção interessante para quem quer entrar em um consórcio com parte do caminho já percorrido, geralmente com um investimento menor do que começar um grupo do zero.",
       "O tipo de comprador interessado tende a variar entre os dois casos — por isso, ter curadoria e divulgação para o público certo faz diferença tanto para quem vende uma carta contemplada quanto para quem vende uma cota em andamento.",
     ],
+    secoes: [
+      {
+        id: "carta-ja-contemplada",
+        titulo: "Carta já contemplada: crédito garantido",
+        paragrafos: [
+          "Uma carta contemplada já tem o direito ao crédito garantido — foi sorteada ou venceu um lance —, o que costuma facilitar a negociação, já que o comprador sabe que pode usar o crédito assim que a cessão for aprovada pela administradora. Por isso, cartas contempladas costumam atrair mais interessados.",
+        ],
+      },
+      {
+        id: "cota-em-andamento",
+        titulo: "Cota em andamento: ainda depende de sorteio ou lance",
+        paragrafos: [
+          "Uma cota em andamento (ainda não contemplada) também pode ser negociada, mas o comprador está assumindo uma posição no grupo que ainda depende de sorteio ou lance para ser contemplada — o que torna esse tipo de negociação mais específica, geralmente interessante para quem já entende bem como funciona o consórcio e está disposto a esperar ou dar lance.",
+        ],
+      },
+      {
+        id: "cota-em-andamento-tambem-tem-valor",
+        titulo: "Cota em andamento também tem valor",
+        paragrafos: [
+          "Isso não significa que uma cota em andamento não tenha valor: dependendo de quanto já foi pago e das condições do grupo, ela pode ser uma opção interessante para quem quer entrar em um consórcio com parte do caminho já percorrido, geralmente com um investimento menor do que começar um grupo do zero.",
+        ],
+      },
+      {
+        id: "publico-diferente-para-cada-caso",
+        titulo: "O público interessado muda entre os dois casos",
+        paragrafos: [
+          "O tipo de comprador interessado tende a variar entre os dois casos — por isso, ter curadoria e divulgação para o público certo faz diferença tanto para quem vende uma carta contemplada quanto para quem vende uma cota em andamento.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Carta contemplada vende mais rápido que cota em andamento?",
+        resposta: "Costuma atrair mais interessados, já que o crédito está garantido e disponível assim que a cessão for aprovada. Cotas em andamento têm um público mais específico, disposto a esperar sorteio ou lance.",
+      },
+      {
+        pergunta: "Vale a pena vender uma cota ainda não contemplada?",
+        resposta: "Pode valer, dependendo de quanto já foi pago e das condições do grupo — costuma atrair quem quer entrar em um consórcio com parte do caminho já percorrido, com investimento menor que começar do zero.",
+      },
+      {
+        pergunta: "O tipo de comprador é o mesmo para os dois casos?",
+        resposta: "Não. O público interessado tende a variar entre carta contemplada e cota em andamento, por isso a curadoria e a divulgação para o público certo fazem diferença nos dois casos.",
+      },
+      {
+        pergunta: "Uma cota em andamento é mais barata que uma carta contemplada?",
+        resposta: "Geralmente sim, já que o comprador ainda assume o risco de esperar a contemplação — mas o valor final depende de quanto já foi pago e das condições específicas do grupo.",
+      },
+    ],
+    conclusao:
+      "Carta contemplada e cota em andamento atraem públicos diferentes: uma oferece crédito garantido, a outra um caminho mais barato para quem topa esperar. Curadoria e divulgação direcionada fazem diferença na venda dos dois tipos.",
+    postsRelacionados: ["quanto-vale-minha-carta-de-consorcio", "o-que-avaliar-antes-de-entrar-em-um-consorcio-novo"],
     publicado: true,
   },
   {
@@ -601,6 +703,57 @@ const POSTS: Post[] = [
       "Vale também desconfiar de propostas com pressa excessiva (“só pode fechar hoje”) ou de compradores que evitam confirmar a própria identidade e dados de contato — negociações sérias suportam bem verificação e um tempo razoável de análise.",
       "Ter curadoria e um consultor acompanhando a negociação — como no processo da Central das Cartas — ajuda a reduzir esse tipo de risco, já que a formalização segue sempre o caminho oficial junto à administradora responsável, e o pagamento ao vendedor acontece depois da conclusão desse processo, não antes.",
     ],
+    secoes: [
+      {
+        id: "golpe-do-pagamento-antecipado",
+        titulo: "O golpe do pagamento antecipado",
+        paragrafos: [
+          "Quem está vendendo uma carta de consórcio também está exposto a riscos — não só quem compra. Um golpe comum é o \"comprador\" pedir para o vendedor antecipar algum pagamento (taxa, cadastro, documentação) antes de qualquer formalização real junto à administradora, prometendo fechar negócio rápido em troca.",
+        ],
+      },
+      {
+        id: "nunca-assine-fora-do-processo-oficial",
+        titulo: "Nunca assine fora do processo oficial",
+        paragrafos: [
+          "Outro cuidado importante é nunca assinar nenhum documento de transferência ou cessão fora do processo oficial da administradora responsável pelo consórcio — qualquer formalização de venda de cota deve passar por ela, não apenas por um acordo verbal ou informal entre vendedor e comprador.",
+        ],
+      },
+      {
+        id: "desconfie-de-pressa-e-de-quem-evita-identificacao",
+        titulo: "Desconfie de pressa excessiva e de quem evita se identificar",
+        paragrafos: [
+          "Vale também desconfiar de propostas com pressa excessiva (\"só pode fechar hoje\") ou de compradores que evitam confirmar a própria identidade e dados de contato — negociações sérias suportam bem verificação e um tempo razoável de análise.",
+        ],
+      },
+      {
+        id: "curadoria-reduz-o-risco",
+        titulo: "Como a curadoria reduz esse risco",
+        paragrafos: [
+          "Ter curadoria e um consultor acompanhando a negociação — como no processo da Central das Cartas — ajuda a reduzir esse tipo de risco, já que a formalização segue sempre o caminho oficial junto à administradora responsável, e o pagamento ao vendedor acontece depois da conclusão desse processo, não antes.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Devo antecipar taxa ou cadastro para um comprador fechar rápido?",
+        resposta: "Não. Esse é um golpe comum — nunca antecipe pagamento antes da formalização real junto à administradora, independente da promessa de rapidez.",
+      },
+      {
+        pergunta: "Posso assinar um acordo informal com o comprador antes da administradora aprovar?",
+        resposta: "Não é recomendado. Qualquer formalização de venda de cota deve passar pelo processo oficial da administradora, nunca apenas por acordo verbal ou informal entre as partes.",
+      },
+      {
+        pergunta: "Que sinais indicam um comprador suspeito?",
+        resposta: "Pressa excessiva para fechar (\"só pode ser hoje\") e recusa em confirmar identidade e dados de contato — negociações sérias suportam bem verificação e tempo razoável de análise.",
+      },
+      {
+        pergunta: "Quando o vendedor recebe o pagamento em uma negociação segura?",
+        resposta: "Depois da conclusão do processo oficial junto à administradora, não antes — é assim que funciona o acompanhamento da Central das Cartas.",
+      },
+    ],
+    conclusao:
+      "Quem vende também está exposto a golpes — principalmente pedidos de pagamento antecipado e acordos fora do processo oficial. Curadoria e acompanhamento profissional garantem que a formalização siga sempre o caminho oficial junto à administradora, protegendo o vendedor.",
+    postsRelacionados: ["riscos-de-comprar-carta-contemplada-sem-curadoria", "documentacao-necessaria-para-transferir-cota"],
     publicado: true,
   },
   {
@@ -616,6 +769,57 @@ const POSTS: Post[] = [
       "Outro fator é o tempo de análise de cadastro e aprovação da transferência pela própria administradora, que é uma etapa formal e não depende só do vendedor ou do comprador — esse prazo varia de administradora para administradora.",
       "Ter a documentação da carta organizada desde o início — situação do saldo devedor, parcelas restantes, dados cadastrais — ajuda a não perder tempo depois que um comprador interessado aparece. É por isso que a análise inicial da Central das Cartas já levanta esses pontos assim que a carta é cadastrada.",
     ],
+    secoes: [
+      {
+        id: "nao-existe-prazo-fixo",
+        titulo: "Por que não existe um prazo fixo de venda",
+        paragrafos: [
+          "O tempo para vender uma carta de consórcio varia bastante e depende de mais de um fator — por isso a Central das Cartas evita prometer um prazo fixo (tipo \"vendemos em X dias\") que não seria real para todas as cartas.",
+        ],
+      },
+      {
+        id: "encontrar-comprador-interessado",
+        titulo: "Encontrar um comprador para as condições daquela carta",
+        paragrafos: [
+          "Um dos fatores é encontrar um comprador interessado nas condições daquela carta específica (tipo de bem, valor de crédito, saldo devedor, administradora) — cartas com condições mais buscadas pelo mercado tendem a atrair interessados mais rápido.",
+        ],
+      },
+      {
+        id: "tempo-de-analise-da-administradora",
+        titulo: "O tempo de análise da administradora",
+        paragrafos: [
+          "Outro fator é o tempo de análise de cadastro e aprovação da transferência pela própria administradora, que é uma etapa formal e não depende só do vendedor ou do comprador — esse prazo varia de administradora para administradora.",
+        ],
+      },
+      {
+        id: "documentacao-organizada-desde-o-inicio",
+        titulo: "Documentação organizada desde o início economiza tempo",
+        paragrafos: [
+          "Ter a documentação da carta organizada desde o início — situação do saldo devedor, parcelas restantes, dados cadastrais — ajuda a não perder tempo depois que um comprador interessado aparece. É por isso que a análise inicial da Central das Cartas já levanta esses pontos assim que a carta é cadastrada.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Quanto tempo demora, em média, para vender uma carta?",
+        resposta: "Não existe um prazo fixo — depende de encontrar um comprador para as condições daquela carta e do tempo de análise da administradora, que varia caso a caso.",
+      },
+      {
+        pergunta: "Que tipo de carta vende mais rápido?",
+        resposta: "Cartas com condições mais buscadas pelo mercado (tipo de bem, valor de crédito, saldo devedor, administradora) tendem a atrair interessados mais rápido.",
+      },
+      {
+        pergunta: "A aprovação da administradora pode atrasar a venda?",
+        resposta: "Sim, é uma etapa formal que não depende só do vendedor ou comprador, e o prazo varia de administradora para administradora.",
+      },
+      {
+        pergunta: "Como reduzir o tempo entre encontrar um comprador e fechar a venda?",
+        resposta: "Tendo a documentação organizada desde o início — saldo devedor, parcelas restantes, dados cadastrais — para não perder tempo assim que um comprador interessado aparece.",
+      },
+    ],
+    conclusao:
+      "O tempo de venda de uma carta varia conforme a demanda por aquelas condições específicas e o prazo de análise da administradora. Organizar a documentação desde o início é o que está sob controle do vendedor para acelerar o processo.",
+    postsRelacionados: ["como-vender-sua-carta-contemplada", "quanto-vale-minha-carta-de-consorcio"],
     publicado: true,
   },
   {
