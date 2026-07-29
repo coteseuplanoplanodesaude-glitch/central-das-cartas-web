@@ -299,6 +299,33 @@ const POSTS: Post[] = [
     ],
     publicado: false,
   },
+  {
+    // Rascunho gerado automaticamente em 29/07/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente trata da diferença entre
+    // desistência formal (cancelamento, com devolução regulada pela
+    // administradora) e venda/cessão da cota a outra pessoa — os posts
+    // atuais sobre venda tratam de "vale a pena vender" e "quanto vale",
+    // mas não da alternativa de simplesmente desistir. Conteúdo educativo
+    // baseado em regra geral e conhecida da regulamentação de consórcios
+    // no Brasil (direito de desistência, devolução vinculada ao encerramento
+    // do grupo), sem citar prazo, percentual ou índice específico de
+    // nenhuma administradora. publicado=false até revisão humana.
+    slug: "desistir-ou-vender-cota-de-consorcio",
+    titulo: "Desistir ou vender a cota?",
+    descricao:
+      "Entenda a diferença entre desistir formalmente de um consórcio e vender a cota para outra pessoa, e o que costuma pesar nessa escolha.",
+    categoria: "Venda de carta",
+    publicadoEm: "2026-07-29",
+    paragrafos: [
+      "Quem entrou em um consórcio e não quer mais continuar pagando tem, em geral, dois caminhos possíveis: pedir a desistência formal do grupo (também chamada de cancelamento) ou vender a cota para outra pessoa interessada, por meio da cessão. São dois processos diferentes, com prazos e resultados financeiros que não se equivalem, e vale entender essa diferença antes de decidir qual seguir.",
+      "Na desistência, o participante comunica formalmente à administradora que não quer mais continuar no grupo e solicita a devolução dos valores pagos. A regulamentação geral de consórcios no Brasil garante esse direito, mas a devolução normalmente segue as regras do próprio grupo e do contrato — na prática, isso costuma significar receber o valor de volta apenas quando o grupo se encerra (ou em outra condição prevista em contrato), e não de forma imediata após o pedido.",
+      "Já na venda da cota, o valor é combinado diretamente com o comprador interessado, e o recebimento acontece depois da formalização da cessão junto à administradora — que costuma ser bem mais rápida do que esperar o encerramento de todo o grupo. Em contrapartida, esse caminho depende de existir um comprador disposto a pagar o valor negociado, o que nem sempre acontece no momento em que o titular precisa do dinheiro.",
+      "Por isso, a escolha entre os dois caminhos costuma depender principalmente da urgência: quem pode esperar o prazo de devolução ligado ao encerramento do grupo tende a se beneficiar mais da desistência formal, enquanto quem precisa do valor mais rápido geralmente encontra na venda da cota (contemplada ou em andamento) um caminho mais compatível com essa necessidade.",
+      "Vale um cuidado prático: as regras exatas de devolução em caso de desistência — prazo, forma de correção do valor, eventuais descontos previstos em contrato — variam por administradora e devem ser confirmadas na documentação daquele grupo específico, nunca presumidas com base em outro consórcio já conhecido.",
+      "Um consultor da Central das Cartas pode ajudar a comparar as duas alternativas para o caso específico do titular — considerando o tempo disponível, o valor já pago e as condições daquele grupo — antes de qualquer pedido formal ser feito à administradora.",
+    ],
+    publicado: false,
+  },
 ];
 
 export function getAllPosts(): Post[] {
