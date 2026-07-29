@@ -305,6 +305,57 @@ const POSTS: Post[] = [
       "Há também o risco mais básico de fraude: anúncios de cartas que não existem, ou que já foram vendidas para outra pessoa, aproveitando a pressa de quem quer fechar negócio rápido. Verificar a existência e a situação real da carta antes de qualquer pagamento é o cuidado mais importante nesse tipo de negociação.",
       "A curadoria da Central das Cartas busca reduzir esses riscos verificando informações da carta antes de ela entrar no marketplace, e um consultor acompanha a negociação do primeiro contato até a formalização junto à administradora — mas cabe sempre ao comprador e ao vendedor confirmar, na documentação oficial, os detalhes finais antes de fechar negócio.",
     ],
+    secoes: [
+      {
+        id: "por-que-curadoria-importa",
+        titulo: "Por que a curadoria reduz risco na negociação",
+        paragrafos: [
+          "Negociar uma carta de consórcio contemplada diretamente com um desconhecido, sem nenhuma verificação prévia, expõe tanto comprador quanto vendedor a riscos que curadoria e acompanhamento especializado ajudam a reduzir — não eliminam por completo, mas tornam a negociação mais segura.",
+        ],
+      },
+      {
+        id: "divergencia-de-informacoes",
+        titulo: "Divergência entre o anunciado e o real",
+        paragrafos: [
+          "Um dos riscos mais comuns é a divergência entre o que foi informado sobre a carta (saldo devedor, parcelas restantes, valor de crédito) e o que consta de fato na documentação da administradora. Sem confirmar isso antes de avançar, o comprador pode assumir uma cota em condições diferentes das esperadas.",
+        ],
+      },
+      {
+        id: "pendencias-nao-informadas",
+        titulo: "Pendências não informadas",
+        paragrafos: [
+          "Outro risco é o de pendências não informadas — parcelas em atraso, restrições cadastrais do vendedor ou do próprio grupo de consórcio — que podem atrasar ou até impedir a aprovação da transferência pela administradora depois que valores já foram combinados entre as partes.",
+        ],
+      },
+      {
+        id: "risco-de-fraude",
+        titulo: "O risco de fraude",
+        paragrafos: [
+          "Há também o risco mais básico de fraude: anúncios de cartas que não existem, ou que já foram vendidas para outra pessoa, aproveitando a pressa de quem quer fechar negócio rápido. Verificar a existência e a situação real da carta antes de qualquer pagamento é o cuidado mais importante nesse tipo de negociação.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Comprar carta contemplada sem curadoria é sempre golpe?",
+        resposta: "Não necessariamente, mas expõe a mais risco: divergência de informações, pendências não reveladas e possibilidade de fraude. Curadoria e acompanhamento especializado reduzem esse risco, sem eliminá-lo por completo.",
+      },
+      {
+        pergunta: "O que fazer se a informação anunciada não bater com a documentação?",
+        resposta: "Não avançar com o pagamento até confirmar os números reais (saldo devedor, parcelas restantes, valor de crédito) diretamente na documentação fornecida pela administradora.",
+      },
+      {
+        pergunta: "Pendências do vendedor podem travar a negociação depois de combinado o valor?",
+        resposta: "Sim — parcelas em atraso ou restrições cadastrais podem atrasar ou impedir a aprovação da transferência mesmo depois de valores já combinados entre as partes.",
+      },
+      {
+        pergunta: "Como evitar cair em um anúncio de carta que não existe?",
+        resposta: "Verificar a existência e a situação real da carta antes de qualquer pagamento — esse é o cuidado mais importante para evitar fraude nesse tipo de negociação.",
+      },
+    ],
+    conclusao:
+      "Negociar sem curadoria expõe comprador e vendedor a riscos evitáveis: informação divergente, pendências ocultas e fraude. A curadoria da Central das Cartas verifica a carta antes de ela entrar no marketplace, mas confirmar os detalhes finais na documentação oficial continua sendo responsabilidade de ambas as partes.",
+    postsRelacionados: ["como-evitar-golpes-na-venda-de-cartas", "documentacao-necessaria-para-transferir-cota"],
     publicado: true,
   },
   {
@@ -321,6 +372,57 @@ const POSTS: Post[] = [
       "A etapa final é a formalização: o comprador passa por análise de cadastro da administradora, a documentação de ambas as partes é apresentada, e a cessão de cota é assinada, substituindo formalmente o participante original pelo novo.",
       "Um consultor da Central das Cartas pode acompanhar todo esse processo, ajudando a organizar a documentação, divulgar a carta para o público certo e conduzir a negociação até a formalização junto à administradora.",
     ],
+    secoes: [
+      {
+        id: "reuna-a-documentacao-da-carta",
+        titulo: "Reúna a documentação da carta",
+        paragrafos: [
+          "Quem já tem uma carta de consórcio contemplada e decide não usar o crédito pode negociar essa cota com outra pessoa interessada, em vez de deixá-la parada. O processo, em linhas gerais, começa por reunir a documentação da carta — situação do saldo devedor, parcelas restantes e regras da administradora sobre cessão de cota.",
+        ],
+      },
+      {
+        id: "divulgue-para-o-publico-certo",
+        titulo: "Divulgue a carta para o público certo",
+        paragrafos: [
+          "Com essas informações em mãos, o próximo passo é divulgar a carta para possíveis compradores. Fazer isso em um marketplace com curadoria, como a Central das Cartas, ajuda a alcançar interessados que já esperam esse tipo de negociação, em vez de depender só de contatos pessoais.",
+        ],
+      },
+      {
+        id: "negocie-o-valor-da-cessao",
+        titulo: "Negocie o valor da cessão",
+        paragrafos: [
+          "Depois de um comprador interessado ser identificado, a negociação do valor da cessão costuma considerar o quanto já foi pago, o saldo devedor restante e o valor de crédito disponível — não existe uma fórmula única, e o valor final depende do acordo entre as partes dentro do que a administradora permite.",
+        ],
+      },
+      {
+        id: "formalize-a-cessao",
+        titulo: "Formalize a cessão junto à administradora",
+        paragrafos: [
+          "A etapa final é a formalização: o comprador passa por análise de cadastro da administradora, a documentação de ambas as partes é apresentada, e a cessão de cota é assinada, substituindo formalmente o participante original pelo novo.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "O que reunir antes de anunciar minha carta para venda?",
+        resposta: "Situação do saldo devedor, parcelas restantes e as regras da administradora sobre cessão de cota — essa documentação organizada agiliza toda a negociação depois.",
+      },
+      {
+        pergunta: "Onde é mais eficiente divulgar uma carta contemplada?",
+        resposta: "Em um marketplace com curadoria, como a Central das Cartas, que já alcança interessados que esperam esse tipo de negociação, em vez de depender só de contatos pessoais.",
+      },
+      {
+        pergunta: "Como é definido o valor de venda da cota?",
+        resposta: "Não existe fórmula única — costuma considerar o quanto já foi pago, o saldo devedor restante e o valor de crédito disponível, dentro do que a administradora permite.",
+      },
+      {
+        pergunta: "O que acontece na formalização da venda?",
+        resposta: "O comprador passa por análise de cadastro da administradora, a documentação de ambas as partes é apresentada, e a cessão de cota é assinada, substituindo o participante original pelo novo.",
+      },
+    ],
+    conclusao:
+      "Vender uma carta contemplada envolve reunir a documentação, divulgar para o público certo, negociar o valor da cessão e formalizar junto à administradora. Um consultor da Central das Cartas pode acompanhar cada etapa desse processo.",
+    postsRelacionados: ["vale-a-pena-vender-carta-contemplada", "quanto-vale-minha-carta-de-consorcio"],
     publicado: true,
   },
   {
@@ -337,6 +439,57 @@ const POSTS: Post[] = [
       "Como os valores exatos dependem da administradora, do grupo e das condições específicas daquela carta, o caminho mais seguro é pedir, antes de fechar negócio, um detalhamento por escrito de todas as taxas envolvidas na transferência — nunca presumir que serão iguais às de outra negociação já feita antes.",
       "Um consultor da Central das Cartas ajuda a levantar esse detalhamento junto à administradora responsável, para que tanto comprador quanto vendedor tenham clareza do custo total antes de avançar com a negociação.",
     ],
+    secoes: [
+      {
+        id: "taxas-cobradas-pela-administradora",
+        titulo: "Taxas cobradas pela administradora",
+        paragrafos: [
+          "Além do valor combinado entre comprador e vendedor pela cessão da cota, a transferência de uma carta de consórcio contemplada pode envolver taxas cobradas diretamente pela administradora responsável pelo grupo — o tipo e o valor dessas taxas variam por administradora, e não existe um percentual único de mercado.",
+        ],
+      },
+      {
+        id: "taxa-de-transferencia-e-encargos",
+        titulo: "Taxa de transferência de titularidade e encargos",
+        paragrafos: [
+          "É comum existir uma taxa de transferência de titularidade, cobrada para formalizar a substituição do participante original pelo novo comprador. Também pode haver, dependendo do contrato original, encargos relacionados à taxa de administração ainda não quitada ao longo das parcelas restantes.",
+        ],
+      },
+      {
+        id: "taxa-e-valor-da-negociacao-sao-diferentes",
+        titulo: "Taxa da administradora e valor da negociação são coisas diferentes",
+        paragrafos: [
+          "Vale reforçar que essas taxas são diferentes do valor da negociação da carta em si (o que o comprador paga ao vendedor pela cota) — são dois valores separados, e ambos precisam entrar na conta de quem está avaliando se a compra compensa financeiramente.",
+        ],
+      },
+      {
+        id: "peca-o-detalhamento-por-escrito",
+        titulo: "Peça o detalhamento por escrito antes de fechar negócio",
+        paragrafos: [
+          "Como os valores exatos dependem da administradora, do grupo e das condições específicas daquela carta, o caminho mais seguro é pedir, antes de fechar negócio, um detalhamento por escrito de todas as taxas envolvidas na transferência — nunca presumir que serão iguais às de outra negociação já feita antes.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Toda transferência de cota tem taxa de administradora?",
+        resposta: "É comum existir uma taxa de transferência de titularidade, mas o tipo e o valor variam por administradora — não existe percentual único de mercado.",
+      },
+      {
+        pergunta: "A taxa da administradora é o mesmo que o valor pago pela carta?",
+        resposta: "Não, são dois valores separados: a taxa é cobrada pela administradora para formalizar a transferência, enquanto o valor da negociação é o que o comprador paga ao vendedor pela cota.",
+      },
+      {
+        pergunta: "Posso ter encargos além da taxa de transferência?",
+        resposta: "Dependendo do contrato original, pode haver encargos relacionados à taxa de administração ainda não quitada ao longo das parcelas restantes.",
+      },
+      {
+        pergunta: "Como saber o valor exato das taxas antes de negociar?",
+        resposta: "Pedindo, antes de fechar negócio, um detalhamento por escrito de todas as taxas envolvidas — os valores variam por administradora e por grupo, então não devem ser presumidos.",
+      },
+    ],
+    conclusao:
+      "A transferência de uma cota envolve dois valores separados: o que é pago ao vendedor pela cota e as taxas cobradas pela administradora. Pedir o detalhamento por escrito de ambos antes de fechar negócio é o que garante uma conta financeira completa e sem surpresa.",
+    postsRelacionados: ["documentacao-necessaria-para-transferir-cota", "quanto-vale-minha-carta-de-consorcio"],
     publicado: true,
   },
   {
@@ -352,6 +505,57 @@ const POSTS: Post[] = [
       "Também vale considerar o tempo que faltaria para a contemplação, caso a pessoa optasse por não vender e seguir pagando até usar o crédito diretamente — em alguns casos esse prazo pode ser longo, dependendo do grupo e da forma de contemplação.",
       "Antes de decidir, o mais seguro é conversar com um consultor sobre o cenário específico daquela carta: saldo devedor, prazo restante, condições da administradora e o que o titular pretende fazer com o valor da negociação. Não existe fórmula genérica que sirva para todas as cartas.",
     ],
+    secoes: [
+      {
+        id: "depende-do-que-voce-precisa",
+        titulo: "Depende do que você precisa agora",
+        paragrafos: [
+          "Não existe uma resposta única para \"vale a pena vender?\" — depende do que o titular da carta precisa no momento e do que pretendia fazer com o crédito. Quem já tinha planejado usar o crédito para comprar o bem previsto normalmente ganha mais mantendo a carta; quem precisa de recurso imediato ou mudou de plano costuma se beneficiar mais de negociar a cota.",
+        ],
+      },
+      {
+        id: "quanto-ja-foi-pago",
+        titulo: "Quanto já foi pago em relação ao saldo devedor",
+        paragrafos: [
+          "Um ponto a considerar é o quanto já foi pago em relação ao saldo devedor restante: quanto mais próximo o grupo estiver do fim do prazo (ou quanto maior a parcela já quitada), maior tende a ser a diferença entre o valor de crédito e o saldo devedor — o que costuma tornar a cota mais atrativa para negociação.",
+        ],
+      },
+      {
+        id: "tempo-ate-a-contemplacao",
+        titulo: "O tempo que faltaria até a contemplação",
+        paragrafos: [
+          "Também vale considerar o tempo que faltaria para a contemplação, caso a pessoa optasse por não vender e seguir pagando até usar o crédito diretamente — em alguns casos esse prazo pode ser longo, dependendo do grupo e da forma de contemplação.",
+        ],
+      },
+      {
+        id: "converse-com-um-consultor",
+        titulo: "Converse com um consultor sobre o seu caso específico",
+        paragrafos: [
+          "Antes de decidir, o mais seguro é conversar com um consultor sobre o cenário específico daquela carta: saldo devedor, prazo restante, condições da administradora e o que o titular pretende fazer com o valor da negociação. Não existe fórmula genérica que sirva para todas as cartas.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: "Sempre vale a pena vender uma carta contemplada?",
+        resposta: "Não. Depende do que o titular precisa: quem já planejava usar o crédito para o bem previsto costuma ganhar mais mantendo a carta; quem precisa de recurso imediato costuma se beneficiar mais vendendo.",
+      },
+      {
+        pergunta: "O que torna uma cota mais atrativa para venda?",
+        resposta: "Quanto mais próximo o grupo estiver do fim do prazo, ou quanto maior a parcela já quitada, maior tende a ser a diferença entre o valor de crédito e o saldo devedor — o que costuma tornar a cota mais atrativa.",
+      },
+      {
+        pergunta: "Vale considerar o tempo até a contemplação na decisão?",
+        resposta: "Sim, se a pessoa optasse por não vender e seguir pagando, o tempo até a contemplação pode ser longo dependendo do grupo — isso entra na conta de custo-benefício de manter ou vender.",
+      },
+      {
+        pergunta: "Existe uma fórmula única para decidir se vale vender?",
+        resposta: "Não. O mais seguro é conversar com um consultor sobre o cenário específico da carta — saldo devedor, prazo restante e condições da administradora — em vez de aplicar uma regra genérica.",
+      },
+    ],
+    conclusao:
+      "Vender ou manter uma carta contemplada depende do objetivo do titular, de quanto já foi pago em relação ao saldo devedor e do tempo que faltaria até a contemplação. Um consultor pode avaliar o cenário específico antes de qualquer decisão.",
+    postsRelacionados: ["quanto-vale-minha-carta-de-consorcio", "como-vender-sua-carta-contemplada"],
     publicado: true,
   },
   {
