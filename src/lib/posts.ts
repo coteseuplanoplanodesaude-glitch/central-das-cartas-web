@@ -1064,6 +1064,33 @@ const POSTS: Post[] = [
     ],
     publicado: false,
   },
+  {
+    // Rascunho gerado automaticamente em 30/07/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente explica o mecanismo do
+    // lance embutido — "como-funciona-lance-e-sorteio" trata da diferença
+    // geral entre sorteio e lance, e "comprar-cota-em-andamento" cita o
+    // termo de passagem, mas nenhum detalha como o lance embutido funciona
+    // na prática (uso de parte do próprio crédito como lance, sem aporte
+    // extra). Conteúdo educativo, baseado em mecanismo geral e conhecido
+    // de consórcios no Brasil, sem citar percentual, prazo ou regra
+    // específica de nenhuma administradora, e sem prometer resultado de
+    // contemplação. publicado=false até revisão humana.
+    slug: "lance-embutido-como-funciona",
+    titulo: "Lance embutido: como funciona",
+    descricao:
+      "Entenda o que é o lance embutido no consórcio, como ele se diferencia do lance livre e o que isso muda no valor de crédito recebido.",
+    categoria: "Consórcio",
+    publicadoEm: "2026-07-30",
+    paragrafos: [
+      "Lance é a forma de antecipar a contemplação no consórcio, oferecendo um valor adiantado para concorrer a uma vaga além do sorteio mensal. Existem diferentes modalidades de lance, e uma das mais usadas é o lance embutido — que costuma gerar dúvida justamente por não exigir um aporte de dinheiro novo, como acontece no lance livre.",
+      "No lance livre, o participante usa recursos próprios, fora do consórcio, para compor o valor do lance. Já no lance embutido, uma parte do próprio crédito contratado é usada como lance — ou seja, o participante abre mão de uma fatia do crédito que receberia para reforçar sua oferta e concorrer à contemplação antecipada.",
+      "Na prática, isso significa que, se o lance embutido for usado e a contemplação acontecer por essa via, o valor de crédito liberado no final é menor do que o valor total contratado originalmente, já descontada a parcela usada como lance. Em compensação, o participante não precisa desembolsar dinheiro extra do próprio bolso para tentar antecipar a contemplação.",
+      "O percentual máximo permitido para lance embutido, assim como as demais regras de participação, varia por administradora e por grupo — por isso deve ser confirmado diretamente no regulamento daquele consórcio específico, e não presumido com base em outro grupo. Usar lance embutido também não garante a contemplação: o valor ofertado ainda concorre com os lances de outros participantes do grupo naquele mês.",
+      "Para quem está avaliando comprar uma carta já contemplada, essa informação também é relevante: se a cota foi contemplada por lance embutido, o valor de crédito vinculado a ela já reflete esse desconto — por isso o crédito disponível deve sempre ser confirmado na documentação da cota, e não apenas no valor total que constava no contrato original.",
+      "Um consultor da Central das Cartas pode explicar as regras de lance embutido do grupo específico que você está avaliando, seja para entrar em um consórcio novo ou para entender o histórico de uma carta já contemplada.",
+    ],
+    publicado: false,
+  },
 ];
 
 export function getAllPosts(): Post[] {
