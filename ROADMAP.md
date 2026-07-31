@@ -546,3 +546,42 @@ Nenhum dado fabricado — taxa, prazo e percentual seguem como no original
 padrão para a Recreio Solidário — mas o código desse terceiro site não está
 acessível nesta pasta de trabalho (só arquivos de prospecção de leads em
 `apify-leads/`), então essa etapa depende de acesso ao repositório dele.
+
+## Investigação do 404 em /o-que-e-carta-de-credito-contemplada (30/07/2026)
+
+Retomando o achado de 29/07 (ver seção "Execução da tarefa agendada
+`seo-indexacao-3-sites`" acima). Confirmado hoje, com dado novo:
+
+- **Página existe no código publicado**: `git show 08bf10f:src/app/o-que-e-carta-de-credito-contemplada/page.tsx`
+  (HEAD atual de `origin/main`) retorna o arquivo completo, 277 linhas,
+  idêntico ao local. Ou seja, o código está no GitHub — não é um problema de
+  commit não enviado.
+- **404 continua ao vivo hoje** (30/07, um dia depois do achado original):
+  fetch em `https://www.centraldascartas.com/o-que-e-carta-de-credito-contemplada`
+  retorna a página padrão de "não encontrado" do Next.js — o mesmo
+  comportamento de uma URL testada de propósito para não existir
+  (`/pagina-que-nao-existe-teste-123`). Em contraste, `/rio-de-janeiro` e
+  `/tipos/imovel` — rotas estáticas do mesmo tipo, no mesmo nível de
+  `src/app/` — carregam normalmente em produção.
+- **Conclusão**: não é um problema no código nem no repositório. O padrão
+  (rota existe no código publicado, mas não é servida) aponta para a
+  produção na Vercel estar servindo uma build/deployment anterior à criação
+  dessa rota — ou porque o build daquele commit falhou silenciosamente na
+  Vercel (limitação de ambiente para investigar isso por aqui: não há
+  conector de Vercel disponível nesta sessão, e o domínio não responde a
+  chamada direta do sandbox, só via fetch autorizado).
+
+**Ação pendente do cliente** (só dá para resolver com acesso ao painel):
+1. Abrir o projeto **`central-das-cartas-web-17nb`** (é esse que tem o
+   domínio — não o projeto antigo sem sufixo, ver nota de 22/07 acima) no
+   dashboard da Vercel.
+2. Aba **Deployments** → localizar o deployment do commit `5767320` (ou o
+   deployment de produção mais recente) e conferir se o build terminou com
+   sucesso ou com erro.
+3. Aba **Domains** → conferir se `www.centraldascartas.com` está de fato
+   apontando (aliased) para o deployment de produção mais recente, ou se
+   ficou preso em um deployment antigo.
+4. Se houver erro de build, copiar o log de erro aqui para eu corrigir o
+   código; se for só um alias desatualizado, promover manualmente o
+   deployment mais recente para produção resolve sem precisar de mudança de
+   código.

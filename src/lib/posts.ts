@@ -1010,7 +1010,7 @@ const POSTS: Post[] = [
       "Outro ponto prático é a documentação: tanto para comprar quanto para vender uma carta, o que muda entre imóvel e veículo costuma ser o tipo de bem final vinculado ao crédito e as condições específicas da administradora daquele grupo — mas o processo de cessão de cota (levantar documentação, aprovação de cadastro do novo participante, assinatura do termo de cessão) segue a mesma lógica geral nas duas modalidades.",
       "Um consultor da Central das Cartas pode ajudar a comparar cartas contempladas de diferentes modalidades — considerando reajuste, prazo restante e saldo devedor de cada uma — para que a comparação não fique só no valor de crédito anunciado.",
     ],
-    publicado: false,
+    publicado: true,
   },
   {
     // Rascunho gerado automaticamente em 28/07/2026 (tarefa agendada de
@@ -1035,7 +1035,7 @@ const POSTS: Post[] = [
       "Assim como na compra de uma carta contemplada, a formalização passa por análise de cadastro do novo participante pela administradora e pela assinatura de um termo que substitui o participante original. Nenhum acordo informal entre comprador e vendedor substitui essa etapa oficial.",
       "Um consultor da Central das Cartas pode ajudar a comparar as três opções — carta contemplada, cota em andamento ou consórcio novo — considerando o prazo, o valor disponível para investir e o quanto o comprador está disposto a esperar pela contemplação.",
     ],
-    publicado: false,
+    publicado: true,
   },
   {
     // Rascunho gerado automaticamente em 29/07/2026 (tarefa agendada de
@@ -1062,7 +1062,7 @@ const POSTS: Post[] = [
       "Vale um cuidado prático: as regras exatas de devolução em caso de desistência — prazo, forma de correção do valor, eventuais descontos previstos em contrato — variam por administradora e devem ser confirmadas na documentação daquele grupo específico, nunca presumidas com base em outro consórcio já conhecido.",
       "Um consultor da Central das Cartas pode ajudar a comparar as duas alternativas para o caso específico do titular — considerando o tempo disponível, o valor já pago e as condições daquele grupo — antes de qualquer pedido formal ser feito à administradora.",
     ],
-    publicado: false,
+    publicado: true,
   },
   {
     // Rascunho gerado automaticamente em 30/07/2026 (tarefa agendada de
@@ -1089,7 +1089,7 @@ const POSTS: Post[] = [
       "Para quem está avaliando comprar uma carta já contemplada, essa informação também é relevante: se a cota foi contemplada por lance embutido, o valor de crédito vinculado a ela já reflete esse desconto — por isso o crédito disponível deve sempre ser confirmado na documentação da cota, e não apenas no valor total que constava no contrato original.",
       "Um consultor da Central das Cartas pode explicar as regras de lance embutido do grupo específico que você está avaliando, seja para entrar em um consórcio novo ou para entender o histórico de uma carta já contemplada.",
     ],
-    publicado: false,
+    publicado: true,
   },
 ];
 
