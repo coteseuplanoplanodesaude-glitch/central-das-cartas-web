@@ -113,7 +113,7 @@ export default function OQueECartaDeCreditoContempladaPage() {
 
           <h1 className="mt-4 text-3xl font-bold text-primary md:text-4xl">{title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-600">
-            "Carta de crédito contemplada" é como muita gente se refere a uma
+            &ldquo;Carta de crédito contemplada&rdquo; é como muita gente se refere a uma
             cota de consórcio já contemplada — o mesmo conceito que, no site,
             também chamamos de carta de consórcio contemplada. Aqui explicamos
             o que ela é, como se torna contemplada e o que avaliar antes de
