@@ -1112,6 +1112,61 @@ const POSTS: Post[] = [
     ],
     publicado: false,
   },
+  {
+    // Rascunho gerado automaticamente em 03/08/2026 (tarefa agendada de
+    // blog). Ângulo novo: nenhum post existente trata dos critérios de
+    // elegibilidade de quem pode assumir uma cota como cessionário (pessoa
+    // física x jurídica, análise de cadastro do comprador, cotitularidade).
+    // Os posts sobre compra e documentação já mencionam a análise de
+    // cadastro de passagem, mas nenhum foca especificamente em "quem pode
+    // comprar". Conteúdo educativo, baseado em prática geral e conhecida de
+    // cessão de cota em consórcios no Brasil, sem citar percentual, prazo
+    // ou critério específico de nenhuma administradora. publicado=false
+    // até revisão humana.
+    slug: "quem-pode-comprar-carta-contemplada",
+    titulo: "Quem pode comprar carta contemplada",
+    descricao:
+      "Veja quem pode assumir uma carta de consórcio contemplada como cessionário, e os requisitos gerais que a administradora costuma exigir na análise de cadastro.",
+    categoria: "Compra de carta",
+    publicadoEm: "2026-08-03",
+    paragrafos: [
+      "Quem está avaliando comprar uma carta de consórcio contemplada costuma pensar primeiro no valor da negociação e no crédito disponível — mas a compra não se resume ao acordo entre comprador e vendedor. Antes de qualquer cessão ser aprovada, a administradora responsável pelo grupo avalia se aquele comprador específico pode assumir a cota, e essa análise segue critérios próprios, que valem a pena conhecer antes de negociar.",
+      "Em regra, tanto pessoa física maior de idade quanto pessoa jurídica regularizada podem ser cessionárias de uma cota de consórcio, desde que atendam às exigências cadastrais da administradora. Isso significa que, de forma geral, o mercado não restringe a compra a um perfil único — mas cada administradora e cada grupo podem ter condições próprias sobre quem pode assumir a posição do participante original.",
+      "A análise de cadastro do comprador costuma ir além de confirmar identidade: a administradora avalia se o novo participante tem condições de continuar pagando as parcelas restantes até o fim do prazo, de forma parecida com uma análise de crédito. Documentos de identificação, CPF ou CNPJ regularizado e comprovação de dados pessoais costumam ser pedidos nessa etapa — mas a lista exata varia por administradora.",
+      "É importante entender que ter o valor combinado com o vendedor não garante, por si só, a aprovação da cessão. Se o comprador tiver alguma restrição cadastral ou não atender aos critérios daquela administradora, a transferência pode ser recusada mesmo depois de as partes já terem acertado o valor da negociação — por isso essa análise deve ser levada em conta desde o início, não deixada para o fim do processo.",
+      "Outra dúvida comum é se mais de uma pessoa pode assumir a cota em conjunto, dividindo a titularidade. Algumas administradoras permitem esse tipo de cotitularidade e outras não — é um ponto que precisa ser confirmado caso a caso, junto ao regulamento daquele grupo específico, e não deve ser presumido com base em outra negociação já feita antes.",
+      "Um consultor da Central das Cartas pode ajudar a confirmar, antes de qualquer negociação avançar, se o perfil do comprador atende aos critérios da administradora responsável pela carta — reduzindo o risco de um acordo fechado informalmente não se concretizar na análise de cadastro.",
+    ],
+    publicado: false,
+  },
+  {
+    // Rascunho gerado automaticamente em 04/08/2026 (tarefa agendada de
+    // blog). Ângulo novo: espelha o post "quem-pode-comprar-carta-
+    // contemplada" (elegibilidade do lado do comprador) mas nenhum post
+    // existente trata da elegibilidade do lado de quem VENDE — cota
+    // regularizada, cotitularidade e uso de procuração. Conteúdo educativo,
+    // baseado em prática geral e conhecida de cessão de cota em consórcios
+    // no Brasil, sem citar percentual, prazo ou critério específico de
+    // nenhuma administradora. publicado=false até revisão humana.
+    slug: "quem-pode-vender-carta-contemplada",
+    titulo: "Quem pode vender carta contemplada",
+    descricao:
+      "Veja quem pode vender uma carta de consórcio contemplada, e as condições que a administradora costuma exigir antes de aprovar a cessão.",
+    categoria: "Venda de carta",
+    publicadoEm: "2026-08-04",
+    paragrafos: [
+      "Quem pode vender uma carta de consórcio contemplada é, em regra, o próprio titular que consta no contrato junto à administradora — pessoa física ou jurídica. Antes de anunciar a cota, porém, vale confirmar alguns pontos que costumam pesar na aprovação da cessão pela administradora, e que não dependem só do acordo entre vendedor e comprador.",
+      "O primeiro ponto é a situação da própria cota: ela precisa estar regularizada, sem pendências de pagamento junto à administradora. Uma cota com parcelas em atraso pode ter a cessão recusada ou condicionada à quitação prévia dessas pendências, por isso é um dos primeiros itens que vale checar antes mesmo de procurar um comprador.",
+      "Quando a cota tem mais de um titular — o que é comum em cotas contratadas em conjunto, por exemplo entre cônjuges ou sócios —, a venda costuma exigir a concordância formal de todos os cotitulares, não apenas de quem toma a iniciativa de negociar. A administradora tende a pedir essa anuência por escrito antes de dar andamento à cessão.",
+      "Se o titular não puder comparecer pessoalmente para assinar a documentação da cessão, algumas administradoras aceitam que a venda seja formalizada por meio de procuração, desde que ela tenha poderes específicos para esse ato e atenda às exigências de reconhecimento daquela administradora. As regras exatas sobre esse tipo de procuração variam por administradora e devem ser confirmadas caso a caso, não presumidas.",
+      "Vale notar que a análise feita pela administradora recai principalmente sobre o comprador (quem vai assumir as parcelas restantes), não sobre o vendedor — mas isso não dispensa o vendedor de ter a própria situação cadastral e a cota em ordem antes de iniciar a negociação, já que qualquer pendência do lado de quem vende também pode travar o processo.",
+      "Um consultor da Central das Cartas pode confirmar, antes de anunciar a carta, se a cota está em condições de ser vendida e quais documentos serão pedidos no caso específico — evitando que a negociação avance com um comprador interessado e trave depois por uma pendência que poderia ter sido resolvida antes.",
+    ],
+    conclusao:
+      "Vender uma carta contemplada parte de o titular confirmar que a cota está regularizada, reunir a anuência de eventuais cotitulares e, se for o caso, formalizar a procuração exigida pela administradora. Um consultor da Central das Cartas pode checar essa situação antes de a carta ser anunciada.",
+    postsRelacionados: ["quem-pode-comprar-carta-contemplada", "como-vender-sua-carta-contemplada"],
+    publicado: false,
+  },
 ];
 
 export function getAllPosts(): Post[] {

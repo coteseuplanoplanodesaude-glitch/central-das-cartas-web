@@ -585,3 +585,29 @@ Retomando o achado de 29/07 (ver seção "Execução da tarefa agendada
    código; se for só um alias desatualizado, promover manualmente o
    deployment mais recente para produção resolve sem precisar de mudança de
    código.
+
+## Tarefa agendada `seo-indexacao-3-sites` (04/08/2026) — o 404 é mais amplo do que se sabia
+
+Rodada de indexação de hoje (GSC, Inspeção de URL/teste em tempo real) achou
+que o problema descrito acima **não está isolado em
+`/o-que-e-carta-de-credito-contemplada`** — três dos quatro posts publicados
+pelo commit `48292d8` (31/07, "publica 4 posts revisados") também retornam
+**404 ao vivo hoje**, apesar de `publicado: true` no código:
+
+- `/blog/comprar-cota-em-andamento-o-que-avaliar` (publicadoEm 28/07) — 404
+- `/blog/desistir-ou-vender-cota-de-consorcio` (publicadoEm 29/07) — 404
+- `/blog/lance-embutido-como-funciona` (publicadoEm 30/07) — 404
+- `/blog/consorcio-de-imovel-ou-de-veiculo-diferencas` (publicadoEm 27/07) —
+  **este carregou normalmente** (200), e teve indexação solicitada com
+  sucesso no GSC.
+
+Padrão: o post que funciona é o único publicado por um commit anterior a
+`5767320` (28/07, a página pilar que já estava 404). Reforça a teoria já
+registrada acima — produção presa num deployment/alias anterior a essa
+leva de mudanças — e mostra que o impacto é maior do que 1 página: pelo
+menos 4 URLs de conteúdo já revisado e aprovado estão fora do ar. Mesma
+ação pendente do cliente listada acima (conferir Deployments/Domains na
+Vercel do projeto `central-das-cartas-web-17nb`) resolve os 4 de uma vez,
+provavelmente. Não solicitei indexação das 3 URLs 404 (a própria
+ferramenta do Google recusa, corretamente — não adianta pedir indexação de
+página que não carrega).
