@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PreferenciasCookies from "./PreferenciasCookies";
 import {
   EMAIL_CONTATO,
   temWhatsApp,
@@ -49,6 +50,8 @@ export default function Footer() {
               <li><Link href="/o-que-e-carta-de-credito-contemplada">O que é carta de crédito contemplada</Link></li>
               <li><Link href="/rio-de-janeiro">Consórcio no Rio de Janeiro</Link></li>
               <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="/privacidade">Política de privacidade</Link></li>
+              <li><PreferenciasCookies /></li>
             </ul>
           </div>
           <div>

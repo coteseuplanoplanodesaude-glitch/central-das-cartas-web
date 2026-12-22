@@ -1,6 +1,8 @@
 "use client";
 
 import Script from "next/script";
+import { useEffect, useState } from "react";
+import { EVENTO_COOKIES, lerEscolhaCookies } from "./AvisoCookies";
 
 /**
  * Carrega o Google Analytics 4 (gtag.js) somente se NEXT_PUBLIC_GA4_ID
@@ -15,8 +17,17 @@ import Script from "next/script";
  */
 export default function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA4_ID;
+  const [aceito, setAceito] = useState(false);
 
-  if (!gaId) return null;
+  // LGPD: o gtag.js só entra depois do aceite no aviso de cookies.
+  useEffect(() => {
+    const atualizar = () => setAceito(lerEscolhaCookies() === "aceito");
+    atualizar();
+    window.addEventListener(EVENTO_COOKIES, atualizar);
+    return () => window.removeEventListener(EVENTO_COOKIES, atualizar);
+  }, []);
+
+  if (!gaId || !aceito) return null;
 
   return (
     <>
