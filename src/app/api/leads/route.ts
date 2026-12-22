@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { notificarNovoLead, confirmarRecebimentoLead } from "@/lib/notifications";
 import { notificarNovoLeadWhatsapp } from "@/lib/whatsapp";
 import { sincronizarLeadHubSpot } from "@/lib/hubspot";
+import { encaminharLeadMcc } from "@/lib/mccLead";
 import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
     notificarNovoLeadWhatsapp(lead),
     confirmarRecebimentoLead(lead),
     sincronizarLeadHubSpot(lead),
+    encaminharLeadMcc(lead),
   ]);
 
   return NextResponse.json({ id: lead.id }, { status: 201 });

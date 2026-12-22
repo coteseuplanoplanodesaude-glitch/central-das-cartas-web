@@ -1,8 +1,7 @@
 import Link from "next/link";
 
 /** Aviso exibido junto de todo formulário que coleta dado pessoal (LGPD art. 9). */
-export const TEXTO_AVISO_PRIVACIDADE =
-  "Ao enviar, você concorda que a Central das Cartas use estes dados para responder ao seu pedido. Veja como tratamos seus dados na Política de privacidade.";
+export { TEXTO_AVISO_PRIVACIDADE } from "@/lib/avisoPrivacidade";
 
 export default function AvisoPrivacidadeForm() {
   return (
