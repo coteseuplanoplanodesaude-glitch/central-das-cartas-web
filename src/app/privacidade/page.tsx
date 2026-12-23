@@ -47,6 +47,12 @@ export default function PrivacidadePage() {
             dados pessoais no chat.
           </li>
           <li>
+            <strong>WhatsApp:</strong> se você nos chamar pelo botão do site, recebemos seu número, nome de
+            perfil e as mensagens da conversa, só para atender o seu pedido. A conversa é tratada pelo WhatsApp
+            (Meta) conforme as regras dele, e você pode pedir a exclusão do histórico pelo próprio WhatsApp ou
+            pelos nossos canais.
+          </li>
+          <li>
             <strong>Segurança:</strong> o endereço IP de quem envia um formulário, por pouco tempo, para
             limitar envios automáticos (legítimo interesse, art. 7º, IX).
           </li>
