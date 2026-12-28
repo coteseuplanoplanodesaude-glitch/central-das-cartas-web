@@ -3,7 +3,7 @@ import Container from "@/components/Container";
 import { CNPJ, EMAIL_CONTATO, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Política de privacidade | Central das Cartas",
+  title: "Política de privacidade",
   description:
     "Como a Central das Cartas trata os dados que você envia pelos formulários, pelo chat e pelo WhatsApp.",
   alternates: { canonical: "/privacidade" },

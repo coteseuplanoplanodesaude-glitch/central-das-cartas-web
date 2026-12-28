@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -6,6 +7,7 @@ import { getPostsPublicados } from "@/lib/posts";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-guia", "Blog da Central das Cartas", "/blog"),
   title: "Blog",
   description:
     "Artigos sobre cartas de consórcio contempladas, documentação, taxas e segurança na negociação.",
