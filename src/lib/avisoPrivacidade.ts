@@ -1,3 +1,3 @@
-/** Texto do aviso exibido nos formulários; também vai ao MCC como origem do aviso aceito. */
+/** Texto do aceite exibido nos formulários; também vai ao MCC como origem do aviso aceito. */
 export const TEXTO_AVISO_PRIVACIDADE =
-  "Ao enviar, você concorda que a Central das Cartas use estes dados para responder ao seu pedido. Veja como tratamos seus dados na Política de privacidade.";
+  "Li a Política de privacidade e autorizo a Central das Cartas a usar estes dados para responder ao meu pedido.";

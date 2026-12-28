@@ -7,6 +7,7 @@ import { encaminharLeadMcc } from "@/lib/mccLead";
 import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
+import { bancoConfigurado, inicioJanelaDuplicado, temConsentimento, VERSAO_POLITICA } from "@/lib/consentimentoLead";
 
 const TIPOS_INTERESSE_VALIDOS = [
   "COMPRAR",
@@ -41,6 +42,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ id: "ok" }, { status: 201 });
   }
 
+  // Sem aceite da Política de privacidade, nada é gravado nem enviado.
+  if (!temConsentimento(body)) {
+    return NextResponse.json(
+      { error: "É preciso aceitar a Política de privacidade para enviar." },
+      { status: 400 }
+    );
+  }
+
   if (!body.nome || !body.email || !body.telefone || !body.tipoInteresse) {
     return NextResponse.json(
       { error: "Campos obrigatórios: nome, email, telefone, tipoInteresse." },
@@ -68,19 +77,45 @@ export async function POST(request: NextRequest) {
     mensagem: body.mensagem,
   });
 
-  const lead = await prisma.lead.create({
-    data: {
-      nome: body.nome,
-      email: body.email,
-      telefone: body.telefone,
-      tipoInteresse: body.tipoInteresse,
-      tipoConsorcio: body.tipoConsorcio,
-      cartaId: body.cartaId,
-      mensagem: body.mensagem,
-      origem: body.origem ?? "site",
-      score,
-    },
-  });
+  // Fail-closed: sem banco, recusa com 503 em vez de notificar um lead que não foi salvo.
+  if (!bancoConfigurado()) {
+    return NextResponse.json({ error: "Envio indisponível no momento. Tente pelo WhatsApp." }, { status: 503 });
+  }
+
+  let lead;
+  try {
+    // Mesmo contato e mesmo interesse em 24 horas: responde 200 e não notifica de novo.
+    const repetido = await prisma.lead.findFirst({
+      where: {
+        tipoInteresse: body.tipoInteresse,
+        criadoEm: { gte: inicioJanelaDuplicado() },
+        OR: [{ email: body.email }, { telefone: body.telefone }],
+      },
+      select: { id: true },
+    });
+    if (repetido) {
+      return NextResponse.json({ id: repetido.id, duplicado: true }, { status: 200 });
+    }
+
+    lead = await prisma.lead.create({
+      data: {
+        nome: body.nome,
+        email: body.email,
+        telefone: body.telefone,
+        tipoInteresse: body.tipoInteresse,
+        tipoConsorcio: body.tipoConsorcio,
+        cartaId: body.cartaId,
+        mensagem: body.mensagem,
+        origem: body.origem ?? "site",
+        score,
+        consentimentoEm: new Date(),
+        consentimentoVersao: typeof body.consentimentoVersao === "string" ? body.consentimentoVersao.slice(0, 20) : VERSAO_POLITICA,
+      },
+    });
+  } catch (erro) {
+    console.error("[leads] banco indisponível", erro instanceof Error ? erro.name : erro);
+    return NextResponse.json({ error: "Envio indisponível no momento. Tente pelo WhatsApp." }, { status: 503 });
+  }
 
   // CORREÇÃO (28/07/2026): este bloco era fire-and-forget (sem await) até
   // aqui — exatamente o bug já diagnosticado e corrigido no projeto irmão

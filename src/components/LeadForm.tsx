@@ -5,6 +5,7 @@ import type { NovoLeadInput, TipoInteresse } from "@/types/lead";
 import { trackEvent } from "./GoogleAnalytics";
 import { TIPO_CONSORCIO_LABEL } from "@/lib/tiposConsorcio";
 import AvisoPrivacidadeForm from "./AvisoPrivacidadeForm";
+import { VERSAO_POLITICA } from "@/lib/consentimentoLead";
 
 /** Texto do campo de mensagem, por tipo de interesse. */
 const LABEL_MENSAGEM: Record<TipoInteresse, string> = {
@@ -111,6 +112,8 @@ export default function LeadForm({
       // Honeypot: campo invisível para humanos. Bot que preenche tudo
       // automaticamente costuma preencher isso também.
       website: String(form.get("website") ?? ""),
+      consentimento: form.get("consentimento") === "on",
+      consentimentoVersao: VERSAO_POLITICA,
     };
 
     try {

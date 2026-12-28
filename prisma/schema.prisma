@@ -97,6 +97,9 @@ model Lead {
   consultorId        String?
   consultor          Consultor? @relation(fields: [consultorId], references: [id])
   website       String?    // honeypot anti-bot (mesmo padrão do Cote Seu Plano)
+  // Aceite da Política de privacidade: quando e qual versão (LGPD art. 8º, prova do consentimento).
+  consentimentoEm     DateTime?
+  consentimentoVersao String?
   criadoEm      DateTime   @default(now())
   atualizadoEm  DateTime   @updatedAt
 
