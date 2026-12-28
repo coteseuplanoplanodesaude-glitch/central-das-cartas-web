@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -8,6 +9,7 @@ import { getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-guia", "Como funciona a Central das Cartas", "/como-funciona"),
   title: "Como funciona",
   description:
     "Entenda como funciona a consultoria da Central das Cartas: da análise do seu objetivo até a formalização com a administradora.",

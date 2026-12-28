@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -7,6 +8,7 @@ import { EMAIL_CONTATO, SITE_URL, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/con
 import { LABEL_TIPO_INTERESSE, type TipoInteresse } from "@/types/lead";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-consorcio-novo", "Fale com a Central das Cartas", "/contato"),
   title: "Contato",
   description:
     "Fale com a Central das Cartas pelo WhatsApp, e-mail, ou peça uma consultoria especializada: formar consórcio novo, entrar em grupo em andamento ou tirar dúvidas antes de decidir.",

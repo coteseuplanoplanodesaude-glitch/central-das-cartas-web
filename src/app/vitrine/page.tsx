@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -7,6 +8,7 @@ import { SITE_URL } from "@/lib/config";
 import { TIPO_CONSORCIO_LABEL, slugParaTipoConsorcio, getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-comprar", "Vitrine de cartas contempladas", "/vitrine"),
   title: "Vitrine de cartas de consórcio",
   description:
     "Cartas de consórcio contempladas e em andamento, com curadoria da Central das Cartas — filtre por tipo e fale com um consultor.",

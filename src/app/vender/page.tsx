@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -9,6 +10,7 @@ import { COMO_FUNCIONA_VENDA, DIFERENCIAIS_VENDA, COMPROMISSOS, FAQ } from "@/li
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-vender", "Venda sua carta contemplada com segurança", "/vender"),
   title: "Vender minha carta de consórcio com segurança",
   description:
     "Avaliação gratuita da sua carta de consórcio contemplada ou em andamento, com análise completa, proposta transparente e acompanhamento até o pagamento.",

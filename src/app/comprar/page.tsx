@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -6,6 +7,7 @@ import LeadForm from "@/components/LeadForm";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-comprar", "Carta contemplada com crédito já liberado", "/comprar"),
   title: "Comprar carta de consórcio",
   description:
     "Diga o que você procura e receba opções de cartas de consórcio contempladas, com curadoria e acompanhamento de um consultor.",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { compartilhamento } from "@/lib/compartilhamento";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -6,6 +7,7 @@ import { getAllTiposConsorcio } from "@/lib/tiposConsorcio";
 import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  ...compartilhamento("og-consorcio-novo", "Consórcio de imóvel, automóvel e pesados", "/tipos"),
   title: "Tipos de consórcio",
   description: "Cartas contempladas de imóvel, veículo, moto e serviços.",
   alternates: {
