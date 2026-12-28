@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
-import { CNPJ, EMAIL_CONTATO, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/config";
+import { EMAIL_CONTATO, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
@@ -16,7 +16,10 @@ export const metadata: Metadata = {
  * (api/cron/limpeza-lgpd). O nome do encarregado vem de
  * NEXT_PUBLIC_ENCARREGADO_LGPD e depende de confirmação do controlador.
  */
-const ENCARREGADO = process.env.NEXT_PUBLIC_ENCARREGADO_LGPD ?? "";
+// Encarregado confirmado pelo fundador em 24/12/2026. Razão social e CNPJ do
+// controlador ainda não foram confirmados: o marcador fica visível, nunca um dado inventado.
+const ENCARREGADO = process.env.NEXT_PUBLIC_ENCARREGADO_LGPD || "Cláudio Márcio Nascimento Moreira";
+const CONTROLADOR = process.env.NEXT_PUBLIC_RAZAO_SOCIAL_CENTRAL || "[A DEFINIR PELO RESPONSÁVEL: razão social e CNPJ]";
 const VERSAO = "2026-12-22";
 
 export default function PrivacidadePage() {
@@ -29,9 +32,8 @@ export default function PrivacidadePage() {
 
         <h2>Quem trata os seus dados</h2>
         <p>
-          Central das Cartas, CNPJ {CNPJ}, parte do grupo Melhor Seguros, é a controladora dos dados
-          enviados por este site. Para qualquer pedido sobre os seus dados, fale com a gente em {canal}.
-          {ENCARREGADO ? ` O encarregado pelo tratamento de dados é ${ENCARREGADO}.` : ""}
+          A controladora dos dados enviados por este site é {CONTROLADOR}. Para qualquer pedido sobre os
+          seus dados, fale com a gente em {canal}. O encarregado pelo tratamento de dados é {ENCARREGADO}.
         </p>
 
         <h2>Quais dados coletamos e para quê</h2>
