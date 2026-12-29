@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import { EMAIL_CONTATO, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/config";
+import { VERSAO_POLITICA } from "@/lib/consentimentoLead";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
 // texto final do controlador no registro 8163478090). CNPJ transcrito do registro, não digitado de memória.
 const ENCARREGADO = process.env.NEXT_PUBLIC_ENCARREGADO_LGPD || "Cláudio Márcio Nascimento Moreira";
 const CONTROLADOR = process.env.NEXT_PUBLIC_RAZAO_SOCIAL_CENTRAL || "MELHOR CORRETORA DE SEGUROS LTDA (CNPJ 24.345.644/0001-80)";
-const VERSAO = "2026-12-22";
+// A mesma versão que o servidor grava no aceite do formulário.
+const VERSAO = VERSAO_POLITICA;
 
 export default function PrivacidadePage() {
   const canal = EMAIL_CONTATO || (temWhatsApp() ? `WhatsApp ${WHATSAPP_NUMERO}` : "nossos canais de contato");

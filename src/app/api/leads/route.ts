@@ -7,7 +7,7 @@ import { encaminharLeadMcc } from "@/lib/mccLead";
 import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
-import { bancoConfigurado, inicioJanelaDuplicado, temConsentimento, VERSAO_POLITICA } from "@/lib/consentimentoLead";
+import { bancoConfigurado, chavesTravaLead, inicioJanelaDuplicado, temConsentimento, versaoAceita } from "@/lib/consentimentoLead";
 
 const TIPOS_INTERESSE_VALIDOS = [
   "COMPRAR",
@@ -50,6 +50,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // A versão gravada é a do servidor; versão diferente da publicada quer dizer página antiga aberta.
+  const consentimentoVersao = versaoAceita(body);
+  if (!consentimentoVersao) {
+    return NextResponse.json(
+      { error: "A Política de privacidade foi atualizada. Recarregue a página e envie de novo." },
+      { status: 409 }
+    );
+  }
+
   if (!body.nome || !body.email || !body.telefone || !body.tipoInteresse) {
     return NextResponse.json(
       { error: "Campos obrigatórios: nome, email, telefone, tipoInteresse." },
@@ -85,33 +94,42 @@ export async function POST(request: NextRequest) {
   let lead;
   try {
     // Mesmo contato e mesmo interesse em 24 horas: responde 200 e não notifica de novo.
-    const repetido = await prisma.lead.findFirst({
-      where: {
-        tipoInteresse: body.tipoInteresse,
-        criadoEm: { gte: inicioJanelaDuplicado() },
-        OR: [{ email: body.email }, { telefone: body.telefone }],
-      },
-      select: { id: true },
+    // Conferência e gravação na mesma transação, sob trava do Postgres por contato e interesse: dois envios
+    // simultâneos não gravam dois leads (parecer A5, correção 2). A trava se solta no fim da transação.
+    const resultado = await prisma.$transaction(async (tx) => {
+      for (const chave of chavesTravaLead(body.tipoInteresse, body.email, body.telefone)) {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${chave}::text, 0))`;
+      }
+      const repetido = await tx.lead.findFirst({
+        where: {
+          tipoInteresse: body.tipoInteresse,
+          criadoEm: { gte: inicioJanelaDuplicado() },
+          OR: [{ email: body.email }, { telefone: body.telefone }],
+        },
+        select: { id: true },
+      });
+      if (repetido) return { repetido, lead: null };
+      const criado = await tx.lead.create({
+        data: {
+          nome: body.nome,
+          email: body.email,
+          telefone: body.telefone,
+          tipoInteresse: body.tipoInteresse,
+          tipoConsorcio: body.tipoConsorcio,
+          cartaId: body.cartaId,
+          mensagem: body.mensagem,
+          origem: body.origem ?? "site",
+          score,
+          consentimentoEm: new Date(),
+          consentimentoVersao,
+        },
+      });
+      return { repetido: null, lead: criado };
     });
-    if (repetido) {
-      return NextResponse.json({ id: repetido.id, duplicado: true }, { status: 200 });
+    if (resultado.repetido) {
+      return NextResponse.json({ id: resultado.repetido.id, duplicado: true }, { status: 200 });
     }
-
-    lead = await prisma.lead.create({
-      data: {
-        nome: body.nome,
-        email: body.email,
-        telefone: body.telefone,
-        tipoInteresse: body.tipoInteresse,
-        tipoConsorcio: body.tipoConsorcio,
-        cartaId: body.cartaId,
-        mensagem: body.mensagem,
-        origem: body.origem ?? "site",
-        score,
-        consentimentoEm: new Date(),
-        consentimentoVersao: typeof body.consentimentoVersao === "string" ? body.consentimentoVersao.slice(0, 20) : VERSAO_POLITICA,
-      },
-    });
+    lead = resultado.lead;
   } catch (erro) {
     console.error("[leads] banco indisponível", erro instanceof Error ? erro.name : erro);
     return NextResponse.json({ error: "Envio indisponível no momento. Tente pelo WhatsApp." }, { status: 503 });
