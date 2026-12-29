@@ -16,10 +16,10 @@ export const metadata: Metadata = {
  * (api/cron/limpeza-lgpd). O nome do encarregado vem de
  * NEXT_PUBLIC_ENCARREGADO_LGPD e depende de confirmação do controlador.
  */
-// Encarregado confirmado pelo fundador em 24/12/2026. Razão social e CNPJ do
-// controlador ainda não foram confirmados: o marcador fica visível, nunca um dado inventado.
+// Encarregado e controlador confirmados pelo fundador em 24/12/2026 (MCC #420, registro 8034507773;
+// texto final do controlador no registro 8163478090). CNPJ transcrito do registro, não digitado de memória.
 const ENCARREGADO = process.env.NEXT_PUBLIC_ENCARREGADO_LGPD || "Cláudio Márcio Nascimento Moreira";
-const CONTROLADOR = process.env.NEXT_PUBLIC_RAZAO_SOCIAL_CENTRAL || "[A DEFINIR PELO RESPONSÁVEL: razão social e CNPJ]";
+const CONTROLADOR = process.env.NEXT_PUBLIC_RAZAO_SOCIAL_CENTRAL || "MELHOR CORRETORA DE SEGUROS LTDA (CNPJ 24.345.644/0001-80)";
 const VERSAO = "2026-12-22";
 
 export default function PrivacidadePage() {
