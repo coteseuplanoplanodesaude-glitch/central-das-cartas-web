@@ -3,7 +3,7 @@ import Container from "@/components/Container";
 import FaqAccordion from "@/components/FaqAccordion";
 import LeadForm from "@/components/LeadForm";
 import type { TipoInteresse } from "@/types/lead";
-import { A_DEFINIR, CTA_PRE_ATIVACAO, captacaoAtiva, type Jornada } from "@/lib/jornadas";
+import { CTA_PRE_ATIVACAO, IDENTIFICACAO_CENTRAL, captacaoAtiva, type Jornada } from "@/lib/jornadas";
 
 /** Página de jornada (comprar/vender) com os textos finais da Muse de 22/12/2026. */
 export default function JornadaCentral({ jornada, tipoInteresse }: { jornada: Jornada; tipoInteresse: TipoInteresse }) {
@@ -85,7 +85,7 @@ export default function JornadaCentral({ jornada, tipoInteresse }: { jornada: Jo
             {" · "}
             <Link href={jornada.rodapeLink.href} className="underline">{jornada.rodapeLink.texto}</Link>
           </p>
-          <p className="mt-2">Identificação oficial da Central: {A_DEFINIR}</p>
+          <p className="mt-2">Identificação oficial da Central: {IDENTIFICACAO_CENTRAL}</p>
         </section>
       </Container>
     </div>

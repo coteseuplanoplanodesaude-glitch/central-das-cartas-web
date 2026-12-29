@@ -10,6 +10,10 @@ export function captacaoAtiva(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.NEXT_PUBLIC_CAPTACAO_CENTRAL_ATIVA === "1";
 }
 
+/** Controlador confirmado pelo fundador em 24/12/2026 (MCC #420, registro 8034507773), o mesmo da /privacidade. */
+export const IDENTIFICACAO_CENTRAL =
+  process.env.NEXT_PUBLIC_RAZAO_SOCIAL_CENTRAL || "MELHOR CORRETORA DE SEGUROS LTDA (CNPJ 24.345.644/0001-80)";
+
 export const CTA_PRE_ATIVACAO = "Salve este conteúdo e acompanhe a Central — sem coleta de dados nesta fase.";
 
 export type Jornada = {
