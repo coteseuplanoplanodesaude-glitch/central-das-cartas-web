@@ -51,6 +51,7 @@ export function destinoMcc(env: Record<string, string | undefined> = process.env
   const base = env.MCC_SITE_LEAD_INGEST_URL?.trim();
   const token = env.MCC_SITE_LEAD_INGEST_TOKEN?.trim();
   if (!base || !token) return null;
+  if (!URL.canParse(base)) return null;
   const url = new URL(base);
   if (url.protocol !== "https:") return null;
   url.searchParams.set("brand", MARCA_MCC);
@@ -60,11 +61,23 @@ export function destinoMcc(env: Record<string, string | undefined> = process.env
 export async function encaminharLeadMcc(lead: LeadParaMcc, env: Record<string, string | undefined> = process.env, fetcher: typeof fetch = fetch): Promise<"enviado" | "desligado" | "falhou"> {
   const destino = destinoMcc(env);
   if (!destino) return "desligado";
+  const payload = payloadMcc(lead);
+  const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${destino.token}` };
+  let body = JSON.stringify(payload);
+  if (env.VERCEL_ENV === "preview") {
+    // A7: só o endpoint da homologação pode receber a credencial de automação do MCC.
+    const automation = env.MCC_PREVIEW_AUTOMATION_SECRET?.trim();
+    if (!automation || destino.url !== "https://marketing-command-center-git-homolog-diretor-ai-coteseuplano.vercel.app/api/integracoes/leads/site?brand=central-das-cartas") return "desligado";
+    if (!/^a7-[a-z0-9-]{1,40}@example[.]com$/.test(payload.email)) return "desligado";
+    headers["x-vercel-protection-bypass"] = automation;
+    body = JSON.stringify({ ...payload, nome: "Teste Central A7", telefone: undefined });
+  }
   try {
     const res = await fetcher(destino.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${destino.token}` },
-      body: JSON.stringify(payloadMcc(lead)),
+      redirect: "error",
+      headers,
+      body,
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
