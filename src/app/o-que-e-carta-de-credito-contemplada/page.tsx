@@ -4,6 +4,7 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import { getPostBySlug } from "@/lib/posts";
 import { SITE_URL } from "@/lib/config";
+import { imagemOg } from "@/lib/compartilhamento";
 
 // Página pilar nova, priorizada no relatório de SEO de 23/07/2026: "carta de
 // crédito contemplada" tem 14.800 buscas/mês (vs. 1.600 de "carta de
@@ -27,7 +28,12 @@ export const metadata: Metadata = {
     title,
     description,
     type: "article",
+    locale: "pt_BR",
+    siteName: "Central das Cartas",
+    url: `${SITE_URL}/o-que-e-carta-de-credito-contemplada`,
+    images: [imagemOg("og-guia", title)],
   },
+  twitter: { card: "summary_large_image", images: [imagemOg("og-guia", title).url] },
 };
 
 const FAQ_PAGINA = [

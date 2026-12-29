@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ChatWidget from "@/components/ChatWidget";
+import AvisoCookies from "@/components/AvisoCookies";
 import WhatsAppFlutuante from "@/components/WhatsAppFlutuante";
 import { SITE_URL } from "@/lib/config";
 import "./globals.css";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <Footer />
         <ChatWidget />
+        <AvisoCookies />
         <WhatsAppFlutuante />
       </body>
     </html>

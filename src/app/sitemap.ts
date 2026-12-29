@@ -42,10 +42,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Cartas publicadas entram no sitemap individualmente — enquanto não
   // houver nenhuma (início de operação), essa lista fica vazia, o que é o
   // estado esperado, não um bug.
-  const cartasPublicadas = await prisma.carta.findMany({
-    where: { statusPublicacao: "PUBLICADA" },
-    select: { id: true, atualizadoEm: true },
-  });
+  // Sem banco (Preview sem DATABASE_URL, ou banco fora do ar), o sitemap sai
+  // sem as cartas em vez de derrubar o build inteiro.
+  let cartasPublicadas: { id: string; atualizadoEm: Date }[] = [];
+  try {
+    cartasPublicadas = await prisma.carta.findMany({
+      where: { statusPublicacao: "PUBLICADA" },
+      select: { id: true, atualizadoEm: true },
+    });
+  } catch (erro) {
+    console.error("[sitemap] cartas fora do sitemap: banco indisponível", erro instanceof Error ? erro.name : erro);
+  }
   const cartas: MetadataRoute.Sitemap = cartasPublicadas.map((carta) => ({
     url: `${SITE_URL}/vitrine/${carta.id}`,
     lastModified: carta.atualizadoEm,

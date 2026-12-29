@@ -7,6 +7,7 @@ import TocSidebar, { type TocItem } from "@/components/TocSidebar";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { buildFaqJsonLd } from "@/lib/marketplaceInfo";
 import { SITE_URL, WHATSAPP_NUMERO, temWhatsApp } from "@/lib/config";
+import { imagemOg } from "@/lib/compartilhamento";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -27,7 +28,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: post.descricao,
       type: "article",
       publishedTime: post.publicadoEm,
+      locale: "pt_BR",
+      siteName: "Central das Cartas",
+      url: `${SITE_URL}/blog/${post.slug}`,
+      images: [imagemOg("og-guia", post.titulo)],
     },
+    twitter: { card: "summary_large_image", images: [imagemOg("og-guia", post.titulo).url] },
   };
 }
 

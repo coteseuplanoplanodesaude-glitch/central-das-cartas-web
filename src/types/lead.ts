@@ -33,6 +33,9 @@ export const ACAO_TIPO_INTERESSE: Record<TipoInteresse, string> = {
 };
 
 export interface NovoLeadInput {
+  /** Aceite da Política de privacidade (caixa desmarcada por padrão). */
+  consentimento?: boolean;
+  consentimentoVersao?: string;
   nome: string;
   email: string;
   telefone: string;
