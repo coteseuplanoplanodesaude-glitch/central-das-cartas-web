@@ -8,6 +8,7 @@ import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
 import { bancoConfigurado, chavesTravaLead, inicioJanelaDuplicado, temConsentimento, versaoAceita } from "@/lib/consentimentoLead";
+import { resolverConsultorPadrao } from "@/lib/consultorPadrao";
 
 const TIPOS_INTERESSE_VALIDOS = [
   "COMPRAR",
@@ -109,6 +110,14 @@ export async function POST(request: NextRequest) {
         select: { id: true },
       });
       if (repetido) return { repetido, lead: null };
+      // Atribuição automática de consultor (lib/consultorPadrao.ts): com
+      // CENTRAL_CONSULTOR_PADRAO_ID configurado e o consultor existente e
+      // ativo, o lead já nasce atribuído; sem a variável (ou com consultor
+      // ausente/inativo), nasce sem atribuição, na fila por score como
+      // sempre — a configuração nunca derruba a criação do lead.
+      const consultorId = await resolverConsultorPadrao(process.env, (id) =>
+        tx.consultor.findUnique({ where: { id }, select: { id: true, ativo: true } }),
+      );
       const criado = await tx.lead.create({
         data: {
           nome: body.nome,
@@ -120,6 +129,7 @@ export async function POST(request: NextRequest) {
           mensagem: body.mensagem,
           origem: body.origem ?? "site",
           score,
+          consultorId: consultorId ?? undefined,
           consentimentoEm: new Date(),
           consentimentoVersao,
         },
