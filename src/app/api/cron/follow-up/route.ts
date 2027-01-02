@@ -16,6 +16,12 @@ import { processarFollowUps } from "@/lib/followUp";
  * NÃO é marcado — segue elegível ao próximo ciclo — e a resposta
  * distingue lembretesEnviados de lembretesPulados (com o motivo).
  *
+ * Concorrência: cada lead é REIVINDICADO atomicamente antes do envio
+ * (updateMany condicional abaixo). Se duas invocações do cron rodarem
+ * ao mesmo tempo e selecionarem o mesmo lead, só uma vence a
+ * reivindicação e envia — a outra nem tenta, e ninguém recebe o alerta
+ * em duplicidade.
+ *
  * Protegido por CRON_SECRET: sem essa variável no .env, a rota fica
  * bloqueada por padrão (mesmo princípio fail-closed do middleware.ts) —
  * senão qualquer pessoa poderia bater nesse endpoint e disparar e-mail.
@@ -45,13 +51,31 @@ export async function GET(request: NextRequest) {
     },
   });
 
+  // Carimbo de cada reivindicação vencida nesta execução: desfazer só
+  // volta a null a marca que ESTA execução fez (where no carimbo exato),
+  // nunca a reivindicação de outra execução simultânea.
+  const carimbos = new Map<string, Date>();
+
   const resumo = await processarFollowUps(leadsParados, {
     notificar: notificarLeadSemResposta,
-    marcarEnviado: async (leadId) => {
-      await prisma.lead.update({
-        where: { id: leadId },
-        data: { followUpEnviadoEm: new Date() },
+    reivindicar: async (leadId) => {
+      const carimbo = new Date();
+      const { count } = await prisma.lead.updateMany({
+        where: { id: leadId, followUpEnviadoEm: null },
+        data: { followUpEnviadoEm: carimbo },
       });
+      if (count !== 1) return false;
+      carimbos.set(leadId, carimbo);
+      return true;
+    },
+    desfazerReivindicacao: async (leadId) => {
+      const carimbo = carimbos.get(leadId);
+      if (!carimbo) return;
+      await prisma.lead.updateMany({
+        where: { id: leadId, followUpEnviadoEm: carimbo },
+        data: { followUpEnviadoEm: null },
+      });
+      carimbos.delete(leadId);
     },
   });
 
