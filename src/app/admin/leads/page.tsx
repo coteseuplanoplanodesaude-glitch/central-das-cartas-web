@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import LeadStatusForm from "./LeadStatusForm";
+import { alternarSintetico } from "./actions";
 import { faixaDoScore } from "@/lib/leadScoring";
 import { LABEL_TIPO_INTERESSE, type TipoInteresse } from "@/types/lead";
 
@@ -17,6 +18,7 @@ interface LeadRow {
   tipoInteresse: string;
   tipoConsorcio: string | null;
   origem: string | null;
+  sintetico: boolean;
   status: string;
   score: number;
   criadoEm: Date;
@@ -60,9 +62,13 @@ export default async function AdminLeadsPage({
       ? todosLeads
       : todosLeads.filter((l: LeadRow) => l.status === statusFiltro);
 
-  const total = todosLeads.length;
-  const novos = todosLeads.filter((l: LeadRow) => l.status === "NOVO").length;
-  const fechados = todosLeads.filter((l: LeadRow) => l.status === "FECHADO").length;
+  // Métricas só de leads REAIS: sintéticos (flag gravada `sintetico`) ficam
+  // separados no contador "Testes" e não contaminam Total/Novos/Fechados.
+  const leadsReais = todosLeads.filter((l: LeadRow) => !l.sintetico);
+  const total = leadsReais.length;
+  const novos = leadsReais.filter((l: LeadRow) => l.status === "NOVO").length;
+  const fechados = leadsReais.filter((l: LeadRow) => l.status === "FECHADO").length;
+  const testes = todosLeads.length - total;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -88,6 +94,10 @@ export default async function AdminLeadsPage({
           <div>
             <div className="text-2xl font-bold text-green-600">{fechados}</div>
             <div className="text-xs text-slate-500">Fechados</div>
+          </div>
+          <div>
+            <div className="text-2xl font-bold text-amber-600">{testes}</div>
+            <div className="text-xs text-slate-500">Testes</div>
           </div>
         </div>
       </div>
@@ -144,7 +154,14 @@ export default async function AdminLeadsPage({
                       lead.criadoEm
                     )}
                   </td>
-                  <td className="p-3 font-medium">{lead.nome}</td>
+                  <td className="p-3 font-medium">
+                    {lead.nome}
+                    {lead.sintetico && (
+                      <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                        TESTE
+                      </span>
+                    )}
+                  </td>
                   <td className="p-3">
                     <div>{lead.telefone}</div>
                     <div className="text-slate-500">{lead.email}</div>
@@ -165,6 +182,15 @@ export default async function AdminLeadsPage({
                   </td>
                   <td className="p-3">
                     <LeadStatusForm leadId={lead.id} status={lead.status} />
+                    <form action={alternarSintetico} className="mt-2">
+                      <input type="hidden" name="id" value={lead.id} />
+                      <button
+                        type="submit"
+                        className="text-xs text-slate-500 underline hover:text-slate-700"
+                      >
+                        {lead.sintetico ? "Desmarcar teste" : "Marcar como teste"}
+                      </button>
+                    </form>
                   </td>
                 </tr>
               ))}

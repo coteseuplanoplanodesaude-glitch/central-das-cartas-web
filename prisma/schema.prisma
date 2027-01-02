@@ -87,6 +87,11 @@ model Lead {
   telefone      String
   mensagem      String?
   origem        String?    // utm_source ou canal de entrada
+  // Identificação PERSISTENTE de lead sintético (teste/homologação). A origem
+  // "teste-..." é só o sinal de entrada na criação (src/lib/leadSintetico.ts);
+  // quem manda nos consumidores (follow-up, métricas do admin) é este campo,
+  // que o admin pode marcar/desmarcar manualmente.
+  sintetico     Boolean    @default(false)
   status        StatusLead @default(NOVO)
   // Lead scoring simples (mesmo padrão do Cote Seu Plano, src/lib/leadScoring.ts)
   // — prioriza a fila de atendimento do consultor, não é machine learning.
