@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { notificarNovoLead, confirmarRecebimentoLead } from "@/lib/notifications";
 import { notificarNovoLeadWhatsapp } from "@/lib/whatsapp";
 import { sincronizarLeadHubSpot } from "@/lib/hubspot";
-import { encaminharLeadMcc } from "@/lib/mccLead";
+import { enfileirarEntregaMcc } from "@/lib/mccEntrega";
 import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
@@ -124,6 +124,13 @@ export async function POST(request: NextRequest) {
           consentimentoVersao,
         },
       });
+      // Integração com o MCC virou fila persistente (outbox): em vez de
+      // chamar o MCC aqui (chamada única — se falhasse, a entrega se
+      // perdia), enfileira na MESMA transação. Lead e entrega nascem
+      // juntos; o cron /api/cron/mcc-entregas envia com reenvio até o
+      // limite de tentativas (ver src/lib/mccEntrega.ts). Sem configuração
+      // do MCC, nada é enfileirado (comportamento "desligado" preservado).
+      await enfileirarEntregaMcc(tx, criado.id);
       return { repetido: null, lead: criado };
     });
     if (resultado.repetido) {
@@ -144,12 +151,13 @@ export async function POST(request: NextRequest) {
   // mesmo com RESEND_API_KEY configurada. Falhas continuam só logadas,
   // nunca derrubam a criação do lead (ver notifications.ts e whatsapp.ts);
   // Promise.all é só para rodar as 4 em paralelo, não para propagar erro.
+  // O envio ao MCC não entra mais neste Promise.all: ele foi enfileirado
+  // na transação acima e é responsabilidade do cron processador.
   await Promise.all([
     notificarNovoLead(lead),
     notificarNovoLeadWhatsapp(lead),
     confirmarRecebimentoLead(lead),
     sincronizarLeadHubSpot(lead),
-    encaminharLeadMcc(lead),
   ]);
 
   return NextResponse.json({ id: lead.id }, { status: 201 });
