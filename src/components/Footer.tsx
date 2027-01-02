@@ -12,8 +12,10 @@ export default function Footer() {
   const ano = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-primary text-white">
-      <div className="mx-auto max-w-6xl px-4 py-10">
+    <footer className="relative overflow-hidden border-t border-accent/30 bg-deep text-white">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border border-accent/20" />
+      <div className="pointer-events-none absolute -bottom-36 left-1/4 h-64 w-64 rounded-full border border-accent/10" />
+      <div className="relative mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
             <span className="text-lg font-bold">Central das Cartas</span>

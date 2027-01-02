@@ -1,7 +1,7 @@
 // Marca da Central das Cartas: duas cartas sobrepostas (metáfora direta do
 // marketplace de "cartas") com um selo de verificação — reforça curadoria/
 // segurança, um dos diferenciais centrais do produto. Gradiente = paleta
-// escolhida (navy -> azul -> ciano). SVG vetorial: nítido em qualquer
+// escolhida (navy -> dourado). SVG vetorial: nítido em qualquer
 // tamanho, usado tanto no header quanto no favicon (src/app/icon.svg).
 export default function LogoMark({ size = 32 }: { size?: number }) {
   return (
@@ -9,8 +9,8 @@ export default function LogoMark({ size = 32 }: { size?: number }) {
       <defs>
         <linearGradient id="cc-grad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#0B1F3A" />
-          <stop offset="0.55" stopColor="#1D4ED8" />
-          <stop offset="1" stopColor="#06B6D4" />
+          <stop offset="0.55" stopColor="#D4AF37" />
+          <stop offset="1" stopColor="#E8CD7A" />
         </linearGradient>
       </defs>
       <rect

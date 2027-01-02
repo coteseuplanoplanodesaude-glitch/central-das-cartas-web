@@ -27,6 +27,7 @@ export function generateMetadata({ params }: { params: { tipo: string } }): Meta
       title: tipo.nome,
       description: tipo.descricaoMeta,
       type: "website",
+      url: `${SITE_URL}/tipos/${tipo.slug}`,
     },
   };
 }
