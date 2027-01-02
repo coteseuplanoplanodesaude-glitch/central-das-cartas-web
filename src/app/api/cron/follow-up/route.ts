@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { notificarLeadSemResposta } from "@/lib/notifications";
+import { FILTRO_LEADS_NAO_SINTETICOS } from "@/lib/leadSintetico";
 
 /**
  * Follow-up automático (mesmo padrão do Cote Seu Plano).
@@ -8,6 +9,10 @@ import { notificarLeadSemResposta } from "@/lib/notifications";
  * Verifica leads com status NOVO parados há mais de LIMITE_MINUTOS sem
  * lembrete ainda enviado (followUpEnviadoEm null), manda um e-mail de
  * alerta pro consultor, e marca followUpEnviadoEm pra não repetir.
+ *
+ * Lead sintético (origem começando com "teste-", convenção de
+ * src/lib/leadSintetico.ts) fica fora da seleção: ensaio não gera
+ * notificação real.
  *
  * Protegido por CRON_SECRET: sem essa variável no .env, a rota fica
  * bloqueada por padrão (mesmo princípio fail-closed do middleware.ts) —
@@ -35,6 +40,8 @@ export async function GET(request: NextRequest) {
       status: "NOVO",
       followUpEnviadoEm: null,
       criadoEm: { lt: limite },
+      // Só leads reais: sintético (origem "teste-…") não entra no follow-up.
+      ...FILTRO_LEADS_NAO_SINTETICOS,
     },
   });
 

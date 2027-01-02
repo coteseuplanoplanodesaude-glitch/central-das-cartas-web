@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { garantirDescricaoPublicavel } from "@/lib/dadosPessoaisTextoLivre";
 import type { TipoConsorcio, StatusCarta } from "@/types/carta";
 
 /**
@@ -14,6 +15,19 @@ import type { TipoConsorcio, StatusCarta } from "@/types/carta";
 export async function atualizarStatusPublicacao(formData: FormData) {
   const id = String(formData.get("id"));
   const novoStatus = String(formData.get("statusPublicacao"));
+
+  // Guarda de privacidade (LGPD): a descricao é texto livre exibido
+  // publicamente na vitrine. Carta cuja descrição contenha telefone,
+  // CPF ou e-mail do vendedor não entra (nem volta) para PUBLICADA —
+  // a recusa lança o motivo e o status não muda. Como criarCarta sempre
+  // nasce RASCUNHO, esta transição é o único caminho para o ar.
+  if (novoStatus === "PUBLICADA") {
+    const carta = await prisma.carta.findUnique({
+      where: { id },
+      select: { descricao: true },
+    });
+    garantirDescricaoPublicavel(carta?.descricao);
+  }
 
   await prisma.carta.update({
     where: { id },
