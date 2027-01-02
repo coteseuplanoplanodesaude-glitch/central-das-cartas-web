@@ -68,6 +68,14 @@ model Carta {
   vendedorNome     String
   vendedorEmail    String
   vendedorTelefone String
+  // Verificação documental junto à administradora (portão de publicação):
+  // os quatro campos nulos = carta NÃO verificada. A transição para
+  // PUBLICADA exige os quatro preenchidos (src/lib/verificacaoCarta.ts);
+  // quem/quando ficam gravados nos próprios campos (verificadoPor/Em).
+  verificadoPor         String?
+  verificadoEm          DateTime?
+  verificacaoEvidencia  String?
+  verificacaoReferencia String?
   criadoEm         DateTime          @default(now())
   atualizadoEm     DateTime          @updatedAt
   leads            Lead[]

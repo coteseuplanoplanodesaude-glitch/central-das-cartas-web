@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { exigirVerificacaoParaPublicar } from "@/lib/verificacaoCarta";
 import type { TipoConsorcio, StatusCarta } from "@/types/carta";
 
 /**
@@ -10,10 +11,29 @@ import type { TipoConsorcio, StatusCarta } from "@/types/carta";
  * EM_NEGOCIACAO -> VENDIDA/REMOVIDA) — mesmo padrão de
  * admin/leads/actions.ts (Server Action + revalidatePath, sem API route
  * separada pra uma ação interna simples).
+ *
+ * PORTÃO DOCUMENTAL: esta é a ÚNICA transição de statusPublicacao do
+ * sistema (criarCarta nasce sempre RASCUNHO; nenhuma rota de API escreve
+ * em Carta). A ida para PUBLICADA exige a verificação documental completa
+ * junto à administradora — sem ela, a action lança o motivo e nada grava.
  */
 export async function atualizarStatusPublicacao(formData: FormData) {
   const id = String(formData.get("id"));
   const novoStatus = String(formData.get("statusPublicacao"));
+
+  if (novoStatus === "PUBLICADA") {
+    const carta = await prisma.carta.findUnique({
+      where: { id },
+      select: {
+        verificadoPor: true,
+        verificadoEm: true,
+        verificacaoEvidencia: true,
+        verificacaoReferencia: true,
+      },
+    });
+    if (!carta) throw new Error("Carta não encontrada.");
+    exigirVerificacaoParaPublicar(carta, novoStatus);
+  }
 
   await prisma.carta.update({
     where: { id },
@@ -21,6 +41,50 @@ export async function atualizarStatusPublicacao(formData: FormData) {
   });
   revalidatePath("/admin/cartas");
   revalidatePath("/vitrine");
+}
+
+/**
+ * Registra (ou atualiza) a verificação documental de uma carta em
+ * RASCUNHO: quem confirmou junto à administradora, a referência/protocolo
+ * da confirmação e a evidência. A data (verificadoEm) é carimbada pelo
+ * servidor — quem e quando ficam gravados nos próprios campos, e é esse
+ * registro que destrava a publicação (ver atualizarStatusPublicacao).
+ * Só em RASCUNHO: corrigir a verificação de uma carta já publicada exige
+ * devolvê-la a Rascunho primeiro (a mudança fica visível no painel).
+ */
+export async function registrarVerificacaoCarta(formData: FormData) {
+  const id = String(formData.get("id"));
+  const verificadoPor = String(formData.get("verificadoPor") ?? "").trim();
+  const verificacaoEvidencia = String(formData.get("verificacaoEvidencia") ?? "").trim();
+  const verificacaoReferencia = String(formData.get("verificacaoReferencia") ?? "").trim();
+
+  if (!verificadoPor || !verificacaoEvidencia || !verificacaoReferencia) {
+    throw new Error(
+      "Para registrar a verificação, preencha responsável, referência/protocolo e evidência da confirmação junto à administradora."
+    );
+  }
+
+  const carta = await prisma.carta.findUnique({
+    where: { id },
+    select: { statusPublicacao: true },
+  });
+  if (!carta) throw new Error("Carta não encontrada.");
+  if (carta.statusPublicacao !== "RASCUNHO") {
+    throw new Error(
+      "A verificação documental só é registrada em carta em Rascunho — devolva a carta a Rascunho para registrar ou corrigir a verificação."
+    );
+  }
+
+  await prisma.carta.update({
+    where: { id },
+    data: {
+      verificadoPor,
+      verificadoEm: new Date(),
+      verificacaoEvidencia,
+      verificacaoReferencia,
+    },
+  });
+  revalidatePath("/admin/cartas");
 }
 
 /**

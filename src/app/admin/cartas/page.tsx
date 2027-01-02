@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import CartaStatusForm from "./CartaStatusForm";
+import CartaVerificacaoForm from "./CartaVerificacaoForm";
+import { cartaVerificada } from "@/lib/verificacaoCarta";
 import { TIPO_CONSORCIO_LABEL } from "@/lib/tiposConsorcio";
 
 export const metadata = {
@@ -20,6 +22,10 @@ interface CartaRow {
   estado: string;
   vendedorNome: string;
   vendedorTelefone: string;
+  verificadoPor: string | null;
+  verificadoEm: Date | null;
+  verificacaoEvidencia: string | null;
+  verificacaoReferencia: string | null;
   criadoEm: Date;
 }
 
@@ -102,6 +108,9 @@ export default async function AdminCartasPage({
         <strong>Atenção:</strong> só cartas com status <strong>Publicada</strong> aparecem
         na vitrine pública (<code>/vitrine</code>). Cartas cadastradas aqui nascem como
         <strong> Rascunho</strong> — confira os dados do vendedor antes de publicar.
+        Publicar exige a <strong>verificação documental registrada</strong> (responsável,
+        data, evidência e referência da confirmação junto à administradora); sem ela, a
+        publicação é recusada com o motivo.
       </div>
 
       <div className="mb-4 flex flex-wrap gap-2">
@@ -139,6 +148,7 @@ export default async function AdminCartasPage({
                 <th className="p-3">Situação</th>
                 <th className="p-3">Local</th>
                 <th className="p-3">Vendedor</th>
+                <th className="p-3">Verificação</th>
                 <th className="p-3">Publicação</th>
               </tr>
             </thead>
@@ -159,6 +169,30 @@ export default async function AdminCartasPage({
                   <td className="p-3">
                     <div>{carta.vendedorNome}</div>
                     <div className="text-slate-500">{carta.vendedorTelefone}</div>
+                  </td>
+                  <td className="p-3">
+                    {cartaVerificada(carta) ? (
+                      <div className="text-xs">
+                        <span className="font-medium text-green-700">
+                          Verificada em{" "}
+                          {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" }).format(
+                            carta.verificadoEm as Date
+                          )}{" "}
+                          por {carta.verificadoPor}
+                        </span>
+                        <div className="text-slate-500">Ref.: {carta.verificacaoReferencia}</div>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-medium text-amber-700">Não verificada</span>
+                    )}
+                    {carta.statusPublicacao === "RASCUNHO" && (
+                      <CartaVerificacaoForm
+                        cartaId={carta.id}
+                        verificadoPor={carta.verificadoPor}
+                        verificacaoEvidencia={carta.verificacaoEvidencia}
+                        verificacaoReferencia={carta.verificacaoReferencia}
+                      />
+                    )}
                   </td>
                   <td className="p-3">
                     <CartaStatusForm cartaId={carta.id} statusPublicacao={carta.statusPublicacao} />
