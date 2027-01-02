@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { notificarLeadSemResposta } from "@/lib/notifications";
+import { processarFollowUps } from "@/lib/followUp";
 
 /**
  * Follow-up automático (mesmo padrão do Cote Seu Plano).
@@ -8,6 +9,12 @@ import { notificarLeadSemResposta } from "@/lib/notifications";
  * Verifica leads com status NOVO parados há mais de LIMITE_MINUTOS sem
  * lembrete ainda enviado (followUpEnviadoEm null), manda um e-mail de
  * alerta pro consultor, e marca followUpEnviadoEm pra não repetir.
+ *
+ * A marcação só acontece quando o envio foi efetivamente realizado
+ * (ver processarFollowUps em src/lib/followUp.ts): se a notificação é
+ * pulada por falta de configuração do Resend ou falha no envio, o lead
+ * NÃO é marcado — segue elegível ao próximo ciclo — e a resposta
+ * distingue lembretesEnviados de lembretesPulados (com o motivo).
  *
  * Protegido por CRON_SECRET: sem essa variável no .env, a rota fica
  * bloqueada por padrão (mesmo princípio fail-closed do middleware.ts) —
@@ -38,19 +45,15 @@ export async function GET(request: NextRequest) {
     },
   });
 
-  let enviados = 0;
-  for (const lead of leadsParados) {
-    const minutosParado = Math.round((Date.now() - lead.criadoEm.getTime()) / 60000);
+  const resumo = await processarFollowUps(leadsParados, {
+    notificar: notificarLeadSemResposta,
+    marcarEnviado: async (leadId) => {
+      await prisma.lead.update({
+        where: { id: leadId },
+        data: { followUpEnviadoEm: new Date() },
+      });
+    },
+  });
 
-    // Sequencial de propósito (não Promise.all): evita estourar rate limit
-    // do Resend se um dia houver muitos leads parados de uma vez.
-    await notificarLeadSemResposta({ ...lead, minutosParado });
-    await prisma.lead.update({
-      where: { id: lead.id },
-      data: { followUpEnviadoEm: new Date() },
-    });
-    enviados++;
-  }
-
-  return NextResponse.json({ verificados: leadsParados.length, lembretesEnviados: enviados });
+  return NextResponse.json(resumo);
 }

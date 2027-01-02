@@ -181,14 +181,26 @@ export async function notificarNegociacaoIniciada(lead: LeadParaNotificacao) {
   }
 }
 
+/** Resultado do follow-up: quem chamou precisa saber se o alerta saiu de
+ * verdade. `enviado: false` NÃO é erro lançado — é o retorno normal quando o
+ * envio foi pulado ou falhou, sempre com o motivo, pra rota decidir (não
+ * marcar o lead como lembrado e deixá-lo elegível ao próximo ciclo). */
+export type ResultadoEnvioFollowUp =
+  | { enviado: true }
+  | { enviado: false; motivo: string };
+
 /**
  * Follow-up automático: e-mail de alerta quando um lead fica parado em
  * status NOVO por tempo demais sem o consultor mudar o status (ver
  * src/app/api/cron/follow-up/route.ts). Dispara uma vez só por lead.
+ *
+ * Devolve o ResultadoEnvioFollowUp: marcar followUpEnviadoEm sem o e-mail
+ * ter saído marcaria o lead como lembrado sem ninguém ter sido alertado —
+ * e ele nunca seria alertado de novo.
  */
 export async function notificarLeadSemResposta(
   lead: LeadParaNotificacao & { minutosParado: number }
-) {
+): Promise<ResultadoEnvioFollowUp> {
   const apiKey = process.env.RESEND_API_KEY;
   const destinatario = process.env.LEADS_NOTIFICATION_EMAIL;
 
@@ -196,7 +208,10 @@ export async function notificarLeadSemResposta(
     console.log(
       "[notificarLeadSemResposta] RESEND_API_KEY ou LEADS_NOTIFICATION_EMAIL não configurados — pulando envio."
     );
-    return;
+    return {
+      enviado: false,
+      motivo: "RESEND_API_KEY ou LEADS_NOTIFICATION_EMAIL não configurados",
+    };
   }
 
   const html = `
@@ -227,8 +242,12 @@ export async function notificarLeadSemResposta(
     if (!res.ok) {
       const errorBody = await res.text();
       console.error("[notificarLeadSemResposta] Falha ao enviar e-mail via Resend:", errorBody);
+      return { enviado: false, motivo: `Resend respondeu HTTP ${res.status}` };
     }
+
+    return { enviado: true };
   } catch (err) {
     console.error("[notificarLeadSemResposta] Erro ao chamar a API do Resend:", err);
+    return { enviado: false, motivo: "erro ao chamar a API do Resend" };
   }
 }
