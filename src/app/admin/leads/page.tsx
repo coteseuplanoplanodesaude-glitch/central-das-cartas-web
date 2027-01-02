@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import LeadStatusForm from "./LeadStatusForm";
 import { faixaDoScore } from "@/lib/leadScoring";
+import { ehOrigemSintetica } from "@/lib/leadSintetico";
 import { LABEL_TIPO_INTERESSE, type TipoInteresse } from "@/types/lead";
 
 export const metadata = {
@@ -144,7 +145,14 @@ export default async function AdminLeadsPage({
                       lead.criadoEm
                     )}
                   </td>
-                  <td className="p-3 font-medium">{lead.nome}</td>
+                  <td className="p-3 font-medium">
+                    {lead.nome}
+                    {ehOrigemSintetica(lead.origem) && (
+                      <span className="ml-2 rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs font-semibold text-fuchsia-800">
+                        TESTE
+                      </span>
+                    )}
+                  </td>
                   <td className="p-3">
                     <div>{lead.telefone}</div>
                     <div className="text-slate-500">{lead.email}</div>
