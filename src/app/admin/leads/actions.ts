@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { notificarNegociacaoIniciada } from "@/lib/notifications";
+import { alternarSinteticoLead } from "@/lib/leadSintetico";
 
 export async function atualizarStatus(formData: FormData) {
   const id = String(formData.get("id"));
@@ -25,4 +26,21 @@ export async function atualizarStatus(formData: FormData) {
       tipoConsorcio: leadAtual.tipoConsorcio,
     });
   }
+}
+
+// Controle autorizado de lead sintético: marca/desmarca a flag PERSISTENTE
+// `sintetico` de um lead (a página /admin/leads exige login — middleware).
+// É essa flag que isola o lead do follow-up e das métricas, não a origem.
+export async function alternarSintetico(formData: FormData) {
+  const id = String(formData.get("id"));
+  await alternarSinteticoLead(id, {
+    buscar: (leadId) =>
+      prisma.lead.findUnique({
+        where: { id: leadId },
+        select: { id: true, sintetico: true },
+      }),
+    atualizar: (leadId, sintetico) =>
+      prisma.lead.update({ where: { id: leadId }, data: { sintetico } }),
+  });
+  revalidatePath("/admin/leads");
 }

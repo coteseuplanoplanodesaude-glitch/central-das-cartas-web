@@ -8,6 +8,7 @@ import { calcularLeadScore } from "@/lib/leadScoring";
 import { checarRateLimitLead } from "@/lib/rateLimit";
 import type { NovoLeadInput } from "@/types/lead";
 import { bancoConfigurado, chavesTravaLead, inicioJanelaDuplicado, temConsentimento, versaoAceita } from "@/lib/consentimentoLead";
+import { dadosSinteticoNaCriacao } from "@/lib/leadSintetico";
 
 const TIPOS_INTERESSE_VALIDOS = [
   "COMPRAR",
@@ -119,6 +120,9 @@ export async function POST(request: NextRequest) {
           cartaId: body.cartaId,
           mensagem: body.mensagem,
           origem: body.origem ?? "site",
+          // Flag persistente de sintético: a origem "teste-..." é só o sinal
+          // de entrada; quem isola o lead daqui pra frente é o campo gravado.
+          ...dadosSinteticoNaCriacao(body.origem),
           score,
           consentimentoEm: new Date(),
           consentimentoVersao,

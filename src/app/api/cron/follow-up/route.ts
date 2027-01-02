@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { notificarLeadSemResposta } from "@/lib/notifications";
+import { condicaoSelecaoFollowUp } from "@/lib/leadSintetico";
 
 /**
  * Follow-up automático (mesmo padrão do Cote Seu Plano).
@@ -30,12 +31,10 @@ export async function GET(request: NextRequest) {
 
   const limite = new Date(Date.now() - LIMITE_MINUTOS * 60 * 1000);
 
+  // Seleção só de leads reais: sintéticos (flag gravada `sintetico`) nunca
+  // disparam lembrete — a exclusão é pela flag, não pelo texto da origem.
   const leadsParados = await prisma.lead.findMany({
-    where: {
-      status: "NOVO",
-      followUpEnviadoEm: null,
-      criadoEm: { lt: limite },
-    },
+    where: condicaoSelecaoFollowUp(limite),
   });
 
   let enviados = 0;
