@@ -13,10 +13,13 @@ import { notificarLeadSemResposta } from "@/lib/notifications";
  * bloqueada por padrão (mesmo princípio fail-closed do middleware.ts) —
  * senão qualquer pessoa poderia bater nesse endpoint e disparar e-mail.
  *
- * Configuração pendente (fora do alcance deste ambiente sandbox):
- * 1. Definir CRON_SECRET no .env (uma string aleatória qualquer).
- * 2. No Vercel, configurar o Cron Job (vercel.json) e confirmar se a
- *    frequência escolhida está dentro do que o plano (Hobby/Pro) permite.
+ * Configuração:
+ * 1. Definir CRON_SECRET no .env (uma string aleatória qualquer) — sem
+ *    ela a rota segue bloqueada. No Vercel, a variável CRON_SECRET do
+ *    projeto é enviada automaticamente como Bearer nas chamadas do cron.
+ * 2. O agendamento está declarado no vercel.json da raiz (a cada 15 min,
+ *    para o alerta sair entre 30 e 45 min de espera do lead). Confirmar se
+ *    a frequência está dentro do que o plano (Hobby/Pro) permite.
  */
 const LIMITE_MINUTOS = 30;
 
