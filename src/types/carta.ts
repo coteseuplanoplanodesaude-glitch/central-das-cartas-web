@@ -38,6 +38,12 @@ export interface CartaCompleta {
   vendedorNome: string;
   vendedorEmail: string;
   vendedorTelefone: string;
+  // Verificação documental junto à administradora (uso interno/admin —
+  // portão de publicação, ver src/lib/verificacaoCarta.ts).
+  verificadoPor: string | null;
+  verificadoEm: Date | null;
+  verificacaoEvidencia: string | null;
+  verificacaoReferencia: string | null;
   criadoEm: Date;
   atualizadoEm: Date;
 }
@@ -49,8 +55,21 @@ export interface CartaCompleta {
  */
 export type CartaPublica = Omit<
   CartaCompleta,
-  "vendedorNome" | "vendedorEmail" | "vendedorTelefone"
+  | "vendedorNome"
+  | "vendedorEmail"
+  | "vendedorTelefone"
+  | "verificadoPor"
+  | "verificadoEm"
+  | "verificacaoEvidencia"
+  | "verificacaoReferencia"
 >;
+
+/** Payload do registro da verificação documental pelo admin (carta em RASCUNHO). */
+export interface RegistrarVerificacaoInput {
+  verificadoPor: string;
+  verificacaoEvidencia: string;
+  verificacaoReferencia: string;
+}
 
 /** Payload de criação de uma nova carta pelo admin (cadastro manual). */
 export interface NovaCartaInput {
