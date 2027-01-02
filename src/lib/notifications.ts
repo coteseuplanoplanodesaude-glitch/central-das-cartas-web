@@ -232,3 +232,68 @@ export async function notificarLeadSemResposta(
     console.error("[notificarLeadSemResposta] Erro ao chamar a API do Resend:", err);
   }
 }
+
+/**
+ * Alerta de falha definitiva da fila Central → MCC (ver src/lib/mccEntrega.ts):
+ * a entrega esgotou as tentativas e o lead NÃO chegou ao CRM do MCC. Sem
+ * este alerta, a perda seria silenciosa — o lead existe na Central, mas a
+ * Simone nunca o veria no MCC.
+ *
+ * Mesmo canal das demais notificações (Resend → LEADS_NOTIFICATION_EMAIL).
+ * Retorna true só quando o e-mail foi efetivamente aceito pelo Resend;
+ * sem configuração, retorna false e a falha continua consultável no painel
+ * /admin/leads (seção de falhas definitivas). Nunca lança erro.
+ */
+export async function notificarFalhaDefinitivaMcc(
+  lead: LeadParaNotificacao | null,
+  detalhe: { leadId: string; tentativas: number; ultimoErro: string | null },
+  fetcher: typeof fetch = fetch
+): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const destinatario = process.env.LEADS_NOTIFICATION_EMAIL;
+
+  if (!apiKey || !destinatario) {
+    console.log(
+      "[notificarFalhaDefinitivaMcc] RESEND_API_KEY ou LEADS_NOTIFICATION_EMAIL não configurados — pulando envio (falha segue visível no /admin/leads)."
+    );
+    return false;
+  }
+
+  const html = `
+    <h2>⛔ Entrega ao MCC falhou de vez — Central das Cartas</h2>
+    <p>A fila de integração tentou <strong>${detalhe.tentativas} vezes</strong> e desistiu:
+    este lead <strong>não</strong> entrou no CRM do MCC.</p>
+    ${lead ? `<p><strong>Nome:</strong> ${lead.nome}</p>
+    <p><strong>Telefone:</strong> ${lead.telefone}</p>
+    <p><strong>E-mail:</strong> ${lead.email}</p>
+    <p><strong>Interesse:</strong> ${lead.tipoInteresse}</p>` : `<p><strong>Lead:</strong> ${detalhe.leadId} (registro não encontrado na Central)</p>`}
+    <p><strong>Último erro:</strong> ${detalhe.ultimoErro ?? "não registrado"}</p>
+    <p>O lead continua salvo na Central — confira a seção de falhas definitivas em /admin/leads e, se precisar, cadastre o contato manualmente no MCC.</p>
+  `;
+
+  try {
+    const res = await fetcher("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: EMAIL_REMETENTE,
+        to: [destinatario],
+        subject: `⛔ Falha definitiva na entrega ao MCC: ${lead?.nome ?? detalhe.leadId}`,
+        html,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorBody = await res.text();
+      console.error("[notificarFalhaDefinitivaMcc] Falha ao enviar e-mail via Resend:", errorBody);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("[notificarFalhaDefinitivaMcc] Erro ao chamar a API do Resend:", err);
+    return false;
+  }
+}

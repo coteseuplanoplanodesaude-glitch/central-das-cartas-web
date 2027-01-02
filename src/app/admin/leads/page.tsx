@@ -60,6 +60,16 @@ export default async function AdminLeadsPage({
       ? todosLeads
       : todosLeads.filter((l: LeadRow) => l.status === statusFiltro);
 
+  // Fila Central → MCC: entregas que esgotaram as tentativas. Esses leads
+  // existem na Central, mas NÃO chegaram ao CRM do MCC — sem esta seção
+  // (e sem o e-mail de alerta), a perda seria silenciosa.
+  const falhasMcc = await prisma.mccEntrega.findMany({
+    where: { status: "FALHA_DEFINITIVA" },
+    include: { lead: true },
+    orderBy: { atualizadoEm: "desc" },
+    take: 20,
+  });
+
   const total = todosLeads.length;
   const novos = todosLeads.filter((l: LeadRow) => l.status === "NOVO").length;
   const fechados = todosLeads.filter((l: LeadRow) => l.status === "FECHADO").length;
@@ -98,6 +108,33 @@ export default async function AdminLeadsPage({
         Enquanto essas variáveis não forem preenchidas, o painel fica bloqueado por
         padrão — são dados de clientes (LGPD), não podem ficar abertos ao público.
       </div>
+
+      {falhasMcc.length > 0 && (
+        <div className="mb-6 rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+          <strong>⛔ Entregas ao MCC com falha definitiva ({falhasMcc.length}):</strong>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {falhasMcc.map((f) => (
+              <li key={f.id}>
+                {f.lead ? (
+                  <>
+                    {f.lead.nome} · {f.lead.telefone} · {f.lead.email}
+                  </>
+                ) : (
+                  <>Lead {f.leadId} (removido)</>
+                )}{" "}
+                — {f.tentativas} tentativas · último erro: {f.ultimoErro ?? "não registrado"} ·{" "}
+                {new Intl.DateTimeFormat("pt-BR", {
+                  dateStyle: "short",
+                  timeStyle: "short",
+                }).format(f.atualizadoEm)}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2">
+            Estes contatos não entraram no CRM do MCC. Se precisar, cadastre-os manualmente por lá.
+          </p>
+        </div>
+      )}
 
       <div className="mb-4 flex flex-wrap gap-2">
         {STATUS_FILTROS.map((s) => (

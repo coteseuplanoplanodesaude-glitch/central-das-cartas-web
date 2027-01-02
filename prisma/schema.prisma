@@ -40,6 +40,12 @@ enum StatusLead {
   PERDIDO
 }
 
+enum StatusMccEntrega {
+  PENDENTE
+  ENVIADA
+  FALHA_DEFINITIVA
+}
+
 // Equivalente ao model Corretor do Cote Seu Plano — consultor humano
 // responsável por conduzir a negociação (Modelo A: plataforma não formaliza
 // cessão de cota, só vitrine + geração de lead + acompanhamento consultivo).
@@ -102,8 +108,30 @@ model Lead {
   consentimentoVersao String?
   criadoEm      DateTime   @default(now())
   atualizadoEm  DateTime   @updatedAt
+  mccEntrega    MccEntrega?
 
   @@index([status])
   @@index([tipoInteresse])
   @@index([score])
+}
+
+// Fila persistente (outbox) da integração Central → MCC. Um registro por
+// lead (leadId único = idempotência local: o mesmo lead nunca entra duas
+// vezes na fila). A criação do lead enfileira na mesma transação; o cron
+// /api/cron/mcc-entregas processa os pendentes vencidos com reenvio e
+// espera crescente até o limite de tentativas, quando vira FALHA_DEFINITIVA
+// e dispara o alerta. Sem configuração do MCC, nenhum registro é criado.
+model MccEntrega {
+  id                 String           @id @default(cuid())
+  leadId             String           @unique
+  lead               Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  status             StatusMccEntrega @default(PENDENTE)
+  tentativas         Int              @default(0)
+  proximaTentativaEm DateTime         @default(now())
+  ultimoErro         String?
+  enviadaEm          DateTime?
+  criadoEm           DateTime         @default(now())
+  atualizadoEm       DateTime         @updatedAt
+
+  @@index([status, proximaTentativaEm])
 }
